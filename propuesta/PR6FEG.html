@@ -146,16 +146,42 @@ main { max-width:1100px; margin:0 auto; padding:1.75rem 1.25rem 3rem; }
 .comp th[scope="row"] { position:sticky; left:0; z-index:1; background:#FAFAFD; color:var(--purple-dark); font-weight:600; width:170px; border-right:1px solid var(--border); }
 .comp thead th:first-child { position:sticky; left:0; z-index:2; border-right:1px solid var(--border); text-align:left; width:170px; }
 .comp tbody tr:last-child th, .comp tbody tr:last-child td { border-bottom:none; }
+.comp td.hoy { background:#F4F3F8; color:var(--muted); }
+.comp thead th.cmp-hoy { background:#ECEAF3; }
+.cmp-hoy-k { display:block; font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-bottom:0.35rem; }
 .comp td.bien { background:#E6F5EE; color:#0B4A38; }
 .comp td.mal { background:#FBECEC; color:#7A2E33; }
 .comp h2 { margin-bottom:0.35rem; }
-.cmp-prest { display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem 0.9rem; margin:0 0 0.8rem; font-size:14.5px; color:var(--text); }
+.cmp-prest { display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem 0.9rem; margin:0 0 1.1rem; padding:0.85rem 1rem; background:var(--purple-light); border:1px solid #DCD8FB; border-radius:14px; font-size:14.5px; color:var(--text); }
 .cmp-prest b { color:var(--purple-dark); }
 .cmp-prest a { font-size:13.5px; font-weight:600; color:var(--purple); text-decoration:none; background:var(--purple-light); border-radius:999px; padding:0.25rem 0.75rem; }
 .cmp-prest a.cmp-art { font-size:14px; font-weight:800; color:#fff; background:var(--purple); padding:0.45rem 1.05rem; box-shadow:0 10px 20px -12px rgba(83,74,183,.8); }
 .cmp-prest a.cmp-art:hover { background:var(--purple-deep); }
 .cmp-art-nota { font-size:13px; color:var(--muted); line-height:1.4; }
 .seguro { margin-top:2rem; background:var(--purple-light); border:1px solid #DCD8FB; border-radius:22px; padding:1.4rem 1.3rem; box-shadow:0 22px 44px -34px rgba(38,33,92,.45); }
+.emb { margin-top:2rem; background:var(--white); border:1px solid var(--border); border-radius:22px; padding:1.4rem 1.3rem; box-shadow:0 22px 44px -34px rgba(38,33,92,.45); }
+.emb h2 { font-family:'Inter',sans-serif; font-size:22px; font-weight:800; color:var(--purple-dark); line-height:1.2; margin:0.2rem 0 0.4rem; }
+.emb-intro { font-size:15px; color:var(--muted); max-width:720px; }
+.emb-paso { font-size:14.5px; font-weight:700; color:var(--purple-dark); margin:1rem 0 0.5rem; }
+.emb-meses { display:flex; flex-wrap:wrap; gap:0.4rem; }
+.emb-meses button { font:inherit; font-size:13.5px; font-weight:700; color:var(--purple); background:var(--white); border:1.5px solid #DCD8FB; border-radius:999px; padding:0.4rem 0.85rem; cursor:pointer; }
+.emb-meses button:hover { border-color:var(--purple-mid); }
+.emb-meses button[aria-pressed="true"] { background:var(--purple); border-color:var(--purple); color:#fff; }
+.emb-res { margin-top:1rem; background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:0.9rem 1rem; }
+.emb-top { display:flex; flex-wrap:wrap; align-items:baseline; gap:0.2rem 0.5rem; }
+.emb-top strong { font-family:'Inter',sans-serif; font-size:28px; font-weight:900; color:var(--purple-dark); }
+.emb-top span { font-size:14px; color:var(--muted); }
+.emb-barra { height:8px; background:#E4E1FB; border-radius:999px; overflow:hidden; margin:0.45rem 0 0.8rem; }
+.emb-barra i { display:block; height:100%; background:var(--purple); border-radius:999px; transition:width .3s; }
+.emb-pl { list-style:none; display:flex; flex-direction:column; gap:0.45rem; }
+.emb-pl li { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:0.7rem; background:var(--white); border-radius:12px; padding:0.55rem 0.75rem; }
+.emb-pl img { height:calc(22px * var(--lgx, 1)); width:auto; max-width:calc(96px * var(--lgx, 1)); object-fit:contain; }
+.emb-pl span { display:flex; flex-direction:column; font-size:12.5px; color:var(--muted); }
+.emb-pl b { font-family:'Inter',sans-serif; font-size:16px; font-weight:800; color:var(--green-dark); }
+.emb-pl .emb-tu { text-align:right; }
+.emb-pl .emb-tu b { color:var(--purple-dark); }
+.emb-nota { font-size:12.5px; color:var(--muted); margin-top:0.8rem; line-height:1.5; }
+.emb-flex { margin-top:0.7rem; background:var(--green-light); border:1px solid #BDE7D7; border-radius:12px; padding:0.65rem 0.85rem; font-size:14px; font-weight:600; color:#0B4A38; line-height:1.5; }
 .seg-k { font-size:12px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#0B8A84; }
 .seguro h2 { font-family:'Inter',sans-serif; font-size:22px; font-weight:800; color:var(--purple-dark); line-height:1.2; margin:0.2rem 0 0.4rem; }
 .seg-intro { font-size:15px; color:var(--muted); max-width:680px; }
@@ -190,9 +216,32 @@ main { max-width:1100px; margin:0 auto; padding:1.75rem 1.25rem 3rem; }
 .seg-sum-grid em { font-style:normal; font-size:13px; font-weight:700; color:var(--green-dark); background:var(--green-light); border-radius:999px; padding:0.2rem 0.65rem; margin-top:0.25rem; }
 .seg-notas { margin-top:0.9rem; padding-left:1.1rem; font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:0.25rem; }
 .seg-pdf { display:inline-flex; margin-top:0.85rem; font-size:14px; font-weight:700; color:var(--purple); text-decoration:none; background:var(--white); border:1.5px solid #DCD8FB; border-radius:999px; padding:0.5rem 1rem; }
+.segs-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:0.8rem; margin-top:1rem; }
+.segs-c { display:flex; flex-direction:column; gap:0.3rem; }
+.segs-cl { font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#0B8A84; }
+.seguro .segs-c h3 { margin-bottom:0; }
+.segs-em { font-size:12.5px; color:var(--muted); }
+.segs-logo { height:64px; display:flex; align-items:center; margin-bottom:0.45rem; padding-bottom:0.6rem; border-bottom:1px solid var(--border); }
+.segs-logo img { display:block; max-height:40px; max-width:190px; width:auto; height:auto; object-fit:contain; }
+.segs-items { list-style:none; display:flex; flex-direction:column; margin-top:0.5rem; }
+.segs-items li { display:flex; flex-direction:column; gap:0.1rem; padding:0.55rem 0.7rem; margin-bottom:0.4rem; background:#F2FAF9; border-left:3px solid #0B8A84; border-radius:0 10px 10px 0; }
+.segs-items .k { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#0B6F6A; }
+.segs-items .v { font-family:'Inter',sans-serif; font-size:16.5px; font-weight:800; color:var(--purple-dark); line-height:1.25; }
+.segs-items .d { font-size:12.5px; color:var(--muted); line-height:1.35; }
+.cuanto table { min-width:640px; font-size:13px; }
+.comp.cuanto th, .comp.cuanto td { padding:0.5rem 0.7rem; }
+.comp.cuanto th[scope="row"], .comp.cuanto thead th:first-child { width:150px; }
+.comp.cuanto .cmp-grupo th, .comp.cuanto .cmp-grupo td { padding:0.4rem 0.7rem; }
+.comp.cuanto .cmp-chips { gap:0.3rem; }
+.segs-precio { font-size:13px; color:var(--text); margin-top:0.4rem; line-height:1.45; }
+.segs-c .seg-pdf { align-self:flex-start; margin-top:auto; font-size:13px; padding:0.4rem 0.9rem; }
+.segs-c .segs-precio + .seg-pdf { margin-top:0.6rem; }
+.cuanto .cmp-intro { font-size:14.5px; color:var(--muted); margin:0 0 0.8rem; max-width:760px; }
+.comp .cmp-grupo th { position:sticky; left:0; z-index:1; background:var(--purple-light); color:var(--purple-dark); font-weight:800; font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; border-right:1px solid var(--border); }
+.comp .cmp-grupo td { background:var(--purple-light); }
 .estad { margin-top:2rem; background:var(--purple-light); border:1px solid #DCD9FB; border-radius:20px; padding:1.2rem 1.25rem; }
 .estad h2 { font-family:'Inter',sans-serif; font-size:20px; font-weight:800; color:var(--purple-dark); margin-bottom:0.8rem; }
-.estad-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.7rem; align-items:start; }
+.estad-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap:0.7rem; align-items:start; }
 .estad-i { background:var(--white); border:1.5px solid #fff; box-shadow:0 10px 24px -20px rgba(38,33,92,.5); border-radius:16px; overflow:hidden; }
 .estad-i summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:0.6rem; padding:0.75rem 0.9rem; cursor:pointer; }
 .estad-i summary::-webkit-details-marker { display:none; }
@@ -209,6 +258,7 @@ main { max-width:1100px; margin:0 auto; padding:1.75rem 1.25rem 3rem; }
 .estad-i.bien .estad-c { border-top-color:#C5E8D1; }
 .estad-c { border-top:1px solid var(--border); padding:0.75rem 0.9rem; display:flex; flex-direction:column; gap:0.35rem; font-size:14px; }
 .estad-c b { font-family:'Inter',sans-serif; font-weight:800; color:var(--purple-dark); }
+.estad-nota { margin-top:0.2rem; padding-top:0.45rem; border-top:1px dashed #F1C9CB; font-size:13.5px; font-weight:600; color:#7A2E33; line-height:1.45; }
 @media (max-width:420px) { .estad-i summary { padding:0.7rem 0.75rem; } .estad-i summary img { max-width:86px; } .estad-i summary span { font-size:12.5px; padding:0.3rem 0.6rem; } }
 .estad-f { font-size:12.5px; color:var(--muted); margin-top:0.6rem; }
 .estad-f a { color:var(--purple); font-weight:600; }
@@ -218,12 +268,35 @@ main { max-width:1100px; margin:0 auto; padding:1.75rem 1.25rem 3rem; }
 .cmp-ico { display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; border-radius:50%; font-size:10px; font-weight:700; color:#fff; line-height:1; vertical-align:-3px; margin-right:0.3rem; flex-shrink:0; }
 .cmp-ico.bien { background:#1D9E75; }
 .cmp-ico.mal { background:#C2565B; }
+.cmp-urg-t { font-size:13px; font-weight:700; color:var(--purple-dark); margin-bottom:0.25rem; }
+.cmp-urg-v { display:flex; flex-wrap:wrap; gap:0.3rem; margin-bottom:0.45rem; }
+.cmp-urg-v:last-child { margin-bottom:0; }
+.cmp-urg-v span { display:flex; flex-direction:column; flex:0 1 auto; min-width:58px; background:rgba(255,255,255,.75); border:1px solid var(--border); border-radius:8px; padding:0.15rem 0.45rem; font-size:11px; color:var(--muted); line-height:1.3; }
+.cmp-urg-v b { font-family:'Inter',sans-serif; font-size:13px; font-weight:800; color:var(--purple-dark); }
+.cmp-urg-v small { font-size:11px; color:var(--muted); }
+.cmp-gr { list-style:none; margin:0; padding:0; display:grid; gap:0.45rem; }
+.cmp-gr li { display:grid; gap:0.1rem; padding-bottom:0.45rem; border-bottom:1px dashed var(--border); }
+.cmp-gr li:last-child { padding-bottom:0; border-bottom:0; }
+.cmp-gr b { font-size:12px; font-weight:800; color:var(--purple-dark); }
+.cmp-gr span { font-size:13px; line-height:1.4; }
+.cmp-chips { display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem; }
+.cmp-chip { display:inline-flex; align-items:center; gap:0.4rem; padding:0.18rem 0.65rem 0.18rem 0.2rem; border-radius:14px; background:var(--purple-light); border:1px solid #DCD8FB; font-size:12px; font-weight:600; color:var(--purple-dark); line-height:1.25; max-width:100%; }
+.cmp-chip b { flex-shrink:0; font-family:'Inter',sans-serif; font-size:11.5px; font-weight:800; color:#fff; background:var(--purple); border-radius:999px; padding:0.12rem 0.45rem; }
+.comp td.mal .cmp-chip { background:#fff; border-color:#F1C9CB; }
+.comp td.bien .cmp-chip { background:#fff; border-color:#BFE6D6; }
+.cmp-chips-nota { margin-top:0.4rem; font-size:12.5px; line-height:1.4; }
 .cmp-kh { font-size:12px; font-weight:600; color:var(--muted) !important; text-transform:uppercase; letter-spacing:0.04em; }
 @media (max-width:680px) { .cmp-hint { display:block; } .comp table { font-size:12.5px; min-width:640px; } .comp th[scope="row"], .comp thead th:first-child { width:112px; } }
 .porque { margin-top:2rem; background:var(--green-light); border:1px solid #BDE7D7; border-left:5px solid var(--green); border-radius:18px; padding:1.2rem 1.25rem; display:flex; flex-direction:column; gap:0.55rem; }
 .porque h2 { display:flex; align-items:center; gap:0.55rem; font-family:'Inter',sans-serif; font-size:20px; font-weight:800; color:#0B4A38; }
 .porque h2 svg { flex-shrink:0; color:#fff; background:var(--green); border-radius:50%; padding:6px; width:32px; height:32px; }
 .porque p { font-size:15px; color:#0B4A38; line-height:1.55; }
+.no-eleg { margin-top:1.2rem; background:var(--white); border:1px solid var(--border); border-radius:18px; padding:1.1rem 1.2rem; }
+.no-eleg h2 { font-family:'Inter',sans-serif; font-size:19px; font-weight:800; color:var(--purple-dark); margin-bottom:0.75rem; }
+.no-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.6rem; }
+.no-i { background:#FDF6F6; border:1px solid #F3DCDD; border-radius:14px; padding:0.75rem 0.85rem; display:flex; flex-direction:column; align-items:flex-start; gap:0.45rem; }
+.no-i img { height:calc(24px * var(--lgx, 1)); width:auto; max-width:calc(110px * var(--lgx, 1)); object-fit:contain; margin:calc((33px - 24px * var(--lgx, 1)) / 2) 0; }
+.no-i p { font-size:13.5px; color:#6E3A3E; line-height:1.45; }
 .notas { margin-top:2rem; }
 .notas ul { padding-left:1.1rem; color:var(--muted); font-size:13.5px; display:flex; flex-direction:column; gap:0.35rem; }
 .cierre { margin-top:2rem; background:linear-gradient(160deg, #534AB7 0%, #3C3489 100%); color:#fff; border-radius:20px; padding:1.5rem 1.4rem; text-align:center; }
@@ -262,7 +335,18 @@ main { max-width:1100px; margin:0 auto; padding:1.75rem 1.25rem 3rem; }
 @media (max-width:480px) { .el-campos { grid-template-columns:1fr; } }
 footer { text-align:center; font-size:12.5px; color:var(--muted); padding:0 1.25rem 2rem; }
 .planes.uno { grid-template-columns:1fr; max-width:560px; margin:0 auto; }
-@media (max-width:900px) { .planes { grid-template-columns:1fr; max-width:560px; margin:0 auto; } }
+/* Con cuatro planes, las cuatro tarjetas en una sola fila (de 2 en 2 en pantallas medianas) */
+main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro) .hero-in { max-width:1260px; }
+.planes.cuatro { grid-template-columns:repeat(4, minmax(0,1fr)); gap:0.85rem; }
+.planes.cuatro .pl { padding:1.1rem 0.95rem; }
+.planes.cuatro .pl-nom { font-size:17px; }
+.planes.cuatro .pl-precio strong { font-size:25px; }
+.planes.cuatro .pl-uc-nums { gap:0.4rem; }
+.planes.cuatro .pl-uc-nums div { padding:0.45rem 0.5rem; min-width:0; }
+.planes.cuatro .pl-uc-nums b { font-size:19px; overflow-wrap:anywhere; }
+.planes.cuatro .pl-uc-nums span { font-size:11.5px; line-height:1.3; display:block; }
+@media (max-width:1060px) { .planes.cuatro { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+@media (max-width:900px) { .planes, .planes.cuatro { grid-template-columns:1fr; max-width:560px; margin:0 auto; } }
 @media (max-width:560px) { .hero h1 { font-size:27px; } .hero-in { padding:1.6rem 1rem 1.8rem; } main { padding:1.25rem 1rem 2.5rem; } .top img { height:34px; } }
 </style>
 </head>
@@ -272,10 +356,10 @@ footer { text-align:center; font-size:12.5px; color:var(--muted); padding:0 1.25
   <div class="hero-fila"><div class="hero-txt">
   <p class="hero-k">Tu propuesta de Isapre</p>
   <h1>Esteban, estos son los planes que te recomendamos</h1>
-  <p>Los elegimos con lo que nos contaste: clínicas céntricas, copago fijo de urgencia y un precio que no supere lo que pagas hoy. Los tres cuestan lo mismo o un poco menos que tu plan actual.</p>
+  <p>Los elegimos con lo que nos contaste: clínicas céntricas, copago fijo de urgencia y un precio cercano a lo que pagas hoy, ahora sumando Clínica Santa María. Los tres cuestan entre $3.400 y $6.600 más al mes que tu plan actual.</p>
   <div class="perfil"><span>35 a 44 años</span><span>Solo tú</span><span>Clínica: Clínica Indisa</span><span>Buscas: Clínicas céntricas</span></div>
   </div>
-  <aside class="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg><p>Contrata en octubre y comienza a usar tu nuevo plan desde el <b>1 de diciembre de 2026</b>.<small>Se mantiene tu cobertura actual hasta el 30 de noviembre.</small></p></aside>
+  <aside class="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg><p>Contrata en noviembre y comienza a usar tu nuevo plan desde el <b>1 de enero de 2027</b>.<small>Se mantiene tu cobertura actual hasta el 31 de diciembre.</small></p></aside>
   </div>
 </div></section>
 <main>
@@ -314,17 +398,17 @@ footer { text-align:center; font-size:12.5px; color:var(--muted); padding:0 1.25
     <article class="pl">
       <header class="pl-top">
         <img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31">
-        <span class="pl-cod">13-FCL13AL-26</span>
+        <span class="pl-cod">13-FCL21BL-26</span>
       </header>
-      <h2 class="pl-nom">Life Focus 134A Light</h2>
+      <h2 class="pl-nom">Life Focus 210B Light</h2>
       <div class="pl-precio">
-        <div><strong>$164.700</strong><span>al mes · 3,99 UF</span></div>
-        <p class="pl-exc">Pagas prácticamente <b>lo mismo que hoy</b></p>
+        <div><strong>$169.800</strong><span>al mes · 4,10 UF</span></div>
+        <p class="pl-exc"><b>Por unos $3.400 más al mes</b> de lo que pagas hoy</p>
       </div>
       <div class="pl-uc">
         <p class="pl-t">En Clínica Indisa</p>
-        <div class="pl-uc-nums"><div><b>80%</b><span>Consultas y exámenes</span></div><div><b>100%</b><span>Hospitalización</span></div></div>
-        <p class="pl-uc-urg">Copago fijo en Clínica Indisa y en Clínicas RedSalud Santiago y Providencia</p>
+        <div class="pl-uc-nums"><div><b>80%</b><span>Consultas y exámenes</span></div><div><b>90%</b><span>Hospitalización</span></div></div>
+        <p class="pl-uc-urg">Copago fijo en Clínica Indisa, Clínicas RedSalud y Hospital Clínico UC</p>
       </div>
       <dl class="pl-datos">
 
@@ -333,96 +417,98 @@ footer { text-align:center; font-size:12.5px; color:var(--muted); padding:0 1.25
       <div class="pl-urg">
         <p class="pl-urg-t">Urgencia con copago fijo</p>
         <table class="pl-urg-tb"><thead><tr><th scope="col">Clínica</th><th scope="col">Simple</th><th scope="col">Compleja</th></tr></thead><tbody>
-          <tr><th scope="row">RedSalud<small>Santiago y Providencia</small></th><td><b>0,64 UF</b><small>$26.400</small></td><td><b>1,72 UF</b><small>$70.900</small></td></tr>
-          <tr><th scope="row">Indisa<small>Providencia y Maipú</small></th><td><b>0,78 UF</b><small>$32.200</small></td><td><b>2,25 UF</b><small>$92.800</small></td></tr>
+          <tr><th scope="row">RedSalud<small>Santiago y Providencia</small></th><td><b>0,64 UF</b><small>$26.500</small></td><td><b>1,72 UF</b><small>$71.300</small></td></tr>
+          <tr><th scope="row">Indisa<small>Providencia y Maipú</small></th><td><b>0,78 UF</b><small>$32.300</small></td><td><b>2,25 UF</b><small>$93.200</small></td></tr>
+          <tr><th scope="row">Hospital Clínico UC</th><td><b>0,78 UF</b><small>$32.300</small></td><td><b>2,3 UF</b><small>$95.300</small></td></tr>
         </tbody></table>
         <details class="pl-urg-info"><summary>¿Qué es un copago fijo?</summary><p>Un copago fijo significa que la atención de urgencia tiene ese valor fijo e incluye todo lo que te hagan ahí. En los planes sin copago fijo, la Isapre bonifica cada prestación por separado y, con los topes, la urgencia puede salir muy cara.</p></details>
       </div>
       <ul class="pl-lista">
-        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>100% en hospitalización en Indisa y Clínicas RedSalud Providencia y Santiago</span></li>
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>90% en hospitalización en Indisa y el Hospital Clínico UC, y 100% en Clínica RedSalud Santiago</span></li>
         <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>El copago fijo de urgencia más bajo: 0,64 UF la simple en RedSalud y 0,78 UF en Indisa</span></li>
         <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Kinesiología sin tope en sus prestadores preferentes</span></li>
-        <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>No tiene cobertura preferente en Clínica Santa María ni en el Hospital Clínico UC</span></li>
+        <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>En Clínica Santa María cubre el 50% y no tiene copago fijo de urgencia</span></li>
       </ul>
       <div class="pl-acc">
-        <a class="pl-pdf" href="/planes/consalud-13-fcl13al-26.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_pdf',{propuesta:'PR6FEG',isapre:'Consalud',plan:'13-FCL13AL-26'})">Ver el plan completo (PDF)</a>
-        <a class="pl-wsp" data-plan="0" href="https://wa.me/56966450103?text=Hola%2C%20vi%20mi%20propuesta%20PR6FEG%20en%20Planiapp%20y%20me%20interesa%20el%20plan%20Life%20Focus%20134A%20Light%20de%20Consalud%20(13-FCL13AL-26).%20%C2%BFC%C3%B3mo%20seguimos%3F" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_me_interesa',{propuesta:'PR6FEG',isapre:'Consalud',plan:'13-FCL13AL-26'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Me interesa este plan</a>
+        <a class="pl-pdf" href="/planes/consalud-13-fcl21bl-26.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_pdf',{propuesta:'PR6FEG',isapre:'Consalud',plan:'13-FCL21BL-26'})">Ver el plan completo (PDF)</a>
+        <a class="pl-wsp" data-plan="0" href="https://wa.me/56966450103?text=Hola%2C%20vi%20mi%20propuesta%20PR6FEG%20en%20Planiapp%20y%20me%20interesa%20el%20plan%20Life%20Focus%20210B%20Light%20de%20Consalud%20(13-FCL21BL-26).%20%C2%BFC%C3%B3mo%20seguimos%3F" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_me_interesa',{propuesta:'PR6FEG',isapre:'Consalud',plan:'13-FCL21BL-26'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Me interesa este plan</a>
       </div>
     </article>
     <article class="pl">
       <header class="pl-top">
-        <img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24">
-        <span class="pl-cod">VPG260468</span>
+        <img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31">
+        <span class="pl-cod">13-LF117-26</span>
       </header>
-      <h2 class="pl-nom">Vanguardia Plus Gold</h2>
+      <h2 class="pl-nom">Life Full 110</h2>
       <div class="pl-precio">
-        <div><strong>$165.500</strong><span>al mes · 4,01 UF</span></div>
-        <p class="pl-exc">Pagas prácticamente <b>lo mismo que hoy</b></p>
+        <div><strong>$173.000</strong><span>al mes · 4,18 UF</span></div>
+        <p class="pl-exc"><b>Por unos $6.600 más al mes</b> de lo que pagas hoy</p>
       </div>
       <div class="pl-uc">
         <p class="pl-t">En Clínica Indisa</p>
         <div class="pl-uc-nums"><div><b>70%</b><span>Consultas y exámenes</span></div><div><b>90%</b><span>Hospitalización</span></div></div>
-        <p class="pl-uc-urg">En Indisa no tiene copago fijo: se cubre como atención ambulatoria (70%). Copago fijo en Clínica Santa María y en Clínica Dávila</p>
+        <p class="pl-uc-urg">Copago fijo en Clínica Indisa, Santa María y Hospital Clínico UC</p>
       </div>
       <dl class="pl-datos">
 
-        <div><dt>En enfermedades graves</dt><dd>Prótesis sin tope en hospitalización; medicamentos, materiales y quimioterapia hasta 800 UF al año.</dd></div>
+        <div><dt>En enfermedades graves</dt><dd>Prótesis hasta 150 UF; medicamentos, materiales y quimioterapia hasta 700 UF al año. Con la CAEC, pagas como máximo 126 UF por enfermedad catastrófica.</dd></div>
       </dl>
       <div class="pl-urg">
         <p class="pl-urg-t">Urgencia con copago fijo</p>
         <table class="pl-urg-tb"><thead><tr><th scope="col">Clínica</th><th scope="col">Simple</th><th scope="col">Compleja</th></tr></thead><tbody>
-          <tr><th scope="row">Santa María</th><td><b>1,5 UF</b><small>$61.900</small></td><td><b>6 UF</b><small>$247.400</small></td></tr>
-          <tr><th scope="row">Dávila<small>Recoleta y Vespucio</small></th><td><b>0,7 UF</b><small>$28.900</small></td><td><b>2,5 UF</b><small>$103.100</small></td></tr>
+          <tr><th scope="row">Indisa<small>Providencia y Maipú</small></th><td><b>1,17 UF</b><small>$48.500</small></td><td><b>3,41 UF</b><small>$141.300</small></td></tr>
+          <tr><th scope="row">Santa María</th><td><b>2,02 UF</b><small>$83.700</small></td><td><b>8,07 UF</b><small>$334.300</small></td></tr>
+          <tr><th scope="row">Hospital Clínico UC</th><td><b>1,74 UF</b><small>$72.100</small></td><td><b>5,28 UF</b><small>$218.700</small></td></tr>
         </tbody></table>
         <details class="pl-urg-info"><summary>¿Qué es un copago fijo?</summary><p>Un copago fijo significa que la atención de urgencia tiene ese valor fijo e incluye todo lo que te hagan ahí. En los planes sin copago fijo, la Isapre bonifica cada prestación por separado y, con los topes, la urgencia puede salir muy cara.</p></details>
       </div>
       <ul class="pl-lista">
-        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>La mejor en Clínica Santa María y el Hospital Clínico UC: 80% en hospitalización</span></li>
-        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Copago fijo de urgencia en Santa María y en Clínica Dávila</span></li>
-        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Su Arancel Vanguardia cubre prestaciones nuevas, como cirugía robótica y radiocirugía</span></li>
-        <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Kinesiología con tope de 4,2 UF al año</span></li>
-        <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>En Indisa, RedSalud y el Hospital Clínico UC la urgencia no tiene copago fijo</span></li>
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>100% en hospitalización en Clínicas RedSalud Providencia y Santiago, y 90% en Indisa</span></li>
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Copago fijo de urgencia en Indisa, Santa María y el Hospital Clínico UC</span></li>
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Medicamentos, materiales y quimioterapia hasta 700 UF al año, el tope más alto de los tres</span></li>
+        <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>En Clínica Santa María cubre el 50%, y en el Hospital Clínico UC el 60%</span></li>
       </ul>
       <div class="pl-acc">
-        <a class="pl-pdf" href="/planes/vida-tres-vpg260468.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_pdf',{propuesta:'PR6FEG',isapre:'Vida Tres',plan:'VPG260468'})">Ver el plan completo (PDF)</a>
-        <a class="pl-wsp" data-plan="1" href="https://wa.me/56966450103?text=Hola%2C%20vi%20mi%20propuesta%20PR6FEG%20en%20Planiapp%20y%20me%20interesa%20el%20plan%20Vanguardia%20Plus%20Gold%20de%20Vida%20Tres%20(VPG260468).%20%C2%BFC%C3%B3mo%20seguimos%3F" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_me_interesa',{propuesta:'PR6FEG',isapre:'Vida Tres',plan:'VPG260468'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Me interesa este plan</a>
+        <a class="pl-pdf" href="/planes/consalud-13-lf117-26.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_pdf',{propuesta:'PR6FEG',isapre:'Consalud',plan:'13-LF117-26'})">Ver el plan completo (PDF)</a>
+        <a class="pl-wsp" data-plan="1" href="https://wa.me/56966450103?text=Hola%2C%20vi%20mi%20propuesta%20PR6FEG%20en%20Planiapp%20y%20me%20interesa%20el%20plan%20Life%20Full%20110%20de%20Consalud%20(13-LF117-26).%20%C2%BFC%C3%B3mo%20seguimos%3F" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_me_interesa',{propuesta:'PR6FEG',isapre:'Consalud',plan:'13-LF117-26'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Me interesa este plan</a>
       </div>
     </article>
     <article class="pl">
       <header class="pl-top">
-        <img class="lg-nueva-masvida" src="/logos/nueva-masvida.png" alt="Isapre Nueva Masvida" width="99" height="29">
-        <span class="pl-cod">PM261019</span>
+        <img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31">
+        <span class="pl-cod">13-FCL297L-26</span>
       </header>
-      <h2 class="pl-nom">Pleno Max</h2>
+      <h2 class="pl-nom">Life Focus 290 Light</h2>
       <div class="pl-precio">
-        <div><strong>$162.300</strong><span>al mes · 3,94 UF</span></div>
-        <p class="pl-exc">Ahorras unos <b>$3.300</b> al mes comparado con lo que pagas hoy</p>
+        <div><strong>$173.000</strong><span>al mes · 4,18 UF</span></div>
+        <p class="pl-exc"><b>Por unos $6.600 más al mes</b> de lo que pagas hoy</p>
       </div>
       <div class="pl-uc">
         <p class="pl-t">En Clínica Indisa</p>
-        <div class="pl-uc-nums"><div><b>80%</b><span>Consultas y exámenes</span></div><div><b>90%</b><span>Hospitalización</span></div></div>
-        <p class="pl-uc-urg">Copago fijo en Clínica Indisa, Santa María, Hospital Clínico UC y Meds: 1,2 UF la simple y 3 UF la compleja</p>
+        <div class="pl-uc-nums"><div><b>70%</b><span>Consultas y exámenes</span></div><div><b>80%</b><span>Hospitalización</span></div></div>
+        <p class="pl-uc-urg">Copago fijo en Clínica Indisa, Hospital Clínico UC y Santa María</p>
       </div>
       <dl class="pl-datos">
 
-        <div class="mal"><dt>En enfermedades graves</dt><dd>Prótesis hasta 15 UF, quimioterapia hasta 150 UF, medicamentos hasta 360 UF y materiales hasta 340 UF al año.</dd></div>
+        <div><dt>En enfermedades graves</dt><dd>Prótesis hasta 150 UF; medicamentos, materiales y quimioterapia hasta 500 UF al año. Con la CAEC, pagas como máximo 126 UF por enfermedad catastrófica.</dd></div>
       </dl>
       <div class="pl-urg">
         <p class="pl-urg-t">Urgencia con copago fijo</p>
         <table class="pl-urg-tb"><thead><tr><th scope="col">Clínica</th><th scope="col">Simple</th><th scope="col">Compleja</th></tr></thead><tbody>
-          <tr><th scope="row">Indisa y Santa María<small>también H. Clínico UC y Meds</small></th><td><b>1,2 UF</b><small>$49.500</small></td><td><b>3 UF</b><small>$123.700</small></td></tr>
+          <tr><th scope="row">Indisa y Hospital Clínico UC</th><td><b>1,14 UF</b><small>$47.200</small></td><td><b>3,44 UF</b><small>$142.500</small></td></tr>
+          <tr><th scope="row">Santa María<small>también San Carlos de Apoquindo</small></th><td><b>1,35 UF</b><small>$55.900</small></td><td><b>4,4 UF</b><small>$182.300</small></td></tr>
         </tbody></table>
         <details class="pl-urg-info"><summary>¿Qué es un copago fijo?</summary><p>Un copago fijo significa que la atención de urgencia tiene ese valor fijo e incluye todo lo que te hagan ahí. En los planes sin copago fijo, la Isapre bonifica cada prestación por separado y, con los topes, la urgencia puede salir muy cara.</p></details>
       </div>
       <ul class="pl-lista">
-        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Copago fijo de urgencia en Indisa, Santa María y el Hospital Clínico UC</span></li>
-        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>100% en hospitalización en Clínicas RedSalud Providencia y Santiago</span></li>
-        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>El precio más bajo de los tres</span></li>
-        <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Sus topes en enfermedades graves son bajos: prótesis hasta 15 UF y quimioterapia hasta 150 UF al año</span></li>
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>La mejor en Clínica Santa María: 70% en hospitalización y en consultas, con copago fijo de urgencia</span></li>
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>80% en hospitalización en Indisa y el Hospital Clínico UC</span></li>
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Kinesiología sin tope en sus prestadores preferentes</span></li>
+        <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Consultas al 70% en Indisa y en Clínicas RedSalud</span></li>
       </ul>
       <div class="pl-acc">
-        <a class="pl-pdf" href="/planes/nueva-masvida-pm261019.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_pdf',{propuesta:'PR6FEG',isapre:'Nueva Masvida',plan:'PM261019'})">Ver el plan completo (PDF)</a>
-        <a class="pl-wsp" data-plan="2" href="https://wa.me/56966450103?text=Hola%2C%20vi%20mi%20propuesta%20PR6FEG%20en%20Planiapp%20y%20me%20interesa%20el%20plan%20Pleno%20Max%20de%20Nueva%20Masvida%20(PM261019).%20%C2%BFC%C3%B3mo%20seguimos%3F" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_me_interesa',{propuesta:'PR6FEG',isapre:'Nueva Masvida',plan:'PM261019'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Me interesa este plan</a>
+        <a class="pl-pdf" href="/planes/consalud-13-fcl297l-26.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_pdf',{propuesta:'PR6FEG',isapre:'Consalud',plan:'13-FCL297L-26'})">Ver el plan completo (PDF)</a>
+        <a class="pl-wsp" data-plan="2" href="https://wa.me/56966450103?text=Hola%2C%20vi%20mi%20propuesta%20PR6FEG%20en%20Planiapp%20y%20me%20interesa%20el%20plan%20Life%20Focus%20290%20Light%20de%20Consalud%20(13-FCL297L-26).%20%C2%BFC%C3%B3mo%20seguimos%3F" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_me_interesa',{propuesta:'PR6FEG',isapre:'Consalud',plan:'13-FCL297L-26'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Me interesa este plan</a>
       </div>
     </article>
   </div>
@@ -435,45 +521,41 @@ footer { text-align:center; font-size:12.5px; color:var(--muted); padding:0 1.25
     <p class="cmp-hint">Desliza la tabla para ver los 3 planes →</p>
     <div class="comp-scroll">
       <table>
-        <thead><tr><th scope="col" class="cmp-kh">Cobertura</th><th scope="col"><img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31"><small>Life Focus 134A Light</small></th><th scope="col"><img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24"><small>Vanguardia Plus Gold</small></th><th scope="col"><img class="lg-nueva-masvida" src="/logos/nueva-masvida.png" alt="Isapre Nueva Masvida" width="99" height="29"><small>Pleno Max</small></th></tr></thead>
+        <thead><tr><th scope="col" class="cmp-kh">Cobertura</th><th scope="col"><img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31"><small>Life Focus 210B Light</small></th><th scope="col"><img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31"><small>Life Full 110</small></th><th scope="col"><img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31"><small>Life Focus 290 Light</small></th></tr></thead>
         <tbody>
-          <tr><th scope="row">Precio para ti</th><td><b>$164.700</b> al mes (3,99 UF)</td><td><b>$165.500</b> al mes (4,01 UF)</td><td><b>$162.300</b> al mes (3,94 UF)</td></tr>          <tr><th scope="row">Ahorro comparado con hoy</th><td>Lo mismo que hoy</td><td>Lo mismo que hoy</td><td><b>$3.300</b> al mes</td></tr>
-          <tr><th scope="row">Clínica Indisa Providencia</th><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>100% en hospitalización y 80% en consultas</td><td>90% en hospitalización y 70% en consultas</td><td>90% en hospitalización y 80% en consultas</td></tr>
-          <tr><th scope="row">Clínicas RedSalud Providencia y Santiago</th><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>100% en hospitalización y 80% en consultas</td><td>Santiago: 100% en hospitalización y 80% en consultas. Providencia: 90% y 70%</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>100% en hospitalización y 80% en consultas</td></tr>
-          <tr><th scope="row">Clínica Santa María</th><td class="mal"><span class="cmp-ico mal" aria-hidden="true">!</span>No está en su red preferente: rige la libre elección</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>80% en hospitalización y 60% en consultas</td><td>70% en hospitalización y consultas</td></tr>
-          <tr><th scope="row">Hospital Clínico UC</th><td class="mal"><span class="cmp-ico mal" aria-hidden="true">!</span>No está en su red preferente: rige la libre elección</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>80% en hospitalización y 60% en consultas</td><td>70% en hospitalización y consultas</td></tr>
-          <tr><th scope="row">Copago fijo en urgencias (simple / compleja)</th><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>RedSalud: 0,64 / 1,72 UF. Indisa: 0,78 / 2,25 UF. En Santa María y Hospital Clínico UC no tiene</td><td>Santa María: 1,5 / 6 UF. Dávila: 0,7 / 2,5 UF. En Indisa, RedSalud y Hospital Clínico UC rige la cobertura ambulatoria</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Indisa, Santa María y Hospital Clínico UC: 1,2 / 3 UF. En RedSalud rige la cobertura ambulatoria</td></tr>
-          <tr><th scope="row">Kinesiología</th><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>80%, sin tope</td><td class="mal"><span class="cmp-ico mal" aria-hidden="true">!</span>Con tope de 4,2 UF al año</td><td>Con tope de 9 UF al año</td></tr>
-          <tr><th scope="row">Prótesis y órtesis</th><td>100% en hospitalización, hasta 150 UF al año</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Sin tope en hospitalización</td><td class="mal"><span class="cmp-ico mal" aria-hidden="true">!</span>Hasta 15 UF al año en hospitalización</td></tr>
-          <tr><th scope="row">Procedimientos sin código Fonasa</th><td>Cubre lo que está en el Arancel Consalud</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Sí: su Arancel Vanguardia incluye procedimientos nuevos, como cirugía robótica y radiocirugía</td><td>Cubre lo que está en el Arancel Nueva Masvida</td></tr>
+          <tr><th scope="row">Precio para ti</th><td><b>$169.800</b> al mes (4,10 UF)</td><td><b>$173.000</b> al mes (4,18 UF)</td><td><b>$173.000</b> al mes (4,18 UF)</td></tr>          <tr><th scope="row">Comparado con lo que pagas hoy</th><td><b>$3.400</b> más al mes</td><td><b>$6.600</b> más al mes</td><td><b>$6.600</b> más al mes</td></tr>
+          <tr><th scope="row">Clínica Indisa Providencia</th><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>90% en hospitalización y 80% en consultas</td><td>90% en hospitalización y 70% en consultas</td><td>80% en hospitalización y 70% en consultas</td></tr>
+          <tr><th scope="row">Clínicas RedSalud Providencia y Santiago</th><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Santiago: 100% en hospitalización y 80% en consultas. Providencia: 90% y 80%</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>100% en hospitalización y 70% en consultas (80% en Centros Médicos RedSalud)</td><td>Santiago: 100% en hospitalización. Providencia: 90%. Consultas al 70% (80% en Centros Médicos RedSalud)</td></tr>
+          <tr><th scope="row">Clínica Santa María</th><td>50% en hospitalización y en consultas</td><td>50% en hospitalización y en consultas</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>70% en hospitalización y en consultas</td></tr>
+          <tr><th scope="row">Hospital Clínico UC</th><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>90% en hospitalización y 80% en consultas</td><td>60% en hospitalización y en consultas</td><td>80% en hospitalización y 70% en consultas</td></tr>
+          <tr><th scope="row">Copago fijo en urgencias (simple / compleja)</th><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span><b>RedSalud: 0,64 / 1,72 UF</b>. Indisa: 0,78 / 2,25 UF. Hospital Clínico UC: 0,78 / 2,3 UF. En Santa María no tiene</td><td>Indisa: 1,17 / 3,41 UF. Santa María: 2,02 / 8,07 UF. Hospital Clínico UC: 1,74 / 5,28 UF. En RedSalud Providencia y Santiago no tiene</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Indisa y Hospital Clínico UC: 1,14 / 3,44 UF. <b>Santa María: 1,35 / 4,4 UF</b>. En RedSalud no tiene</td></tr>
+          <tr><th scope="row">Kinesiología</th><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>80%, sin tope</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Sin tope: 70% (80% en Centros Médicos RedSalud)</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Sin tope: 70% (80% en Centros Médicos RedSalud)</td></tr>
+          <tr><th scope="row">Prótesis y órtesis</th><td>Hasta 150 UF al año en hospitalización</td><td>Hasta 150 UF al año en hospitalización</td><td>Hasta 150 UF al año en hospitalización</td></tr>
+          <tr><th scope="row">Procedimientos sin código Fonasa</th><td>Cubre lo que está en el Arancel Consalud</td><td>Cubre lo que está en el Arancel Consalud</td><td>Cubre lo que está en el Arancel Consalud</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section class="estad">
-    <h2>Reclamos y licencias médicas de cada Isapre</h2>
+    <h2>Reclamos y licencias médicas de la Isapre</h2>
     <div class="estad-grid">
       <details class="estad-i"><summary><img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31"><span>Ver reclamos y licencias</span></summary>
         <div class="estad-c"><p><b>11,3</b> reclamos por cada 1.000 cotizantes</p><p>Licencias médicas: aprobó el <b>81%</b> y rechazó el 19%</p></div></details>
-      <details class="estad-i bien"><summary><img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24"><span>Ver reclamos y licencias</span></summary>
-        <div class="estad-c"><p><b>8,5</b> reclamos por cada 1.000 cotizantes</p><p>Licencias médicas: aprobó el <b>85%</b> y rechazó el 15%</p></div></details>
-      <details class="estad-i mal"><summary><img class="lg-nueva-masvida" src="/logos/nueva-masvida.png" alt="Isapre Nueva Masvida" width="99" height="29"><span>Ver reclamos y licencias</span></summary>
-        <div class="estad-c"><p><b>12,5</b> reclamos por cada 1.000 cotizantes</p><p>Licencias médicas: aprobó el <b>76%</b> y rechazó el 24%</p></div></details>
     </div>
     <p class="estad-f">Datos publicados por la Superintendencia de Salud (Radiografía de Isapres, segundo trimestre de 2025). <a href="/isapre-con-menos-reclamos" target="_blank" rel="noopener">Ver las 7 Isapres →</a></p>
   </section>
 
   <section class="porque">
     <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>¿Por qué estos tres planes?</h2>
-    <p>Los seleccionamos porque, según tu perfil, tienen cobertura preferente en clínicas céntricas, copago fijo de urgencia y no cuestan más de lo que pagas hoy.</p>
+    <p>Los seleccionamos porque, según tu perfil, tienen cobertura preferente en clínicas céntricas y copago fijo de urgencia, y cuestan casi lo mismo que pagas hoy. Ahora suman Clínica Santa María: el Life Focus 290 Light la cubre al 70% y los otros dos al 50%.</p>
     <p>Si quieres ver más opciones, pídeselo a tu ejecutivo y te prepara otras. Y si te acomoda pagar un poco más para mejorar tus coberturas, cuéntanos cuánto y te seguimos armando propuestas con ese presupuesto.</p>
   </section>
 
   <section class="notas">
     <h2>Para que lo tengas claro</h2>
     <ul>
-      <li>Los precios son referenciales, con la UF de hoy ($41.200). El precio de cada plan es su precio base por tu factor de edad (1,3) más el GES de cada Isapre, y se paga en UF.</li>
+      <li>Los precios son referenciales, con la UF de hoy ($41.400). El precio de cada plan es su precio base por tu factor de edad (1,3) más el GES de cada Isapre, y se paga en UF.</li>
       <li>La cobertura preferente rige en los prestadores indicados en cada plan, con médicos del staff y usando bonos. Fuera de ellos, rige la cobertura de libre elección.</li>
       <li>Para entrar a cualquier Isapre se completa una declaración de salud, y la aceptación depende de ella.</li>
       <li>El detalle completo de cada plan está en su PDF. Ante cualquier duda, te lo explicamos por WhatsApp.</li>
@@ -486,15 +568,15 @@ footer { text-align:center; font-size:12.5px; color:var(--muted); padding:0 1.25
     <a href="https://wa.me/56966450103" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_duda',{propuesta:'PR6FEG'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Continuar con mi ejecutivo por WhatsApp</a>
   </section>
 </main>
-<footer>Planiapp · Asesoría con ejecutivos inscritos en la Superintendencia de Salud · Propuesta preparada el 29 de octubre de 2026</footer>
+<footer>Planiapp · Asesoría con ejecutivos inscritos en la Superintendencia de Salud · Propuesta preparada el 28 de noviembre de 2026</footer>
 <script>if (typeof gtag === 'function') gtag('event', 'propuesta_vista', { propuesta: 'PR6FEG' });</script>
 <script>
 // Elegir un plan: pantalla de confirmación (sin pedir el WhatsApp ni pasar por Make). Al confirmar se abre el mismo chat de WhatsApp
 // con el plan y el precio escritos; los datos de afiliación, si los completa, también los manda la persona desde su WhatsApp.
 (function () {
-  const PLANES = [{"isapre":"Consalud","plan":"Life Focus 134A Light","cod":"13-FCL13AL-26","logo":"/logos/consalud.png","lg":"lg-consalud","lw":94,"lh":31,"precio":"$164.700 al mes · 3,99 UF"},{"isapre":"Vida Tres","plan":"Vanguardia Plus Gold","cod":"VPG260468","logo":"/logos/vida-tres.png","lg":"lg-vida-tres","lw":123,"lh":24,"precio":"$165.500 al mes · 4,01 UF"},{"isapre":"Nueva Masvida","plan":"Pleno Max","cod":"PM261019","logo":"/logos/nueva-masvida.png","lg":"lg-nueva-masvida","lw":99,"lh":29,"precio":"$162.300 al mes · 3,94 UF"}];
+  const PLANES = [{"isapre":"Consalud","plan":"Life Focus 210B Light","cod":"13-FCL21BL-26","logo":"/logos/consalud.png","lg":"lg-consalud","lw":94,"lh":31,"precio":"$169.800 al mes · 4,10 UF"},{"isapre":"Consalud","plan":"Life Full 110","cod":"13-LF117-26","logo":"/logos/consalud.png","lg":"lg-consalud","lw":94,"lh":31,"precio":"$173.000 al mes · 4,18 UF"},{"isapre":"Consalud","plan":"Life Focus 290 Light","cod":"13-FCL297L-26","logo":"/logos/consalud.png","lg":"lg-consalud","lw":94,"lh":31,"precio":"$173.000 al mes · 4,18 UF"}];
   const $ = id => document.getElementById(id);
-  const lista = document.querySelector('.planes'), seguro = document.querySelector('.seguro'), comp = document.querySelector('.comp'), notas = document.querySelector('.notas'), porque = document.querySelector('.porque'), estad = document.querySelector('.estad'), cierre = document.querySelector('.cierre'), el = $('eleccion');
+  const lista = document.querySelector('.planes'), seguro = document.querySelector('.seguro'), comp = document.querySelector('.comp'), notas = document.querySelector('.notas'), porque = document.querySelector('.porque'), noEleg = document.querySelector('.no-eleg'), emb = document.querySelector('.emb'), estad = document.querySelector('.estad'), cierre = document.querySelector('.cierre'), el = $('eleccion');
   let elegido = null;
   document.querySelectorAll('.pl-wsp[data-plan]').forEach(a => a.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
@@ -503,10 +585,10 @@ footer { text-align:center; font-size:12.5px; color:var(--muted); padding:0 1.25
     $('el-logo').src = elegido.logo; $('el-logo').className = elegido.lg; $('el-logo').alt = 'Isapre ' + elegido.isapre; $('el-logo').width = elegido.lw; $('el-logo').height = elegido.lh;
     $('el-nom').textContent = elegido.plan + ' · ' + elegido.isapre; $('el-precio').textContent = elegido.precio;
     document.querySelectorAll('.el-isa').forEach(s => s.textContent = elegido.isapre);
-    [lista, comp, seguro, estad, porque, notas, cierre].forEach(x => x && (x.hidden = true)); el.hidden = false;
+    [lista, comp, seguro, emb, estad, porque, noEleg, notas, cierre].forEach(x => x && (x.hidden = true)); el.hidden = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }));
-  $('el-volver').addEventListener('click', () => { el.hidden = true; [lista, comp, seguro, estad, porque, notas, cierre].forEach(x => x && (x.hidden = false)); });
+  $('el-volver').addEventListener('click', () => { el.hidden = true; [lista, comp, seguro, emb, estad, porque, noEleg, notas, cierre].forEach(x => x && (x.hidden = false)); });
   $('el-form').addEventListener('submit', e => {
     e.preventDefault();
     const texto = 'Hola, elegí el plan ' + elegido.plan + ' de ' + elegido.isapre + ' (' + elegido.cod + ') en mi propuesta PR6FEG, a ' + elegido.precio + '. ¿Cómo seguimos?';
