@@ -216,6 +216,29 @@ main { max-width:1100px; margin:0 auto; padding:1.75rem 1.25rem 3rem; }
 .seg-sum-grid em { font-style:normal; font-size:13px; font-weight:700; color:var(--green-dark); background:var(--green-light); border-radius:999px; padding:0.2rem 0.65rem; margin-top:0.25rem; }
 .seg-notas { margin-top:0.9rem; padding-left:1.1rem; font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:0.25rem; }
 .seg-pdf { display:inline-flex; margin-top:0.85rem; font-size:14px; font-weight:700; color:var(--purple); text-decoration:none; background:var(--white); border:1.5px solid #DCD8FB; border-radius:999px; padding:0.5rem 1rem; }
+.segs-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:0.8rem; margin-top:1rem; }
+.segs-c { display:flex; flex-direction:column; gap:0.3rem; }
+.segs-cl { font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#0B8A84; }
+.seguro .segs-c h3 { margin-bottom:0; }
+.segs-em { font-size:12.5px; color:var(--muted); }
+.segs-logo { height:64px; display:flex; align-items:center; margin-bottom:0.45rem; padding-bottom:0.6rem; border-bottom:1px solid var(--border); }
+.segs-logo img { display:block; max-height:40px; max-width:190px; width:auto; height:auto; object-fit:contain; }
+.segs-items { list-style:none; display:flex; flex-direction:column; margin-top:0.5rem; }
+.segs-items li { display:flex; flex-direction:column; gap:0.1rem; padding:0.55rem 0.7rem; margin-bottom:0.4rem; background:#F2FAF9; border-left:3px solid #0B8A84; border-radius:0 10px 10px 0; }
+.segs-items .k { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#0B6F6A; }
+.segs-items .v { font-family:'Inter',sans-serif; font-size:16.5px; font-weight:800; color:var(--purple-dark); line-height:1.25; }
+.segs-items .d { font-size:12.5px; color:var(--muted); line-height:1.35; }
+.cuanto table { min-width:640px; font-size:13px; }
+.comp.cuanto th, .comp.cuanto td { padding:0.5rem 0.7rem; }
+.comp.cuanto th[scope="row"], .comp.cuanto thead th:first-child { width:150px; }
+.comp.cuanto .cmp-grupo th, .comp.cuanto .cmp-grupo td { padding:0.4rem 0.7rem; }
+.comp.cuanto .cmp-chips { gap:0.3rem; }
+.segs-precio { font-size:13px; color:var(--text); margin-top:0.4rem; line-height:1.45; }
+.segs-c .seg-pdf { align-self:flex-start; margin-top:auto; font-size:13px; padding:0.4rem 0.9rem; }
+.segs-c .segs-precio + .seg-pdf { margin-top:0.6rem; }
+.cuanto .cmp-intro { font-size:14.5px; color:var(--muted); margin:0 0 0.8rem; max-width:760px; }
+.comp .cmp-grupo th { position:sticky; left:0; z-index:1; background:var(--purple-light); color:var(--purple-dark); font-weight:800; font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; border-right:1px solid var(--border); }
+.comp .cmp-grupo td { background:var(--purple-light); }
 .estad { margin-top:2rem; background:var(--purple-light); border:1px solid #DCD9FB; border-radius:20px; padding:1.2rem 1.25rem; }
 .estad h2 { font-family:'Inter',sans-serif; font-size:20px; font-weight:800; color:var(--purple-dark); margin-bottom:0.8rem; }
 .estad-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap:0.7rem; align-items:start; }
@@ -333,8 +356,8 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
   <div class="hero-fila"><div class="hero-txt">
   <p class="hero-k">Tu propuesta de Isapre</p>
   <h1>Jorge, estos son los planes que te recomendamos</h1>
-  <p>Los elegimos con lo que nos contaste: buena cobertura para ti y tus 4 cargas en Clínica San Carlos de Apoquindo y la Red UC Christus, y si se puede, en Clínica Las Condes y Clínica Universidad de los Andes, cuidando la relación precio y calidad. Para tu 7% consideramos la renta tope imponible, así que llega hasta $260.900 al mes.</p>
-  <div class="perfil"><span>35 a 44 años</span><span>Tú y 4 cargas</span><span>Tu 7%: <b>$260.900</b></span><span>Clínicas: San Carlos, UC, Las Condes y Los Andes</span><span>Buscas: Precio y calidad</span></div>
+  <p>Los elegimos con lo que nos contaste: buena cobertura para ti y tus 4 cargas en Clínica San Carlos de Apoquindo y la Red UC Christus, y si se puede, en Clínica Las Condes y Clínica Universidad de los Andes, con planes de unos $700.000 al mes, sin seguro complementario. Para tu 7% consideramos la renta tope imponible, así que llega hasta $261.000 al mes.</p>
+  <div class="perfil"><span>35 a 44 años</span><span>Tú y 4 cargas</span><span>Tu 7%: <b>$261.000</b></span><span>Clínicas: San Carlos, UC, Las Condes y Los Andes</span><span>Buscas: Precio y calidad</span></div>
   </div>
   <aside class="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg><p>Contrata en noviembre y comienza a usar tu nuevo plan desde el <b>1 de enero de 2027</b>.<small>Se mantiene tu cobertura actual hasta el 31 de diciembre.</small></p></aside>
   </div>
@@ -375,12 +398,12 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
     <article class="pl">
       <header class="pl-top">
         <img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31">
-        <span class="pl-cod">13-FCL327L-26</span>
+        <span class="pl-cod">13-LF287-26</span>
       </header>
-      <h2 class="pl-nom">Life Focus 320 Light</h2>
+      <h2 class="pl-nom">Life Full 280</h2>
       <div class="pl-precio">
-        <div><strong>$630.200</strong><span>al mes · 15,22 UF</span></div>
-        <p class="pl-exc">Pagarías <b>$369.300 más al mes</b> sobre tu 7%</p>
+        <div><strong>$698.200</strong><span>al mes · 16,86 UF</span></div>
+        <p class="pl-exc">Pagarías <b>$437.200 más al mes</b> sobre tu 7%</p>
       </div>
       <div class="pl-uc">
         <p class="pl-t">En Clínica San Carlos de Apoquindo</p>
@@ -389,81 +412,41 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
       </div>
       <dl class="pl-datos">
 
-        <div><dt>En enfermedades graves</dt><dd>Medicamentos, materiales y quimioterapia hasta 500 UF al año cada uno, y prótesis hasta 150 UF. Con la CAEC, pagas como máximo 126 UF por enfermedad catastrófica.</dd></div>
+        <div><dt>En enfermedades graves</dt><dd>Medicamentos, materiales y quimioterapia hasta 700 UF al año cada uno, y prótesis hasta 150 UF. Con la CAEC, pagas como máximo 126 UF por enfermedad catastrófica.</dd></div>
       </dl>
       <div class="pl-urg">
         <p class="pl-urg-t">Urgencia con copago fijo</p>
         <table class="pl-urg-tb"><thead><tr><th scope="col">Clínica</th><th scope="col">Simple</th><th scope="col">Compleja</th></tr></thead><tbody>
-          <tr><th scope="row">San Carlos<small>Niños: 0,76 / 2,18 UF</small></th><td><b>0,9 UF</b><small>$37.300</small></td><td><b>2,94 UF</b><small>$121.800</small></td></tr>
-          <tr><th scope="row">Hospital Clínico UC<small>Niños: 0,73 / 1,58 UF</small></th><td><b>0,76 UF</b><small>$31.500</small></td><td><b>2,29 UF</b><small>$94.900</small></td></tr>
+          <tr><th scope="row">San Carlos<small>Niños: 0,77 / 2,2 UF</small></th><td><b>0,91 UF</b><small>$37.700</small></td><td><b>2,97 UF</b><small>$123.000</small></td></tr>
+          <tr><th scope="row">Hospital Clínico UC<small>Niños: 0,77 / 1,58 UF</small></th><td><b>0,78 UF</b><small>$32.300</small></td><td><b>2,34 UF</b><small>$96.900</small></td></tr>
         </tbody></table>
         <details class="pl-urg-info"><summary>¿Qué es un copago fijo?</summary><p>Un copago fijo significa que la atención de urgencia tiene ese valor fijo e incluye todo lo que te hagan ahí. En los planes sin copago fijo, la Isapre bonifica cada prestación por separado y, con los topes, la urgencia puede salir muy cara.</p></details>
       </div>
       <ul class="pl-lista">
         <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>80% en hospitalización y en consultas en San Carlos, sin tope</span></li>
-        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>80% en hospitalización en el Hospital Clínico UC y en consultas en la Red UC Christus</span></li>
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>90% en hospitalización en el Hospital Clínico UC y 80% en consultas en la Red UC Christus</span></li>
         <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Kinesiología sin tope, al 80% en sus prestadores preferentes</span></li>
         <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>No incluye Clínica Las Condes ni Clínica Universidad de los Andes</span></li>
         <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Prótesis hasta 150 UF al año</span></li>
       </ul>
       <div class="pl-acc">
-        <a class="pl-pdf" href="/planes/consalud-13-fcl327l-26.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_pdf',{propuesta:'PRRQG9',isapre:'Consalud',plan:'13-FCL327L-26'})">Ver el plan completo (PDF)</a>
-        <a class="pl-wsp" data-plan="0" href="https://wa.me/56966450103?text=Hola%2C%20vi%20mi%20propuesta%20PRRQG9%20en%20Planiapp%20y%20me%20interesa%20el%20plan%20Life%20Focus%20320%20Light%20de%20Consalud%20(13-FCL327L-26).%20%C2%BFC%C3%B3mo%20seguimos%3F" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_me_interesa',{propuesta:'PRRQG9',isapre:'Consalud',plan:'13-FCL327L-26'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Me interesa este plan</a>
-      </div>
-    </article>
-    <article class="pl">
-      <header class="pl-top">
-        <img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24">
-        <span class="pl-cod">VPRPO260779</span>
-      </header>
-      <h2 class="pl-nom">Vanguardia Premium Platinum One 79</h2>
-      <div class="pl-precio">
-        <div><strong>$604.700</strong><span>al mes · 14,60 UF</span></div>
-        <p class="pl-exc">Pagarías <b>$343.800 más al mes</b> sobre tu 7%</p>
-      </div>
-      <div class="pl-uc">
-        <p class="pl-t">En Clínica San Carlos de Apoquindo</p>
-        <div class="pl-uc-nums"><div><b>50%</b><span>Consultas y exámenes</span></div><div><b>70%</b><span>Hospitalización</span></div></div>
-        <p class="pl-uc-urg">Sin copago fijo en San Carlos</p>
-      </div>
-      <dl class="pl-datos">
-
-        <div><dt>En enfermedades graves</dt><dd>Prótesis sin tope; medicamentos, materiales y quimioterapia hasta 1.200 UF al año.</dd></div>
-      </dl>
-      <div class="pl-urg">
-        <p class="pl-urg-t">Urgencia con copago fijo</p>
-        <table class="pl-urg-tb"><thead><tr><th scope="col">Clínica</th><th scope="col">Simple</th><th scope="col">Compleja</th></tr></thead><tbody>
-          <tr><th scope="row">Las Condes<small>Niños: 1,9 / 3,6 UF</small></th><td><b>2 UF</b><small>$82.800</small></td><td><b>5,5 UF</b><small>$227.800</small></td></tr>
-          <tr><th scope="row">Universidad de los Andes<small>Niños: 2,2 / 6,3 UF</small></th><td><b>2,4 UF</b><small>$99.400</small></td><td><b>7,7 UF</b><small>$318.900</small></td></tr>
-        </tbody></table>
-        <details class="pl-urg-info"><summary>¿Qué es un copago fijo?</summary><p>Un copago fijo significa que la atención de urgencia tiene ese valor fijo e incluye todo lo que te hagan ahí. En los planes sin copago fijo, la Isapre bonifica cada prestación por separado y, con los topes, la urgencia puede salir muy cara.</p></details>
-      </div>
-      <ul class="pl-lista">
-        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Cubre Clínica Las Condes y Clínica Universidad de los Andes al 70% en hospitalización</span></li>
-        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>90% en hospitalización en el Hospital Clínico UC y 70% en consultas en la Red UC Christus</span></li>
-        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Prótesis sin tope; medicamentos, materiales y quimioterapia hasta 1.200 UF al año</span></li>
-        <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Consultas y exámenes al 50% en San Carlos, Las Condes y Los Andes</span></li>
-        <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Sin copago fijo de urgencia en San Carlos ni en la UC</span></li>
-        <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Kinesiología ambulatoria con tope de 5 UF al año</span></li>
-      </ul>
-      <div class="pl-acc">
-        <a class="pl-pdf" href="/planes/vida-tres-vprpo260779.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_pdf',{propuesta:'PRRQG9',isapre:'Vida Tres',plan:'VPRPO260779'})">Ver el plan completo (PDF)</a>
-        <a class="pl-wsp" data-plan="1" href="https://wa.me/56966450103?text=Hola%2C%20vi%20mi%20propuesta%20PRRQG9%20en%20Planiapp%20y%20me%20interesa%20el%20plan%20Vanguardia%20Premium%20Platinum%20One%2079%20de%20Vida%20Tres%20(VPRPO260779).%20%C2%BFC%C3%B3mo%20seguimos%3F" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_me_interesa',{propuesta:'PRRQG9',isapre:'Vida Tres',plan:'VPRPO260779'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Me interesa este plan</a>
+        <a class="pl-pdf" href="/planes/consalud-13-lf287-26.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_pdf',{propuesta:'PRRQG9',isapre:'Consalud',plan:'13-LF287-26'})">Ver el plan completo (PDF)</a>
+        <a class="pl-wsp" data-plan="0" href="https://wa.me/56966450103?text=Hola%2C%20vi%20mi%20propuesta%20PRRQG9%20en%20Planiapp%20y%20me%20interesa%20el%20plan%20Life%20Full%20280%20de%20Consalud%20(13-LF287-26).%20%C2%BFC%C3%B3mo%20seguimos%3F" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_me_interesa',{propuesta:'PRRQG9',isapre:'Consalud',plan:'13-LF287-26'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Me interesa este plan</a>
       </div>
     </article>
     <article class="pl">
       <header class="pl-top">
         <img class="lg-colmena" src="/logos/colmena.png" alt="Isapre Colmena" width="114" height="30">
-        <span class="pl-cod">EL1267050</span>
+        <span class="pl-cod">EL1267080</span>
       </header>
-      <h2 class="pl-nom">Colmena Elite 1267050</h2>
+      <h2 class="pl-nom">Colmena Elite 1267080</h2>
       <div class="pl-precio">
-        <div><strong>$617.100</strong><span>al mes · 14,90 UF</span></div>
-        <p class="pl-exc">Pagarías <b>$356.200 más al mes</b> sobre tu 7%</p>
+        <div><strong>$701.800</strong><span>al mes · 16,94 UF</span></div>
+        <p class="pl-exc">Pagarías <b>$440.800 más al mes</b> sobre tu 7%</p>
       </div>
       <div class="pl-uc">
         <p class="pl-t">En Clínica San Carlos de Apoquindo</p>
-        <div class="pl-uc-nums"><div><b>50%</b><span>Consultas y exámenes</span></div><div><b>70%</b><span>Hospitalización</span></div></div>
+        <div class="pl-uc-nums"><div><b>80%</b><span>Consultas y exámenes</span></div><div><b>70%</b><span>Hospitalización</span></div></div>
         <p class="pl-uc-urg">Copago fijo en San Carlos</p>
       </div>
       <dl class="pl-datos">
@@ -478,16 +461,54 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
         <details class="pl-urg-info"><summary>¿Qué es un copago fijo?</summary><p>Un copago fijo significa que la atención de urgencia tiene ese valor fijo e incluye todo lo que te hagan ahí. En los planes sin copago fijo, la Isapre bonifica cada prestación por separado y, con los topes, la urgencia puede salir muy cara.</p></details>
       </div>
       <ul class="pl-lista">
-        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>80% en hospitalización en la UC y 70% en San Carlos, sin tope</span></li>
-        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Copago fijo de urgencia en San Carlos y en el Hospital Clínico UC, también para niños</span></li>
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>80% en consultas y exámenes en San Carlos y la Red UC Christus, sin tope</span></li>
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>80% en hospitalización en la UC y 70% en San Carlos</span></li>
         <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>No incluye Clínica Las Condes ni Clínica Universidad de los Andes</span></li>
-        <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Consultas y exámenes al 50% en San Carlos</span></li>
         <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Prótesis solo por libre elección, hasta 51 UF al año</span></li>
         <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Kinesiología ambulatoria solo por libre elección, hasta 5 UF al año</span></li>
       </ul>
       <div class="pl-acc">
-        <a class="pl-pdf" href="/planes/colmena-el1267050.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_pdf',{propuesta:'PRRQG9',isapre:'Colmena',plan:'EL1267050'})">Ver el plan completo (PDF)</a>
-        <a class="pl-wsp" data-plan="2" href="https://wa.me/56966450103?text=Hola%2C%20vi%20mi%20propuesta%20PRRQG9%20en%20Planiapp%20y%20me%20interesa%20el%20plan%20Colmena%20Elite%201267050%20de%20Colmena%20(EL1267050).%20%C2%BFC%C3%B3mo%20seguimos%3F" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_me_interesa',{propuesta:'PRRQG9',isapre:'Colmena',plan:'EL1267050'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Me interesa este plan</a>
+        <a class="pl-pdf" href="/planes/colmena-el1267080.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_pdf',{propuesta:'PRRQG9',isapre:'Colmena',plan:'EL1267080'})">Ver el plan completo (PDF)</a>
+        <a class="pl-wsp" data-plan="1" href="https://wa.me/56966450103?text=Hola%2C%20vi%20mi%20propuesta%20PRRQG9%20en%20Planiapp%20y%20me%20interesa%20el%20plan%20Colmena%20Elite%201267080%20de%20Colmena%20(EL1267080).%20%C2%BFC%C3%B3mo%20seguimos%3F" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_me_interesa',{propuesta:'PRRQG9',isapre:'Colmena',plan:'EL1267080'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Me interesa este plan</a>
+      </div>
+    </article>
+    <article class="pl">
+      <header class="pl-top">
+        <img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24">
+        <span class="pl-cod">VPRT260688</span>
+      </header>
+      <h2 class="pl-nom">Vanguardia Premium Titanium 88</h2>
+      <div class="pl-precio">
+        <div><strong>$705.900</strong><span>al mes · 17,04 UF</span></div>
+        <p class="pl-exc">Pagarías <b>$444.900 más al mes</b> sobre tu 7%</p>
+      </div>
+      <div class="pl-uc">
+        <p class="pl-t">En Clínica San Carlos de Apoquindo</p>
+        <div class="pl-uc-nums"><div><b>60%</b><span>Consultas y exámenes</span></div><div><b>60%</b><span>Hospitalización</span></div></div>
+        <p class="pl-uc-urg">Sin copago fijo en San Carlos</p>
+      </div>
+      <dl class="pl-datos">
+
+        <div><dt>En enfermedades graves</dt><dd>Prótesis sin tope; medicamentos, materiales y quimioterapia hasta 1.000 UF al año.</dd></div>
+      </dl>
+      <div class="pl-urg">
+        <p class="pl-urg-t">Urgencia con copago fijo</p>
+        <table class="pl-urg-tb"><thead><tr><th scope="col">Clínica</th><th scope="col">Simple</th><th scope="col">Compleja</th></tr></thead><tbody>
+          <tr><th scope="row">Las Condes<small>Niños: 1,5 / 2,9 UF</small></th><td><b>1,6 UF</b><small>$66.300</small></td><td><b>4,4 UF</b><small>$182.300</small></td></tr>
+          <tr><th scope="row">Universidad de los Andes<small>Niños: 1,8 / 5,1 UF</small></th><td><b>1,9 UF</b><small>$78.700</small></td><td><b>6,1 UF</b><small>$252.700</small></td></tr>
+        </tbody></table>
+        <details class="pl-urg-info"><summary>¿Qué es un copago fijo?</summary><p>Un copago fijo significa que la atención de urgencia tiene ese valor fijo e incluye todo lo que te hagan ahí. En los planes sin copago fijo, la Isapre bonifica cada prestación por separado y, con los topes, la urgencia puede salir muy cara.</p></details>
+      </div>
+      <ul class="pl-lista">
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Cubre Clínica Las Condes y Clínica Universidad de los Andes, al 60% en hospitalización y en consultas</span></li>
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>80% en hospitalización y en consultas en el Hospital Clínico UC y la Red UC Christus</span></li>
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Prótesis sin tope; medicamentos, materiales y quimioterapia hasta 1.000 UF al año</span></li>
+        <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>60% en hospitalización y en consultas en San Carlos</span></li>
+        <li class="ojo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>Kinesiología ambulatoria con tope de 5 UF al año</span></li>
+      </ul>
+      <div class="pl-acc">
+        <a class="pl-pdf" href="/planes/vida-tres-vprt260688.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_pdf',{propuesta:'PRRQG9',isapre:'Vida Tres',plan:'VPRT260688'})">Ver el plan completo (PDF)</a>
+        <a class="pl-wsp" data-plan="2" href="https://wa.me/56966450103?text=Hola%2C%20vi%20mi%20propuesta%20PRRQG9%20en%20Planiapp%20y%20me%20interesa%20el%20plan%20Vanguardia%20Premium%20Titanium%2088%20de%20Vida%20Tres%20(VPRT260688).%20%C2%BFC%C3%B3mo%20seguimos%3F" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_me_interesa',{propuesta:'PRRQG9',isapre:'Vida Tres',plan:'VPRT260688'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Me interesa este plan</a>
       </div>
     </article>
   </div>
@@ -500,15 +521,15 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
     <p class="cmp-hint">Desliza la tabla para ver los 3 planes →</p>
     <div class="comp-scroll">
       <table>
-        <thead><tr><th scope="col" class="cmp-kh">Cobertura</th><th scope="col"><img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31"><small>Life Focus 320 Light</small></th><th scope="col"><img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24"><small>Vanguardia Premium Platinum One 79</small></th><th scope="col"><img class="lg-colmena" src="/logos/colmena.png" alt="Isapre Colmena" width="114" height="30"><small>Colmena Elite 1267050</small></th></tr></thead>
+        <thead><tr><th scope="col" class="cmp-kh">Cobertura</th><th scope="col"><img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31"><small>Life Full 280</small></th><th scope="col"><img class="lg-colmena" src="/logos/colmena.png" alt="Isapre Colmena" width="114" height="30"><small>Colmena Elite 1267080</small></th><th scope="col"><img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24"><small>Vanguardia Premium Titanium 88</small></th></tr></thead>
         <tbody>
-          <tr><th scope="row">Precio para ti</th><td><b>$630.200</b> al mes (15,22 UF)</td><td><b>$604.700</b> al mes (14,60 UF)</td><td><b>$617.100</b> al mes (14,90 UF)</td></tr>
-          <tr><th scope="row">Cobertura hospitalaria</th><td><div class="cmp-chips"><span class="cmp-chip"><b>80%</b>San Carlos</span><span class="cmp-chip"><b>80%</b>Hospital Clínico UC</span></div><p class="cmp-chips-nota">No incluye Las Condes ni Los Andes</p></td><td><div class="cmp-chips"><span class="cmp-chip"><b>70%</b>San Carlos</span><span class="cmp-chip"><b>90%</b>Hospital Clínico UC</span><span class="cmp-chip"><b>70%</b>Las Condes</span><span class="cmp-chip"><b>70%</b>Los Andes</span></div></td><td><div class="cmp-chips"><span class="cmp-chip"><b>70%</b>San Carlos</span><span class="cmp-chip"><b>80%</b>Hospital Clínico UC</span></div><p class="cmp-chips-nota">No incluye Las Condes ni Los Andes</p></td></tr>
-          <tr><th scope="row">Cobertura ambulatoria (consultas y exámenes)</th><td><div class="cmp-chips"><span class="cmp-chip"><b>80%</b>San Carlos</span><span class="cmp-chip"><b>80%</b>Red UC Christus</span></div><p class="cmp-chips-nota">No incluye Las Condes ni Los Andes</p></td><td><div class="cmp-chips"><span class="cmp-chip"><b>50%</b>San Carlos</span><span class="cmp-chip"><b>70%</b>UC Christus</span><span class="cmp-chip"><b>50%</b>Las Condes</span><span class="cmp-chip"><b>50%</b>Los Andes</span></div></td><td><div class="cmp-chips"><span class="cmp-chip"><b>50%</b>San Carlos</span><span class="cmp-chip"><b>60%</b>UC Christus</span></div><p class="cmp-chips-nota">No incluye Las Condes ni Los Andes</p></td></tr>
-          <tr><th scope="row">Urgencia con copago fijo (simple / compleja)</th><td><b>San Carlos: 0,9 / 2,94 UF</b> (niños: 0,76 / 2,18). <b>UC: 0,76 / 2,29 UF</b> (niños: 0,73 / 1,58)</td><td class="mal"><span class="cmp-ico mal" aria-hidden="true">!</span>No tiene en San Carlos ni en la UC. Sí en <b>Las Condes: 2 / 5,5 UF</b> (niños: 1,9 / 3,6) y <b>Los Andes: 2,4 / 7,7 UF</b> (niños: 2,2 / 6,3)</td><td><b>San Carlos y UC: 1 / 3,5 UF</b> (niños: 0,8 / 1,8)</td></tr>
-          <tr><th scope="row">Kinesiología</th><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Sin tope, al 80% en San Carlos y la Red UC Christus</td><td class="mal"><span class="cmp-ico mal" aria-hidden="true">!</span>Ambulatoria con tope de 5 UF al año</td><td class="mal"><span class="cmp-ico mal" aria-hidden="true">!</span>Solo libre elección, con tope de 5 UF al año</td></tr>
-          <tr><th scope="row">Medicamentos, materiales y quimioterapia en hospitalización</th><td>Hasta 500 UF al año cada uno</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Hasta 1.200 UF al año cada uno: un tope alto comparado con otras Isapres</td><td>Hasta 800 UF al año cada uno</td></tr>
-          <tr><th scope="row">Prótesis y órtesis en hospitalización</th><td>Hasta 150 UF al año</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Sin tope</td><td class="mal"><span class="cmp-ico mal" aria-hidden="true">!</span>Solo libre elección, hasta 51 UF al año</td></tr>
+          <tr><th scope="row">Precio para ti</th><td><b>$698.200</b> al mes (16,86 UF)</td><td><b>$701.800</b> al mes (16,94 UF)</td><td><b>$705.900</b> al mes (17,04 UF)</td></tr>
+          <tr><th scope="row">Cobertura hospitalaria</th><td><div class="cmp-chips"><span class="cmp-chip"><b>80%</b>San Carlos</span><span class="cmp-chip"><b>90%</b>Hospital Clínico UC</span></div><p class="cmp-chips-nota">No incluye Las Condes ni Los Andes</p></td><td><div class="cmp-chips"><span class="cmp-chip"><b>70%</b>San Carlos</span><span class="cmp-chip"><b>80%</b>Hospital Clínico UC</span></div><p class="cmp-chips-nota">No incluye Las Condes ni Los Andes</p></td><td><div class="cmp-chips"><span class="cmp-chip"><b>60%</b>San Carlos</span><span class="cmp-chip"><b>80%</b>Hospital Clínico UC</span><span class="cmp-chip"><b>60%</b>Las Condes</span><span class="cmp-chip"><b>60%</b>Los Andes</span></div></td></tr>
+          <tr><th scope="row">Cobertura ambulatoria (consultas y exámenes)</th><td><div class="cmp-chips"><span class="cmp-chip"><b>80%</b>San Carlos</span><span class="cmp-chip"><b>80%</b>Red UC Christus</span></div><p class="cmp-chips-nota">No incluye Las Condes ni Los Andes</p></td><td><div class="cmp-chips"><span class="cmp-chip"><b>80%</b>San Carlos</span><span class="cmp-chip"><b>80%</b>UC Christus</span></div><p class="cmp-chips-nota">No incluye Las Condes ni Los Andes</p></td><td><div class="cmp-chips"><span class="cmp-chip"><b>60%</b>San Carlos</span><span class="cmp-chip"><b>80%</b>UC Christus</span><span class="cmp-chip"><b>60%</b>Las Condes</span><span class="cmp-chip"><b>60%</b>Los Andes</span></div></td></tr>
+          <tr><th scope="row">Urgencia con copago fijo (simple / compleja)</th><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span><b>San Carlos: 0,91 / 2,97 UF</b> (niños: 0,77 / 2,2). <b>UC: 0,78 / 2,34 UF</b> (niños: 0,77 / 1,58)</td><td><b>San Carlos y UC: 1 / 3,5 UF</b> (niños: 0,8 / 1,8)</td><td>San Carlos y UC: sin copago fijo, se cubre al 60% y 80%. <b>Las Condes: 1,6 / 4,4 UF</b> (niños: 1,5 / 2,9). <b>Los Andes: 1,9 / 6,1 UF</b> (niños: 1,8 / 5,1)</td></tr>
+          <tr><th scope="row">Kinesiología</th><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Sin tope, al 80% en San Carlos y la Red UC Christus</td><td class="mal"><span class="cmp-ico mal" aria-hidden="true">!</span>Solo libre elección, con tope de 5 UF al año</td><td class="mal"><span class="cmp-ico mal" aria-hidden="true">!</span>Ambulatoria con tope de 5 UF al año</td></tr>
+          <tr><th scope="row">Medicamentos, materiales y quimioterapia en hospitalización</th><td>Hasta 700 UF al año cada uno</td><td>Hasta 800 UF al año cada uno</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Hasta 1.000 UF al año cada uno: un tope alto comparado con otras Isapres</td></tr>
+          <tr><th scope="row">Prótesis y órtesis en hospitalización</th><td>Hasta 150 UF al año</td><td class="mal"><span class="cmp-ico mal" aria-hidden="true">!</span>Solo libre elección, hasta 51 UF al año</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Sin tope</td></tr>
         </tbody>
       </table>
     </div>
@@ -519,20 +540,20 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
     <div class="estad-grid">
       <details class="estad-i"><summary><img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31"><span>Ver reclamos y licencias</span></summary>
         <div class="estad-c"><p><b>11,3</b> reclamos por cada 1.000 cotizantes</p><p>Licencias médicas: aprobó el <b>81%</b> y rechazó el 19%</p></div></details>
-      <details class="estad-i bien"><summary><img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24"><span>Ver reclamos y licencias</span></summary>
-        <div class="estad-c"><p><b>8,5</b> reclamos por cada 1.000 cotizantes</p><p>Licencias médicas: aprobó el <b>85%</b> y rechazó el 15%</p></div></details>
       <details class="estad-i"><summary><img class="lg-colmena" src="/logos/colmena.png" alt="Isapre Colmena" width="114" height="30"><span>Ver reclamos y licencias</span></summary>
         <div class="estad-c"><p><b>10,7</b> reclamos por cada 1.000 cotizantes</p><p>Licencias médicas: aprobó el <b>79%</b> y rechazó el 21%</p></div></details>
+      <details class="estad-i bien"><summary><img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24"><span>Ver reclamos y licencias</span></summary>
+        <div class="estad-c"><p><b>8,5</b> reclamos por cada 1.000 cotizantes</p><p>Licencias médicas: aprobó el <b>85%</b> y rechazó el 15%</p></div></details>
     </div>
     <p class="estad-f">Datos publicados por la Superintendencia de Salud (Radiografía de Isapres, segundo trimestre de 2025). <a href="/isapre-con-menos-reclamos" target="_blank" rel="noopener">Ver las 7 Isapres →</a></p>
   </section>
 
   <section class="porque">
     <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>¿Por qué estos tres planes?</h2>
-    <p>Los tres cubren Clínica San Carlos de Apoquindo y la Red UC Christus, caben en tu presupuesto y te dejan espacio para el seguro complementario.</p>
-    <p>Consalud es el que más te cubre en San Carlos: 80% en hospitalización y 80% en consultas y exámenes, igual que en la Red UC Christus. Tiene kinesiología sin tope y copago fijo de urgencia en San Carlos y en el Hospital Clínico UC, también para niños. No incluye Clínica Las Condes ni Clínica Universidad de los Andes.</p>
-    <p>Vida Tres es el único que suma Clínica Las Condes y Clínica Universidad de los Andes, al 70% en hospitalización, y cubre el 90% en el Hospital Clínico UC. Tiene prótesis sin tope, y medicamentos, materiales y quimioterapia hasta 1.200 UF al año, un tope alto comparado con otras Isapres. Sus puntos débiles: 50% en consultas y exámenes en San Carlos, no tiene copago fijo de urgencia en San Carlos ni en la UC, y la kinesiología tiene tope de 5 UF al año.</p>
-    <p>Colmena cubre el 80% en hospitalización en la UC y el 70% en San Carlos, con copago fijo de urgencia en ambas, también para niños. Sus topes son más bajos: prótesis solo por libre elección, hasta 51 UF al año, y kinesiología solo por libre elección, hasta 5 UF al año.</p>
+    <p>Los tres cuestan cerca de $700.000 al mes para tu grupo, sin seguro complementario, y cubren Clínica San Carlos de Apoquindo y la Red UC Christus.</p>
+    <p>Consalud es el que más te cubre en San Carlos: 80% en hospitalización y en consultas, y 90% en hospitalización en el Hospital Clínico UC. Tiene kinesiología sin tope y los copagos de urgencia más bajos en San Carlos y la UC, también para niños. No incluye Clínica Las Condes ni Clínica Universidad de los Andes.</p>
+    <p>Colmena cubre el 80% en consultas y exámenes en San Carlos y la Red UC Christus, y el 80% en hospitalización en la UC (70% en San Carlos), con copago fijo de urgencia en las dos. Sus topes son más bajos: prótesis y kinesiología solo por libre elección, hasta 51 UF y 5 UF al año. No incluye Las Condes ni Los Andes.</p>
+    <p>Vida Tres es el único que suma Clínica Las Condes y Clínica Universidad de los Andes, con copago fijo de urgencia en las dos, y cubre el 80% en el Hospital Clínico UC. Tiene prótesis sin tope, y medicamentos, materiales y quimioterapia hasta 1.000 UF al año, un tope alto comparado con otras Isapres. Sus puntos débiles: 60% en San Carlos, sin copago fijo de urgencia ahí ni en la UC, y kinesiología con tope de 5 UF al año.</p>
     <p>Si quieres ver más opciones, pídeselo a tu ejecutivo y te prepara otras.</p>
   </section>
   <section class="no-eleg">
@@ -561,13 +582,13 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
     <a href="https://wa.me/56966450103" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_duda',{propuesta:'PRRQG9'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Continuar con mi ejecutivo por WhatsApp</a>
   </section>
 </main>
-<footer>Planiapp · Asesoría con ejecutivos inscritos en la Superintendencia de Salud · Propuesta preparada el 27 de noviembre de 2026</footer>
+<footer>Planiapp · Asesoría con ejecutivos inscritos en la Superintendencia de Salud · Propuesta preparada el 28 de noviembre de 2026</footer>
 <script>if (typeof gtag === 'function') gtag('event', 'propuesta_vista', { propuesta: 'PRRQG9' });</script>
 <script>
 // Elegir un plan: pantalla de confirmación (sin pedir el WhatsApp ni pasar por Make). Al confirmar se abre el mismo chat de WhatsApp
 // con el plan y el precio escritos; los datos de afiliación, si los completa, también los manda la persona desde su WhatsApp.
 (function () {
-  const PLANES = [{"isapre":"Consalud","plan":"Life Focus 320 Light","cod":"13-FCL327L-26","logo":"/logos/consalud.png","lg":"lg-consalud","lw":94,"lh":31,"precio":"$630.200 al mes · 15,22 UF"},{"isapre":"Vida Tres","plan":"Vanguardia Premium Platinum One 79","cod":"VPRPO260779","logo":"/logos/vida-tres.png","lg":"lg-vida-tres","lw":123,"lh":24,"precio":"$604.700 al mes · 14,60 UF"},{"isapre":"Colmena","plan":"Colmena Elite 1267050","cod":"EL1267050","logo":"/logos/colmena.png","lg":"lg-colmena","lw":114,"lh":30,"precio":"$617.100 al mes · 14,90 UF"}];
+  const PLANES = [{"isapre":"Consalud","plan":"Life Full 280","cod":"13-LF287-26","logo":"/logos/consalud.png","lg":"lg-consalud","lw":94,"lh":31,"precio":"$698.200 al mes · 16,86 UF"},{"isapre":"Colmena","plan":"Colmena Elite 1267080","cod":"EL1267080","logo":"/logos/colmena.png","lg":"lg-colmena","lw":114,"lh":30,"precio":"$701.800 al mes · 16,94 UF"},{"isapre":"Vida Tres","plan":"Vanguardia Premium Titanium 88","cod":"VPRT260688","logo":"/logos/vida-tres.png","lg":"lg-vida-tres","lw":123,"lh":24,"precio":"$705.900 al mes · 17,04 UF"}];
   const $ = id => document.getElementById(id);
   const lista = document.querySelector('.planes'), seguro = document.querySelector('.seguro'), comp = document.querySelector('.comp'), notas = document.querySelector('.notas'), porque = document.querySelector('.porque'), noEleg = document.querySelector('.no-eleg'), emb = document.querySelector('.emb'), estad = document.querySelector('.estad'), cierre = document.querySelector('.cierre'), el = $('eleccion');
   let elegido = null;
