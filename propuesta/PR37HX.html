@@ -221,8 +221,18 @@ main { max-width:1100px; margin:0 auto; padding:1.75rem 1.25rem 3rem; }
 .segs-cl { font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:#0B8A84; }
 .seguro .segs-c h3 { margin-bottom:0; }
 .segs-em { font-size:12.5px; color:var(--muted); }
-.segs .seg-cubre { grid-template-columns:1fr; margin-top:0.45rem; gap:0.45rem; }
-.segs .seg-cubre b { font-size:17px; }
+.segs-logo { height:64px; display:flex; align-items:center; margin-bottom:0.45rem; padding-bottom:0.6rem; border-bottom:1px solid var(--border); }
+.segs-logo img { display:block; max-height:40px; max-width:190px; width:auto; height:auto; object-fit:contain; }
+.segs-items { list-style:none; display:flex; flex-direction:column; margin-top:0.5rem; }
+.segs-items li { display:flex; flex-direction:column; gap:0.1rem; padding:0.55rem 0.7rem; margin-bottom:0.4rem; background:#F2FAF9; border-left:3px solid #0B8A84; border-radius:0 10px 10px 0; }
+.segs-items .k { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#0B6F6A; }
+.segs-items .v { font-family:'Inter',sans-serif; font-size:16.5px; font-weight:800; color:var(--purple-dark); line-height:1.25; }
+.segs-items .d { font-size:12.5px; color:var(--muted); line-height:1.35; }
+.cuanto table { min-width:640px; font-size:13px; }
+.comp.cuanto th, .comp.cuanto td { padding:0.5rem 0.7rem; }
+.comp.cuanto th[scope="row"], .comp.cuanto thead th:first-child { width:150px; }
+.comp.cuanto .cmp-grupo th, .comp.cuanto .cmp-grupo td { padding:0.4rem 0.7rem; }
+.comp.cuanto .cmp-chips { gap:0.3rem; }
 .segs-precio { font-size:13px; color:var(--text); margin-top:0.4rem; line-height:1.45; }
 .segs-c .seg-pdf { align-self:flex-start; margin-top:auto; font-size:13px; padding:0.4rem 0.9rem; }
 .segs-c .segs-precio + .seg-pdf { margin-top:0.6rem; }
@@ -346,8 +356,8 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
   <div class="hero-fila"><div class="hero-txt">
   <p class="hero-k">Tu propuesta de Isapre</p>
   <h1>Jorge, estos son los planes que te recomendamos</h1>
-  <p>Esta es una segunda propuesta, pensada para sumarle un seguro catastrófico de tu clínica: planes que cubren Clínica San Carlos de Apoquindo, la Red UC Christus, Clínica Las Condes y Clínica Universidad de los Andes. Para tu 7% consideramos la renta tope imponible, así que llega hasta $260.900 al mes.</p>
-  <div class="perfil"><span>35 a 44 años</span><span>Tú y 4 cargas</span><span>Tu 7%: <b>$260.900</b></span><span>Clínicas: San Carlos, UC, Las Condes y Los Andes</span><span>Buscas: Plan + seguro catastrófico</span></div>
+  <p>Esta es una segunda propuesta, pensada para sumarle un seguro catastrófico de tu clínica: planes que cubren Clínica San Carlos de Apoquindo, la Red UC Christus, Clínica Las Condes y Clínica Universidad de los Andes. Para tu 7% consideramos la renta tope imponible, así que llega hasta $261.000 al mes.</p>
+  <div class="perfil"><span>35 a 44 años</span><span>Tú y 4 cargas</span><span>Tu 7%: <b>$261.000</b></span><span>Clínicas: San Carlos, UC, Las Condes y Los Andes</span><span>Buscas: Plan + seguro catastrófico</span></div>
   </div>
   <aside class="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg><p>Contrata en noviembre y comienza a usar tu nuevo plan desde el <b>1 de enero de 2027</b>.<small>Se mantiene tu cobertura actual hasta el 31 de diciembre.</small></p></aside>
   </div>
@@ -392,7 +402,7 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
       </header>
       <h2 class="pl-nom">Vanguardia Premium Platinum B 34</h2>
       <div class="pl-precio">
-        <div><strong>$583.200</strong><span>al mes · 14,08 UF</span></div>
+        <div><strong>$583.300</strong><span>al mes · 14,08 UF</span></div>
         <p class="pl-exc">Pagarías <b>$322.300 más al mes</b> sobre tu 7%</p>
       </div>
       <div class="pl-uc">
@@ -408,7 +418,7 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
         <p class="pl-urg-t">Urgencia con copago fijo</p>
         <table class="pl-urg-tb"><thead><tr><th scope="col">Clínica</th><th scope="col">Simple</th><th scope="col">Compleja</th></tr></thead><tbody>
           <tr><th scope="row">Las Condes<small>Niños: 1,4 / 5,3 UF</small></th><td><b>1,7 UF</b><small>$70.400</small></td><td><b>6,8 UF</b><small>$281.700</small></td></tr>
-          <tr><th scope="row">Universidad de los Andes<small>Niños: 2,2 / 6,1 UF</small></th><td><b>2,3 UF</b><small>$95.300</small></td><td><b>7,4 UF</b><small>$306.500</small></td></tr>
+          <tr><th scope="row">Universidad de los Andes<small>Niños: 2,2 / 6,1 UF</small></th><td><b>2,3 UF</b><small>$95.300</small></td><td><b>7,4 UF</b><small>$306.600</small></td></tr>
         </tbody></table>
         <details class="pl-urg-info"><summary>¿Qué es un copago fijo?</summary><p>Un copago fijo significa que la atención de urgencia tiene ese valor fijo e incluye todo lo que te hagan ahí. En los planes sin copago fijo, la Isapre bonifica cada prestación por separado y, con los topes, la urgencia puede salir muy cara.</p></details>
       </div>
@@ -430,7 +440,7 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
       </header>
       <h2 class="pl-nom">Select Focus 40 Light</h2>
       <div class="pl-precio">
-        <div><strong>$592.100</strong><span>al mes · 14,30 UF</span></div>
+        <div><strong>$592.200</strong><span>al mes · 14,30 UF</span></div>
         <p class="pl-exc">Pagarías <b>$331.200 más al mes</b> sobre tu 7%</p>
       </div>
       <div class="pl-uc">
@@ -445,9 +455,9 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
       <div class="pl-urg">
         <p class="pl-urg-t">Urgencia con copago fijo</p>
         <table class="pl-urg-tb"><thead><tr><th scope="col">Clínica</th><th scope="col">Simple</th><th scope="col">Compleja</th></tr></thead><tbody>
-          <tr><th scope="row">San Carlos<small>Niños: 1,69 / 3,66 UF</small></th><td><b>2 UF</b><small>$82.800</small></td><td><b>5,36 UF</b><small>$222.000</small></td></tr>
+          <tr><th scope="row">San Carlos<small>Niños: 1,69 / 3,66 UF</small></th><td><b>2 UF</b><small>$82.900</small></td><td><b>5,36 UF</b><small>$222.000</small></td></tr>
           <tr><th scope="row">Hospital Clínico UC<small>Niños: 1,45 / 3,16 UF</small></th><td><b>1,52 UF</b><small>$63.000</small></td><td><b>4,58 UF</b><small>$189.700</small></td></tr>
-          <tr><th scope="row">Universidad de los Andes<small>Niños: 2,77 / 7,2 UF</small></th><td><b>3,11 UF</b><small>$128.800</small></td><td><b>8,19 UF</b><small>$339.200</small></td></tr>
+          <tr><th scope="row">Universidad de los Andes<small>Niños: 2,77 / 7,2 UF</small></th><td><b>3,11 UF</b><small>$128.800</small></td><td><b>8,19 UF</b><small>$339.300</small></td></tr>
         </tbody></table>
         <details class="pl-urg-info"><summary>¿Qué es un copago fijo?</summary><p>Un copago fijo significa que la atención de urgencia tiene ese valor fijo e incluye todo lo que te hagan ahí. En los planes sin copago fijo, la Isapre bonifica cada prestación por separado y, con los topes, la urgencia puede salir muy cara.</p></details>
       </div>
@@ -470,7 +480,7 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
       </header>
       <h2 class="pl-nom">Colmena Master 3265050</h2>
       <div class="pl-precio">
-        <div><strong>$632.100</strong><span>al mes · 15,26 UF</span></div>
+        <div><strong>$632.200</strong><span>al mes · 15,26 UF</span></div>
         <p class="pl-exc">Pagarías <b>$371.200 más al mes</b> sobre tu 7%</p>
       </div>
       <div class="pl-uc">
@@ -486,7 +496,7 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
         <p class="pl-urg-t">Urgencia con copago fijo</p>
         <table class="pl-urg-tb"><thead><tr><th scope="col">Clínica</th><th scope="col">Simple</th><th scope="col">Compleja</th></tr></thead><tbody>
           <tr><th scope="row">San Carlos y Hospital Clínico UC<small>Niños: 0,8 / 1,8 UF</small></th><td><b>1 UF</b><small>$41.400</small></td><td><b>3,5 UF</b><small>$145.000</small></td></tr>
-          <tr><th scope="row">Las Condes<small>Niños: 1,2 / 2,3 UF</small></th><td><b>1,25 UF</b><small>$51.800</small></td><td><b>3,2 UF</b><small>$132.500</small></td></tr>
+          <tr><th scope="row">Las Condes<small>Niños: 1,2 / 2,3 UF</small></th><td><b>1,25 UF</b><small>$51.800</small></td><td><b>3,2 UF</b><small>$132.600</small></td></tr>
         </tbody></table>
         <details class="pl-urg-info"><summary>¿Qué es un copago fijo?</summary><p>Un copago fijo significa que la atención de urgencia tiene ese valor fijo e incluye todo lo que te hagan ahí. En los planes sin copago fijo, la Isapre bonifica cada prestación por separado y, con los topes, la urgencia puede salir muy cara.</p></details>
       </div>
@@ -514,7 +524,7 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
       <table>
         <thead><tr><th scope="col" class="cmp-kh">Cobertura</th><th scope="col"><img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24"><small>Vanguardia Premium Platinum B 34</small></th><th scope="col"><img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31"><small>Select Focus 40 Light</small></th><th scope="col"><img class="lg-colmena" src="/logos/colmena.png" alt="Isapre Colmena" width="114" height="30"><small>Colmena Master 3265050</small></th></tr></thead>
         <tbody>
-          <tr><th scope="row">Precio para ti</th><td><b>$583.200</b> al mes (14,08 UF)</td><td><b>$592.100</b> al mes (14,30 UF)</td><td><b>$632.100</b> al mes (15,26 UF)</td></tr>
+          <tr><th scope="row">Precio para ti</th><td><b>$583.300</b> al mes (14,08 UF)</td><td><b>$592.200</b> al mes (14,30 UF)</td><td><b>$632.200</b> al mes (15,26 UF)</td></tr>
           <tr><th scope="row">Cobertura hospitalaria</th><td><div class="cmp-chips"><span class="cmp-chip"><b>60%</b>San Carlos</span><span class="cmp-chip"><b>70%</b>Hospital Clínico UC</span><span class="cmp-chip"><b>60%</b>Las Condes</span><span class="cmp-chip"><b>60%</b>Los Andes</span></div></td><td><div class="cmp-chips"><span class="cmp-chip"><b>60%</b>San Carlos</span><span class="cmp-chip"><b>60%</b>Hospital Clínico UC</span><span class="cmp-chip"><b>60%</b>Las Condes</span><span class="cmp-chip"><b>60%</b>Los Andes</span></div></td><td><div class="cmp-chips"><span class="cmp-chip"><b>50%</b>San Carlos</span><span class="cmp-chip"><b>50%</b>Hospital Clínico UC</span><span class="cmp-chip"><b>50%</b>Las Condes</span><span class="cmp-chip"><b>50%</b>Los Andes</span></div></td></tr>
           <tr><th scope="row">Cobertura ambulatoria (consultas y exámenes)</th><td><div class="cmp-chips"><span class="cmp-chip"><b>50%</b>San Carlos</span><span class="cmp-chip"><b>70%</b>UC Christus</span><span class="cmp-chip"><b>50%</b>Las Condes</span><span class="cmp-chip"><b>50%</b>Los Andes</span></div></td><td><div class="cmp-chips"><span class="cmp-chip"><b>60%</b>San Carlos</span><span class="cmp-chip"><b>60%</b>UC Christus</span><span class="cmp-chip"><b>50%</b>Las Condes</span><span class="cmp-chip"><b>50%</b>Los Andes</span></div></td><td><div class="cmp-chips"><span class="cmp-chip"><b>50%</b>San Carlos</span><span class="cmp-chip"><b>50%</b>UC Christus</span><span class="cmp-chip"><b>50%</b>Las Condes</span><span class="cmp-chip"><b>50%</b>Los Andes</span></div></td></tr>
           <tr><th scope="row">Urgencia con copago fijo (simple / compleja)</th><td>San Carlos y UC: sin copago fijo, se cubre al 50% y 70%. <b>Las Condes: 1,7 / 6,8 UF</b> (niños: 1,4 / 5,3). <b>Los Andes: 2,3 / 7,4 UF</b> (niños: 2,2 / 6,1)</td><td><b>San Carlos: 2 / 5,36 UF</b> (niños: 1,69 / 3,66). <b>UC: 1,52 / 4,58 UF</b> (niños: 1,45 / 3,16). <b>Los Andes: 3,11 / 8,19 UF</b> (niños: 2,77 / 7,2). Las Condes: sin copago fijo, se cubre al 50%</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span><b>San Carlos y UC: 1 / 3,5 UF</b> (niños: 0,8 / 1,8). <b>Las Condes: 1,25 / 3,2 UF</b> (niños: 1,2 / 2,3). Los Andes: sin copago fijo, se cubre al 50%</td></tr>
@@ -526,62 +536,6 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
     </div>
   </section>
 
-  <section class="seguro segs">
-    <p class="seg-k">Complemento para tus clínicas</p>
-    <h2>Seguros catastróficos de tus clínicas</h2>
-    <p class="seg-intro">Con cualquiera de estos planes puedes sumar el seguro catastrófico de tu clínica: la Isapre paga su parte y el seguro cubre el resto de los gastos de alto costo, después del deducible. El precio de cada seguro depende de la edad, de cuántas personas aseguras y del deducible que elijas.</p>
-    <div class="segs-grid">
-      <article class="seg-box segs-c">
-        <p class="segs-cl">San Carlos de Apoquindo y Red UC Christus</p>
-        <h3>Seguro Catastrófico UC Christus</h3>
-        <p class="segs-em">Seguros de Vida y Salud UC Christus</p>
-        <div class="seg-cubre"><div><b>Hasta UF 30.000</b><span>para gastos médicos en UC Christus, por enfermedad o accidente</span></div><div><b>50, 100 o 150 UF</b><span>de deducible por evento, a elección</span></div><div><b>UF 0</b><span>de deducible hasta los 70 años en 7 enfermedades, como cáncer o enfermedades cardiovasculares</span></div></div>
-        <p class="segs-precio">Desde <b>UF 0,17 al mes</b>.</p>
-        <a class="seg-pdf" href="https://www.segurosucchristus.cl/seguros/seguro-catastrofico" target="_blank" rel="noopener">Ver el seguro en su sitio</a>
-      </article>
-      <article class="seg-box segs-c">
-        <p class="segs-cl">Clínica Las Condes</p>
-        <h3>Seguro Vive CLC Isapre</h3>
-        <p class="segs-em">Seguros CLC</p>
-        <div class="seg-cubre"><div><b>Hasta UF 30.000</b><span>al año por persona, en gastos de alto costo en Clínica Las Condes</span></div><div><b>25 o 65 UF</b><span>de deducible al año, por persona y por evento</span></div><div><b>Hasta 70%</b><span>del copago en consultas y exámenes, hasta UF 50 al año, sin deducible</span></div></div>
-        <p class="segs-precio">Desde <b>UF 0,39 al mes</b>.</p>
-        <a class="seg-pdf" href="https://segurosclc.cl/Seguros/Catastroficos/Seguro-Vive-CLC-Isapre" target="_blank" rel="noopener">Ver el seguro en su sitio</a>
-      </article>
-      <article class="seg-box segs-c">
-        <p class="segs-cl">Clínica Universidad de los Andes</p>
-        <h3>Seguro SURA de alto costo</h3>
-        <p class="segs-em">Seguros SURA con Clínica UANDES</p>
-        <div class="seg-cubre"><div><b>50 UF</b><span>de deducible fijo por toda la vigencia del seguro</span></div><div><b>$0</b><span>de deducible en 17 enfermedades</span></div><div><b>10% y 20%</b><span>de descuento en el copago de hospitalizaciones, y de consultas y kinesiología</span></div></div>
-        <p class="segs-precio"><b>UF 1,2356 al mes</b>, valor de referencia para un titular solo de 45 a 50 años.</p>
-        <a class="seg-pdf" href="https://www.clinicauandes.cl/seguros/seguros-sura-contratar" target="_blank" rel="noopener">Ver el seguro en su sitio</a>
-      </article>
-    </div>
-  </section>
-  <section class="comp cuanto">
-    <h2>Cuánto pagarías en cada clínica</h2>
-    <p class="cmp-intro">Con el seguro catastrófico de cada clínica, en una hospitalización pagas como máximo el deducible. En consultas y urgencias pagas el copago de tu plan.</p>
-    <p class="cmp-hint">Desliza la tabla para ver los 3 planes →</p>
-    <div class="comp-scroll">
-      <table>
-        <thead><tr><th scope="col" class="cmp-kh">En cada clínica</th><th scope="col"><img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24"><small>Vanguardia Premium Platinum B 34</small></th><th scope="col"><img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31"><small>Select Focus 40 Light</small></th><th scope="col"><img class="lg-colmena" src="/logos/colmena.png" alt="Isapre Colmena" width="114" height="30"><small>Colmena Master 3265050</small></th></tr></thead>
-        <tbody>
-          <tr class="cmp-grupo"><th scope="rowgroup">Clínica San Carlos de Apoquindo</th><td colspan="3"></td></tr>
-          <tr><th scope="row">Hospitalización, con el seguro UC Christus</th><td>Isapre <b>60%</b> + seguro: pagas como máximo el deducible, <b>50 UF</b> ($2.071.000)</td><td>Isapre <b>60%</b> + seguro: pagas como máximo el deducible, <b>50 UF</b> ($2.071.000)</td><td>Isapre <b>50%</b> + seguro: pagas como máximo el deducible, <b>50 UF</b> ($2.071.000)</td></tr>
-          <tr><th scope="row">Consulta médica (desde $70.000)</th><td><b>$35.000</b> (Isapre 50%)</td><td><b>$28.000</b> (Isapre 60%)</td><td><b>$35.000</b> (Isapre 50%)</td></tr>
-          <tr><th scope="row">Urgencia</th><td>Sin copago fijo: se cubre al 50%</td><td><div class="cmp-urg"><p class="cmp-urg-t">Adultos</p><div class="cmp-urg-v"><span>Simple<b>2 UF</b><small>$82.800</small></span><span>Compleja<b>5,36 UF</b><small>$222.000</small></span></div><p class="cmp-urg-t">Niños</p><div class="cmp-urg-v"><span>Simple<b>1,69 UF</b><small>$70.000</small></span><span>Compleja<b>3,66 UF</b><small>$151.600</small></span></div></div></td><td><div class="cmp-urg"><p class="cmp-urg-t">Adultos</p><div class="cmp-urg-v"><span>Simple<b>1 UF</b><small>$41.400</small></span><span>Compleja<b>3,5 UF</b><small>$145.000</small></span></div><p class="cmp-urg-t">Niños</p><div class="cmp-urg-v"><span>Simple<b>0,8 UF</b><small>$33.100</small></span><span>Compleja<b>1,8 UF</b><small>$74.600</small></span></div></div></td></tr>
-          <tr class="cmp-grupo"><th scope="rowgroup">Clínica Las Condes</th><td colspan="3"></td></tr>
-          <tr><th scope="row">Hospitalización, con el seguro Vive CLC</th><td>Isapre <b>60%</b> + seguro: pagas como máximo el deducible, <b>25 o 65 UF</b> ($1.035.500 o $2.692.200)</td><td>Isapre <b>60%</b> + seguro: pagas como máximo el deducible, <b>25 o 65 UF</b> ($1.035.500 o $2.692.200)</td><td>Isapre <b>50%</b> + seguro: pagas como máximo el deducible, <b>25 o 65 UF</b> ($1.035.500 o $2.692.200)</td></tr>
-          <tr><th scope="row">Consulta médica (desde $68.468)</th><td><b>$34.200</b> (Isapre 50%)</td><td><b>$34.200</b> (Isapre 50%)</td><td><b>$34.200</b> (Isapre 50%)</td></tr>
-          <tr><th scope="row">Urgencia</th><td><div class="cmp-urg"><p class="cmp-urg-t">Adultos</p><div class="cmp-urg-v"><span>Simple<b>1,7 UF</b><small>$70.400</small></span><span>Compleja<b>6,8 UF</b><small>$281.700</small></span></div><p class="cmp-urg-t">Niños</p><div class="cmp-urg-v"><span>Simple<b>1,4 UF</b><small>$58.000</small></span><span>Compleja<b>5,3 UF</b><small>$219.500</small></span></div></div></td><td>Sin copago fijo: se cubre al 50%</td><td><div class="cmp-urg"><p class="cmp-urg-t">Adultos</p><div class="cmp-urg-v"><span>Simple<b>1,25 UF</b><small>$51.800</small></span><span>Compleja<b>3,2 UF</b><small>$132.500</small></span></div><p class="cmp-urg-t">Niños</p><div class="cmp-urg-v"><span>Simple<b>1,2 UF</b><small>$49.700</small></span><span>Compleja<b>2,3 UF</b><small>$95.300</small></span></div></div></td></tr>
-          <tr class="cmp-grupo"><th scope="rowgroup">Clínica Universidad de los Andes</th><td colspan="3"></td></tr>
-          <tr><th scope="row">Hospitalización, con el seguro SURA</th><td>Isapre <b>60%</b> + seguro: pagas como máximo el deducible, <b>50 UF</b> ($2.071.000)</td><td>Isapre <b>60%</b> + seguro: pagas como máximo el deducible, <b>50 UF</b> ($2.071.000)</td><td>Isapre <b>50%</b> + seguro: pagas como máximo el deducible, <b>50 UF</b> ($2.071.000)</td></tr>
-          <tr><th scope="row">Consulta médica (desde $60.780)</th><td><b>$30.400</b> (Isapre 50%)</td><td><b>$30.400</b> (Isapre 50%)</td><td><b>$30.400</b> (Isapre 50%)</td></tr>
-          <tr><th scope="row">Urgencia</th><td><div class="cmp-urg"><p class="cmp-urg-t">Adultos</p><div class="cmp-urg-v"><span>Simple<b>2,3 UF</b><small>$95.300</small></span><span>Compleja<b>7,4 UF</b><small>$306.500</small></span></div><p class="cmp-urg-t">Niños</p><div class="cmp-urg-v"><span>Simple<b>2,2 UF</b><small>$91.100</small></span><span>Compleja<b>6,1 UF</b><small>$252.700</small></span></div></div></td><td><div class="cmp-urg"><p class="cmp-urg-t">Adultos</p><div class="cmp-urg-v"><span>Simple<b>3,11 UF</b><small>$128.800</small></span><span>Compleja<b>8,19 UF</b><small>$339.200</small></span></div><p class="cmp-urg-t">Niños</p><div class="cmp-urg-v"><span>Simple<b>2,77 UF</b><small>$114.700</small></span><span>Compleja<b>7,2 UF</b><small>$298.200</small></span></div></div></td><td>Sin copago fijo: se cubre al 50%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <ul class="seg-notas"><li>Hospitalización: si lo que no cubre la Isapre es menor que el deducible, pagas solo eso. En el seguro SURA el deducible de 50 UF es uno solo por toda la vigencia; en UC Christus y Vive CLC es por evento.</li><li>Consulta médica en horario hábil, según los aranceles que publican las clínicas: San Carlos de Apoquindo desde $70.000 (pediatría $75.000), Las Condes desde $68.468 y Universidad de los Andes desde $60.780 (pediatría $81.411). Son valores referenciales: lo que pagas depende del convenio de cada Isapre.</li><li>Urgencia: el copago fijo incluye todo lo que te hagan en la atención. Sin copago fijo, la Isapre cubre el porcentaje ambulatorio de cada prestación.</li></ul>
-  </section>
   <section class="estad">
     <h2>Reclamos y licencias médicas de cada Isapre</h2>
     <div class="estad-grid">
@@ -595,13 +549,39 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
     <p class="estad-f">Datos publicados por la Superintendencia de Salud (Radiografía de Isapres, segundo trimestre de 2025). <a href="/isapre-con-menos-reclamos" target="_blank" rel="noopener">Ver las 7 Isapres →</a></p>
   </section>
 
-  <section class="porque">
-    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>¿Por qué estos tres planes?</h2>
-    <p>Los tres cubren Clínica San Carlos de Apoquindo, la Red UC Christus, Clínica Las Condes y Clínica Universidad de los Andes, y están pensados para sumarles el seguro catastrófico de tu clínica. Más abajo están los seguros de UC Christus, Clínica Las Condes y Clínica Universidad de los Andes, y cuánto pagarías en cada clínica con cada plan.</p>
-    <p>Vida Tres es el más barato. Cubre el 60% en hospitalización en San Carlos, Las Condes y Los Andes, y el 70% en el Hospital Clínico UC, con prótesis, materiales y quimioterapia sin tope. Tiene copago fijo de urgencia en Las Condes y Los Andes, pero no en San Carlos ni en la UC, y la kinesiología tiene tope de 4,95 UF al año.</p>
-    <p>Consalud cubre el 60% en hospitalización en las cuatro clínicas, y el 60% en consultas y exámenes en San Carlos y la Red UC Christus. Tiene kinesiología sin tope y copago fijo de urgencia en San Carlos, la UC y Los Andes, también para niños; en Las Condes la urgencia se cubre al 50%.</p>
-    <p>Colmena tiene los copagos de urgencia más bajos en San Carlos, la UC y Las Condes, y medicamentos, materiales y quimioterapia hasta 1.000 UF al año, un tope alto comparado con otras Isapres. Cubre el 50% en hospitalización y en consultas en las cuatro clínicas. Sus topes más bajos: prótesis solo por libre elección, hasta 60 UF al año, y kinesiología solo por libre elección, hasta 5 UF al año.</p>
-    <p>Si quieres ver más opciones, pídeselo a tu ejecutivo y te prepara otras.</p>
+  <section class="seguro segs">
+    <p class="seg-k">Complemento para tus clínicas</p>
+    <h2>Seguros catastróficos de tus clínicas</h2>
+    <p class="seg-intro">Con cualquiera de estos planes puedes sumar el seguro catastrófico de tu clínica: la Isapre paga su parte y el seguro cubre el resto de los gastos de alto costo, después del deducible. El precio de cada seguro depende de la edad, de cuántas personas aseguras y del deducible que elijas.</p>
+    <div class="segs-grid">
+      <article class="seg-box segs-c">
+        <div class="segs-logo"><img src="/logos/clinicas/uc-christus.svg" alt="UC CHRISTUS" width="189" height="21"></div>
+        <p class="segs-cl">San Carlos de Apoquindo y Red UC Christus</p>
+        <h3>Seguro Catastrófico UC Christus</h3>
+        <p class="segs-em">Seguros de Vida y Salud UC Christus</p>
+        <ul class="segs-items"><li><span class="k">Cobertura y deducible por evento</span><b class="v">Deducible de 50, 100 o 150 UF</b><span class="d">A elección. Sobre ese monto, el seguro cubre tus gastos médicos en UC Christus.</span></li><li><span class="k">Cobertura por beneficiario</span><b class="v">Hasta UF 30.000</b><span class="d">Por enfermedad o accidente.</span></li><li><span class="k">Deducible cero</span><b class="v">UF 0 en 7 enfermedades</b><span class="d">Hasta los 70 años, como cáncer o enfermedades cardiovasculares.</span></li></ul>
+        <p class="segs-precio">Desde <b>UF 0,17 al mes</b>.</p>
+        <a class="seg-pdf" href="https://www.segurosucchristus.cl/seguros/seguro-catastrofico" target="_blank" rel="noopener">Ver el seguro en su sitio</a>
+      </article>
+      <article class="seg-box segs-c">
+        <div class="segs-logo"><img src="/logos/clinicas/clinica-las-condes.svg" alt="Clínica Las Condes" width="190" height="45"></div>
+        <p class="segs-cl">Clínica Las Condes</p>
+        <h3>Seguro Vive CLC Isapre</h3>
+        <p class="segs-em">Seguros CLC</p>
+        <ul class="segs-items"><li><span class="k">Cobertura y deducible por evento</span><b class="v">Hasta 100%, con deducible de 25 o 65 UF</b><span class="d">Al año, por persona y por evento, en gastos de alto costo en Clínica Las Condes.</span></li><li><span class="k">Cobertura por beneficiario</span><b class="v">UF 30.000 al año</b><span class="d">No cambia con la edad.</span></li><li><span class="k">Deducible cero</span><b class="v">UF 0 en 6 enfermedades</b><span class="d">Hasta los 40 años: cáncer, cirugía coronaria, infarto, hemorragia cerebral, insuficiencia renal crónica y ceguera.</span></li><li><span class="k">Consultas y exámenes</span><b class="v">Hasta 70% del copago</b><span class="d">Hasta UF 50 al año por persona, sin deducible.</span></li></ul>
+        <p class="segs-precio">Desde <b>UF 0,39 al mes</b>.</p>
+        <a class="seg-pdf" href="https://segurosclc.cl/Seguros/Catastroficos/Seguro-Vive-CLC-Isapre" target="_blank" rel="noopener">Ver el seguro en su sitio</a>
+      </article>
+      <article class="seg-box segs-c">
+        <div class="segs-logo"><img src="/logos/clinicas/clinica-uandes.svg" alt="Clínica Universidad de los Andes" width="162" height="81" style="height:60px;max-height:none;max-width:none"></div>
+        <p class="segs-cl">Clínica Universidad de los Andes</p>
+        <h3>Seguro SURA de alto costo</h3>
+        <p class="segs-em">Seguros SURA con Clínica UANDES</p>
+        <ul class="segs-items"><li><span class="k">Cobertura y deducible</span><b class="v">Deducible fijo de 50 UF</b><span class="d">Uno solo por toda la vigencia del seguro, para enfermedades y accidentes de alto costo.</span></li><li><span class="k">Deducible cero</span><b class="v">$0 en 17 enfermedades</b></li><li><span class="k">Descuentos en la clínica</span><b class="v">10% y 20%</b><span class="d">En el copago de hospitalizaciones, y de consultas y kinesiología.</span></li></ul>
+        <p class="segs-precio"><b>UF 1,2356 al mes</b>, valor de referencia para un titular solo de 45 a 50 años.</p>
+        <a class="seg-pdf" href="https://www.clinicauandes.cl/seguros/seguros-sura-contratar" target="_blank" rel="noopener">Ver el seguro en su sitio</a>
+      </article>
+    </div>
   </section>
   <section class="no-eleg">
     <h2>¿Por qué no estas Isapres?</h2>
@@ -609,8 +589,41 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
       <div class="no-i"><img class="lg-banmedica" src="/logos/banmedica.png" alt="Isapre Banmédica" width="114" height="30"><p>Es del mismo holding que Vida Tres, que ya va en tu propuesta.</p></div>
       <div class="no-i"><img class="lg-nueva-masvida" src="/logos/nueva-masvida.png" alt="Isapre Nueva Masvida" width="99" height="29"><p>Sus planes tienen topes bajos en hospitalización y es una de las Isapres con más reclamos.</p></div>
       <div class="no-i"><img class="lg-cruz-blanca" src="/logos/cruz-blanca.png" alt="Isapre Cruz Blanca" width="92" height="24"><p>Sus planes con estas clínicas tienen un precio elevado y poca cobertura preferente.</p></div>
-      <div class="no-i"><img class="lg-esencial" src="/logos/esencial.png" alt="Isapre Esencial" width="118" height="25"><p>El plan que sirve para sumarle el seguro parte en 16,99 UF (unos $703.700) para tu grupo, cubre solo el 40% y no tiene convenio con Clínica Las Condes.</p></div>
+      <div class="no-i"><img class="lg-esencial" src="/logos/esencial.png" alt="Isapre Esencial" width="118" height="25"><p>El plan que sirve para sumarle el seguro parte en 16,99 UF (unos $703.800) para tu grupo, cubre solo el 40% y no tiene convenio con Clínica Las Condes.</p></div>
     </div>
+  </section>
+  <section class="comp cuanto">
+    <h2>Cómo funcionaría con el seguro</h2>
+    <p class="cmp-intro">Cuánto pagarías en cada clínica con cada plan: en una hospitalización, como máximo el deducible del seguro; en consultas y urgencias, el copago de tu plan.</p>
+    <p class="cmp-hint">Desliza la tabla para ver los 3 planes →</p>
+    <div class="comp-scroll">
+      <table>
+        <thead><tr><th scope="col" class="cmp-kh">En cada clínica</th><th scope="col"><img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24"><small>Vanguardia Premium Platinum B 34</small></th><th scope="col"><img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31"><small>Select Focus 40 Light</small></th><th scope="col"><img class="lg-colmena" src="/logos/colmena.png" alt="Isapre Colmena" width="114" height="30"><small>Colmena Master 3265050</small></th></tr></thead>
+        <tbody>
+          <tr class="cmp-grupo"><th scope="rowgroup">Clínica San Carlos de Apoquindo</th><td colspan="3"></td></tr>
+          <tr><th scope="row">Hospitalización, con el seguro UC Christus</th><td>Isapre <b>60%</b> + seguro: pagas máx. <b>50 UF</b> ($2.071.300)</td><td>Isapre <b>60%</b> + seguro: pagas máx. <b>50 UF</b> ($2.071.300)</td><td>Isapre <b>50%</b> + seguro: pagas máx. <b>50 UF</b> ($2.071.300)</td></tr>
+          <tr><th scope="row">Consulta médica (desde $70.000)</th><td><b>$35.000</b> (Isapre 50%)</td><td><b>$28.000</b> (Isapre 60%)</td><td><b>$35.000</b> (Isapre 50%)</td></tr>
+          <tr><th scope="row">Urgencia (simple / compleja)</th><td>Sin copago fijo: se cubre al 50%</td><td><div class="cmp-chips"><span class="cmp-chip"><b>2 / 5,36 UF</b>Adultos</span><span class="cmp-chip"><b>1,69 / 3,66 UF</b>Niños</span></div></td><td><div class="cmp-chips"><span class="cmp-chip"><b>1 / 3,5 UF</b>Adultos</span><span class="cmp-chip"><b>0,8 / 1,8 UF</b>Niños</span></div></td></tr>
+          <tr class="cmp-grupo"><th scope="rowgroup">Clínica Las Condes</th><td colspan="3"></td></tr>
+          <tr><th scope="row">Hospitalización, con el seguro Vive CLC</th><td>Isapre <b>60%</b> + seguro: pagas máx. <b>25 o 65 UF</b> ($1.035.700 o $2.692.700)</td><td>Isapre <b>60%</b> + seguro: pagas máx. <b>25 o 65 UF</b> ($1.035.700 o $2.692.700)</td><td>Isapre <b>50%</b> + seguro: pagas máx. <b>25 o 65 UF</b> ($1.035.700 o $2.692.700)</td></tr>
+          <tr><th scope="row">Consulta médica (desde $68.468)</th><td><b>$34.200</b> (Isapre 50%)</td><td><b>$34.200</b> (Isapre 50%)</td><td><b>$34.200</b> (Isapre 50%)</td></tr>
+          <tr><th scope="row">Urgencia (simple / compleja)</th><td><div class="cmp-chips"><span class="cmp-chip"><b>1,7 / 6,8 UF</b>Adultos</span><span class="cmp-chip"><b>1,4 / 5,3 UF</b>Niños</span></div></td><td>Sin copago fijo: se cubre al 50%</td><td><div class="cmp-chips"><span class="cmp-chip"><b>1,25 / 3,2 UF</b>Adultos</span><span class="cmp-chip"><b>1,2 / 2,3 UF</b>Niños</span></div></td></tr>
+          <tr class="cmp-grupo"><th scope="rowgroup">Clínica Universidad de los Andes</th><td colspan="3"></td></tr>
+          <tr><th scope="row">Hospitalización, con el seguro SURA</th><td>Isapre <b>60%</b> + seguro: pagas máx. <b>50 UF</b> ($2.071.300)</td><td>Isapre <b>60%</b> + seguro: pagas máx. <b>50 UF</b> ($2.071.300)</td><td>Isapre <b>50%</b> + seguro: pagas máx. <b>50 UF</b> ($2.071.300)</td></tr>
+          <tr><th scope="row">Consulta médica (desde $60.780)</th><td><b>$30.400</b> (Isapre 50%)</td><td><b>$30.400</b> (Isapre 50%)</td><td><b>$30.400</b> (Isapre 50%)</td></tr>
+          <tr><th scope="row">Urgencia (simple / compleja)</th><td><div class="cmp-chips"><span class="cmp-chip"><b>2,3 / 7,4 UF</b>Adultos</span><span class="cmp-chip"><b>2,2 / 6,1 UF</b>Niños</span></div></td><td><div class="cmp-chips"><span class="cmp-chip"><b>3,11 / 8,19 UF</b>Adultos</span><span class="cmp-chip"><b>2,77 / 7,2 UF</b>Niños</span></div></td><td>Sin copago fijo: se cubre al 50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="seg-notas"><li>Hospitalización: si lo que no cubre la Isapre es menor que el deducible, pagas solo eso. En el seguro SURA el deducible de 50 UF es uno solo por toda la vigencia; en UC Christus y Vive CLC es por evento.</li><li>Consulta médica en horario hábil, según los aranceles que publican las clínicas: San Carlos de Apoquindo desde $70.000 (pediatría $75.000), Las Condes desde $68.468 y Universidad de los Andes desde $60.780 (pediatría $81.411). Son valores referenciales: lo que pagas depende del convenio de cada Isapre.</li><li>Urgencia: el copago fijo incluye todo lo que te hagan en la atención. Sin copago fijo, la Isapre cubre el porcentaje ambulatorio de cada prestación.</li></ul>
+  </section>
+  <section class="porque">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>¿Por qué estos tres planes?</h2>
+    <p>Los tres cubren Clínica San Carlos de Apoquindo, la Red UC Christus, Clínica Las Condes y Clínica Universidad de los Andes, y están pensados para sumarles el seguro catastrófico de tu clínica: con el seguro, en una hospitalización pagas como máximo el deducible.</p>
+    <p>Vida Tres es el más barato. Cubre el 60% en hospitalización en San Carlos, Las Condes y Los Andes, y el 70% en el Hospital Clínico UC, con prótesis, materiales y quimioterapia sin tope. Tiene copago fijo de urgencia en Las Condes y Los Andes, pero no en San Carlos ni en la UC, y la kinesiología tiene tope de 4,95 UF al año.</p>
+    <p>Consalud cubre el 60% en hospitalización en las cuatro clínicas, y el 60% en consultas y exámenes en San Carlos y la Red UC Christus. Tiene kinesiología sin tope y copago fijo de urgencia en San Carlos, la UC y Los Andes, también para niños; en Las Condes la urgencia se cubre al 50%.</p>
+    <p>Colmena tiene los copagos de urgencia más bajos en San Carlos, la UC y Las Condes, y medicamentos, materiales y quimioterapia hasta 1.000 UF al año, un tope alto comparado con otras Isapres. Cubre el 50% en hospitalización y en consultas en las cuatro clínicas. Sus topes más bajos: prótesis solo por libre elección, hasta 60 UF al año, y kinesiología solo por libre elección, hasta 5 UF al año.</p>
+    <p>Si quieres ver más opciones, pídeselo a tu ejecutivo y te prepara otras.</p>
   </section>
 
   <section class="notas">
@@ -635,7 +648,7 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
 // Elegir un plan: pantalla de confirmación (sin pedir el WhatsApp ni pasar por Make). Al confirmar se abre el mismo chat de WhatsApp
 // con el plan y el precio escritos; los datos de afiliación, si los completa, también los manda la persona desde su WhatsApp.
 (function () {
-  const PLANES = [{"isapre":"Vida Tres","plan":"Vanguardia Premium Platinum B 34","cod":"VPRPB250634","logo":"/logos/vida-tres.png","lg":"lg-vida-tres","lw":123,"lh":24,"precio":"$583.200 al mes · 14,08 UF"},{"isapre":"Consalud","plan":"Select Focus 40 Light","cod":"13-FCS47L-26","logo":"/logos/consalud.png","lg":"lg-consalud","lw":94,"lh":31,"precio":"$592.100 al mes · 14,30 UF"},{"isapre":"Colmena","plan":"Colmena Master 3265050","cod":"MS3265050","logo":"/logos/colmena.png","lg":"lg-colmena","lw":114,"lh":30,"precio":"$632.100 al mes · 15,26 UF"}];
+  const PLANES = [{"isapre":"Vida Tres","plan":"Vanguardia Premium Platinum B 34","cod":"VPRPB250634","logo":"/logos/vida-tres.png","lg":"lg-vida-tres","lw":123,"lh":24,"precio":"$583.300 al mes · 14,08 UF"},{"isapre":"Consalud","plan":"Select Focus 40 Light","cod":"13-FCS47L-26","logo":"/logos/consalud.png","lg":"lg-consalud","lw":94,"lh":31,"precio":"$592.200 al mes · 14,30 UF"},{"isapre":"Colmena","plan":"Colmena Master 3265050","cod":"MS3265050","logo":"/logos/colmena.png","lg":"lg-colmena","lw":114,"lh":30,"precio":"$632.200 al mes · 15,26 UF"}];
   const $ = id => document.getElementById(id);
   const lista = document.querySelector('.planes'), seguro = document.querySelector('.seguro'), comp = document.querySelector('.comp'), notas = document.querySelector('.notas'), porque = document.querySelector('.porque'), noEleg = document.querySelector('.no-eleg'), emb = document.querySelector('.emb'), estad = document.querySelector('.estad'), cierre = document.querySelector('.cierre'), el = $('eleccion');
   let elegido = null;
