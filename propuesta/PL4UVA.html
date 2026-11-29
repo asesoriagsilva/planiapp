@@ -206,6 +206,7 @@ main { max-width:1100px; margin:0 auto; padding:1.75rem 1.25rem 3rem; }
 .seg-ded img { height:calc(20px * var(--lgx, 1)); width:auto; max-width:calc(84px * var(--lgx, 1)); object-fit:contain; }
 .seg-ded span { font-size:13px; color:var(--muted); line-height:1.3; }
 .seg-ded b { font-family:'Inter',sans-serif; font-weight:800; color:var(--purple-dark); text-align:right; white-space:nowrap; }
+.seg-ded-n { display:block; font-style:normal; font-size:11.5px; color:var(--muted); line-height:1.35; margin-top:0.15rem; }
 .seg-nota { font-size:12.5px; color:var(--muted); margin-top:0.55rem; line-height:1.45; }
 .seg-sum { margin-top:1.1rem; }
 .seg-sum-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:0.6rem; }
@@ -564,9 +565,9 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
         <ul class="seg-ded">
           <li><img class="lg-esencial" src="/logos/esencial.png" alt="Isapre Esencial" width="118" height="25"><span>Cubre 40% en hospitalización</span><b>40 UF<small>$1.657.000</small></b></li>
           <li><img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24"><span>Cubre 40% en hospitalización</span><b>40 UF<small>$1.657.000</small></b></li>
-          <li><img class="lg-colmena" src="/logos/colmena.png" alt="Isapre Colmena" width="114" height="30"><span>Cubre 60% en hospitalización</span><b>20 UF<small>$828.500</small></b></li>
+          <li><img class="lg-colmena" src="/logos/colmena.png" alt="Isapre Colmena" width="114" height="30"><span>Cubre 60% en hospitalización<em class="seg-ded-n">Algunos ítems tienen topes, así que en la práctica puede cubrir menos del 60% y el deducible subir a UF 40.</em></span><b>Aprox. 20 UF<small>$828.500</small></b></li>
         </ul>
-        <p class="seg-nota">El deducible se paga por persona, por enfermedad y por año del seguro, y depende de cuánto cubra tu Isapre: con 40% a 59% es UF 40; con 60% a 79%, UF 20; con 80% o más, UF 0.</p>
+        <p class="seg-nota">El deducible se paga por persona, por enfermedad y por año del seguro, y depende de cuánto cubra tu Isapre: con 40% a 59% es UF 40; con 60% a 79%, UF 20; con 80% o más, UF 0. Con Colmena es aproximado, porque su 60% en hospitalización tiene topes en algunos ítems.</p>
       </div>
     </div>
     <div class="seg-sum">
