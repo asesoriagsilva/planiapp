@@ -638,7 +638,7 @@ h1 span { color:var(--purple); }
       </div>
       <div class="lp-cta" id="lp-cta">
         <button class="lp-btn verde lp-wsp" type="button" id="lp-a-propuestas">Quiero mis 3 planes gratis →</button>
-        <p class="lp-wsp-nota" id="lp-cta-nota">Te los envía un ejecutivo inscrito, por WhatsApp.</p>
+        <p class="lp-wsp-nota" id="lp-cta-nota">Te los envía un ejecutivo inscrito por WhatsApp, en un plazo de 1 a 24 horas (fines de semana, dentro de 24 horas).</p>
       </div>
       <button class="lp-otra" type="button" id="lp-otra">Volver a calcular</button>
     </div>
@@ -691,7 +691,7 @@ h1 span { color:var(--purple); }
         </div>
       </div>
       <p class="lp-err" id="lp-prop-err" hidden></p>
-      <p class="lp-ejecutivo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>Un <b>ejecutivo personal</b> te enviará las propuestas. Con él puedes hacer todas tus preguntas y comparar planes y coberturas: es una persona, no una IA con respuestas genéricas.</span></p>
+      <p class="lp-ejecutivo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>Un <b>ejecutivo personal</b> te enviará las propuestas <b>en un plazo de 1 a 24 horas</b> (fines de semana, dentro de 24 horas). Con él puedes hacer todas tus preguntas y comparar planes y coberturas: es una persona, no una IA con respuestas genéricas.</span></p>
       <a class="lp-btn verde lp-wsp" id="lp-wsp-btn" href="https://wa.me/56966450103" target="_blank" rel="noopener">💬 Recibir mis 3 planes por WhatsApp</a>
       <p class="lp-wsp-nota">Se abre WhatsApp con tus respuestas listas. Es gratis y no compartimos tus datos.</p>
       <button class="lp-otra lp-escriban" type="button" id="lp-a-datos">Prefiero que me escriban →</button>
@@ -700,7 +700,7 @@ h1 span { color:var(--purple); }
 
     <div class="lp-paso" data-paso="datos">
       <p class="lp-q">¿A qué WhatsApp te escribimos?</p>
-      <p class="lp-ayuda">Un ejecutivo personal, inscrito en la Superintendencia de Salud, te enviará las propuestas por WhatsApp. Con él puedes hacer todas tus preguntas y comparar planes y coberturas: es una persona, no una IA con respuestas genéricas.</p>
+      <p class="lp-ayuda">Un ejecutivo personal, inscrito en la Superintendencia de Salud, te enviará las propuestas por WhatsApp en un plazo de 1 a 24 horas (fines de semana, dentro de 24 horas). Con él puedes hacer todas tus preguntas y comparar planes y coberturas: es una persona, no una IA con respuestas genéricas.</p>
       <form class="lp-form" id="lp-form" novalidate>
         <div><label for="lp-nombre">Nombre</label><div class="lp-campo texto" id="lp-nombre-caja"><input id="lp-nombre" type="text" autocomplete="given-name" placeholder="Tu nombre"></div></div>
         <div><label for="lp-wsp">WhatsApp</label><div class="lp-campo lp-tel" id="lp-wsp-caja"><span>+56 9</span><input id="lp-wsp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="1234 5678" maxlength="10"></div></div>
@@ -721,7 +721,7 @@ h1 span { color:var(--purple); }
   <div class="lp-confia">
     <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Ejecutivo inscrito en la Superintendencia de Salud</div>
     <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>100% gratis y sin compromiso</div>
-    <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Te escribimos por WhatsApp</div>
+    <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Propuestas por WhatsApp en 1 a 24 horas</div>
   </div>
 
   <section class="lp-info">
@@ -782,7 +782,7 @@ let entrada = ['fonasa', 'isapre', 'pareja'].includes(params.get('desde')) ? par
 const INICIO = [$('lp-h1').innerHTML, $('lp-sub').textContent]; // título de quien llega sin anuncio
 const D = { desde: null, isapre: '', tramo: null, cargas: null, pareja: null, hijos: [], tramo2: null, sueldo: 0, sueldo2: 0, pcob: '', suma: 0, pago: 0, pagoUF: 0, adic: 0, pref: '', noSabe: false, extra: 0, veredicto: '' };
 // Línea bajo el botón del resultado (sin monto adicional)
-const NOTA_CTA = 'Te los envía un ejecutivo inscrito, por WhatsApp.';
+const NOTA_CTA = 'Te los envía un ejecutivo inscrito por WhatsApp, en un plazo de 1 a 24 horas (fines de semana, dentro de 24 horas).';
 let pasos = [], actual = '';
 let empezo = false;
 
