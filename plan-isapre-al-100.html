@@ -235,7 +235,7 @@ footer a { color: var(--text-muted); }
     "https://planiapp.cl/img/plan-isapre-al-100-og.jpg"
    ],
    "datePublished": "2026-12-06",
-   "dateModified": "2026-12-06",
+   "dateModified": "2026-12-07",
    "inLanguage": "es-CL",
    "mainEntityOfPage": "https://planiapp.cl/plan-isapre-al-100",
    "author": {
@@ -322,36 +322,94 @@ div.calc-cta a:hover { background:#0F6E56; color:#fff; }
 <style>
 /* Una sola columna: sin barra lateral, para que haya un solo cierre y un solo bloque de relacionados */
 @media (min-width: 1100px) { .pagina.sola { grid-template-columns: minmax(0, 760px); } }
-ol.pasos { list-style: none; counter-reset: paso; margin: 0.5rem 0 1rem; }
-ol.pasos li { counter-increment: paso; position: relative; padding: 0.7rem 0 0.7rem 2.6rem; border-bottom: 1px solid var(--border); font-size: 15.5px; }
-ol.pasos li:last-child { border-bottom: none; }
-ol.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 0.65rem; width: 28px; height: 28px; border-radius: 50%; background: var(--purple-light); color: var(--purple); font-family: 'Inter', sans-serif; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+:root { --mor: #534AB7; --mor-c: #EEEDFE; --nar: #E0782E; --nar-c: #FFF1E6; --ver: #1D9E75; --ver-c: #E6F7F0; --azu: #185FA5; --azu-c: #E6F1FB; }
 /* Respuesta directa arriba, en viñetas (para las personas y para que las IAs tengan qué citar) */
 .en-corto { background: var(--purple-light); border-left: 3px solid var(--purple); border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; margin: -0.75rem 0 1.5rem; }
 .en-corto-t { display: block; font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 800; color: var(--purple); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
 .en-corto-t span { font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text-muted); }
 .en-corto ul { margin: 0; padding-left: 1.1rem; }
 .en-corto li { font-size: 16px; line-height: 1.55; color: var(--text); margin: 0.25rem 0; }
-/* Ejemplo: dos planes al 100% con distinto tope */
-.ej-tabla { width: 100%; border-collapse: collapse; margin: 0.75rem 0 0.4rem; font-size: 15px; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-.ej-tabla th, .ej-tabla td { padding: 0.6rem 0.8rem; text-align: right; border-bottom: 1px solid var(--border); }
-.ej-tabla th:first-child, .ej-tabla td:first-child { text-align: left; color: var(--text-muted); font-weight: 600; }
-.ej-tabla thead th { background: var(--purple-light); color: var(--purple); font-family: 'Inter', sans-serif; font-weight: 800; }
-.ej-tabla tr:last-child td { border-bottom: none; font-weight: 800; color: var(--text); }
-.ej-nota { font-size: 13px; color: var(--text-muted); margin: 0 0 1rem; }
-.formula { font-size: 16px; background: #fff; border: 1px dashed #C9C4F0; border-radius: 12px; padding: 0.7rem 1rem; margin: 0.5rem 0 1rem; }
+.ej-nota { font-size: 13px; color: var(--text-muted); margin: 0.4rem 0 1rem; }
+/* Tarjetas de colores */
+.tjs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0.9rem 0 1.4rem; }
+.tjs.dos { grid-template-columns: repeat(2, 1fr); }
+.tj { border-radius: 16px; padding: 1rem 1.05rem; border: 1px solid transparent; }
+.tj-i { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: #fff; font-family: 'Inter', sans-serif; font-weight: 900; font-size: 17px; margin-bottom: 0.6rem; }
+.tj b { display: block; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.3; margin-bottom: 0.25rem; }
+.tj p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--text); }
+.tj.mor { background: var(--mor-c); border-color: #DCD8FA; } .tj.mor .tj-i { background: var(--mor); } .tj.mor b { color: #3C3489; }
+.tj.nar { background: var(--nar-c); border-color: #F8D9BF; } .tj.nar .tj-i { background: var(--nar); } .tj.nar b { color: #9A4A1C; }
+.tj.ver { background: var(--ver-c); border-color: #CDEBDD; } .tj.ver .tj-i { background: var(--ver); } .tj.ver b { color: #0F6E56; }
+.tj.azu { background: var(--azu-c); border-color: #CFE2F5; } .tj.azu .tj-i { background: var(--azu); } .tj.azu b { color: #0C447C; }
+/* Simulador: dos planes al 100%, mueve los días */
+.sim { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 1.1rem 1.15rem 1rem; margin: 0.8rem 0 0.5rem; box-shadow: 0 18px 36px -30px rgba(38,33,92,.6); }
+.sim-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
+.sim-top b { font-family: 'Inter', sans-serif; font-size: 16px; color: var(--purple-dark); }
+.sim-dias { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 22px; color: var(--purple); }
+.sim input[type=range] { width: 100%; accent-color: var(--purple); margin: 0.2rem 0 1rem; height: 28px; }
+.sim-planes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.sim-p { border-radius: 14px; padding: 0.85rem 0.9rem; }
+.sim-p.a { background: var(--nar-c); border: 1px solid #F8D9BF; }
+.sim-p.b { background: var(--ver-c); border: 1px solid #CDEBDD; }
+.sim-et { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.a .sim-et { color: #9A4A1C; } .b .sim-et { color: #0F6E56; }
+.sim-sub { font-size: 13px; color: var(--text-muted); margin: 0.1rem 0 0.55rem; }
+.sim-barra { display: flex; height: 26px; border-radius: 8px; overflow: hidden; font-size: 12px; font-weight: 800; color: #fff; margin-bottom: 0.55rem; }
+.sim-barra span { display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+.sim-barra .isa { background: var(--mor); } .sim-barra .tu { background: var(--nar); }
+.sim-tot { font-size: 13px; color: var(--text-muted); }
+.sim-tot strong { display: block; font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 900; line-height: 1.1; }
+.a .sim-tot strong { color: #C2611F; } .b .sim-tot strong { color: #0F6E56; }
+.sim-ley { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 12.5px; color: var(--text-muted); margin-top: 0.7rem; }
+.sim-ley i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 0.35rem; vertical-align: -1px; }
+/* Fórmula del precio en fichas */
+.formula { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 0.9rem; margin: 0.5rem 0 1rem; font-family: 'Inter', sans-serif; font-weight: 900; color: var(--text-muted); font-size: 18px; }
+.ficha { font-size: 14.5px; font-weight: 800; color: #fff; border-radius: 999px; padding: 0.45rem 0.9rem; }
+.ficha.mor { background: var(--mor); } .ficha.azu { background: var(--azu); } .ficha.ver { background: var(--ver); } .ficha.osc { background: #26215C; }
 /* Datos de la Superintendencia */
 .datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0.75rem 0 1rem; }
-.dato { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem 1rem; }
-.dato b { display: block; font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 900; color: var(--purple); line-height: 1.1; }
-.dato span { display: block; font-size: 14px; color: var(--text-muted); line-height: 1.45; margin-top: 0.3rem; }
-@media (max-width: 680px) { .datos { grid-template-columns: 1fr; } }
+.dato { border-radius: 16px; padding: 0.95rem 1rem; }
+.dato b { display: block; font-family: 'Inter', sans-serif; font-size: 32px; font-weight: 900; line-height: 1.1; }
+.dato span { display: block; font-size: 14px; color: var(--text); line-height: 1.45; margin-top: 0.3rem; }
+.dato.mor { background: var(--mor-c); } .dato.mor b { color: var(--mor); }
+.dato.nar { background: var(--nar-c); } .dato.nar b { color: #C2611F; }
+.dato.azu { background: var(--azu-c); } .dato.azu b { color: var(--azu); }
+/* Barras: cuánto se cubre de lo hospitalario y de lo ambulatorio */
+.barras { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.05rem; margin: 0 0 1rem; }
+.barras-t { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 15.5px; color: var(--purple-dark); margin-bottom: 0.6rem; }
+.br { display: grid; grid-template-columns: 150px 1fr 52px; align-items: center; gap: 0.6rem; margin: 0.35rem 0; font-size: 13.5px; }
+.br-fondo { background: #F1F0FA; border-radius: 6px; height: 14px; overflow: hidden; }
+.br-fondo span { display: block; height: 100%; border-radius: 6px; }
+.br b { font-family: 'Inter', sans-serif; font-size: 14px; text-align: right; }
+.br.h .br-fondo > span { background: var(--mor); } .br.a .br-fondo > span { background: var(--azu); }
+.cita { background: var(--nar-c); border-left: 4px solid var(--nar); border-radius: 0 14px 14px 0; padding: 0.8rem 1rem; margin: 0 0 1rem; font-size: 15px; }
 /* Enlace visible al informe oficial, para que se vea de dónde salen los datos */
 a.fuente { display: flex; gap: 0.8rem; align-items: center; background: #F4F7FB; border: 1px solid #D6E2F0; border-radius: 14px; padding: 0.75rem 1rem; margin: 0 0 1.25rem; text-decoration: none; color: var(--text); transition: border-color .15s; }
 a.fuente:hover { border-color: #185FA5; }
 .fuente-i { flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px; background: #185FA5; color: #fff; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 a.fuente strong { display: block; color: #0C447C; font-size: 15px; }
-a.fuente span span, a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-height: 1.45; }
+a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-height: 1.45; }
+/* Checklist en tarjetas numeradas */
+.chk { list-style: none; counter-reset: chk; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.6rem 0 1rem; padding: 0; }
+.chk li { counter-increment: chk; display: flex; gap: 0.7rem; align-items: flex-start; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 0.75rem 0.85rem; font-size: 14.5px; line-height: 1.45; }
+.chk li::before { content: counter(chk); flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--mor); color: #fff; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 13.5px; display: flex; align-items: center; justify-content: center; }
+.chk li:nth-child(3n+2)::before { background: var(--azu); } .chk li:nth-child(3n)::before { background: var(--ver); }
+.chk li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Preguntas desplegables */
+.faq-d { margin: 0 0 0.55rem; background: #fff; border: 1px solid var(--border); border-radius: 14px; }
+.faq-d summary { cursor: pointer; list-style: none; padding: 0.85rem 1rem; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 15.5px; color: var(--purple-dark); display: flex; justify-content: space-between; gap: 1rem; }
+.faq-d summary::-webkit-details-marker { display: none; }
+.faq-d summary::after { content: '+'; color: var(--purple); font-size: 20px; line-height: 1; }
+.faq-d[open] summary::after { content: '–'; }
+.faq-d p { padding: 0 1rem 0.9rem; margin: 0; font-size: 15px; line-height: 1.55; }
+@media (max-width: 680px) {
+  .tjs, .tjs.dos, .datos, .chk { grid-template-columns: 1fr; }
+  .chk li:last-child:nth-child(odd) { grid-column: auto; }
+  .sim-planes { grid-template-columns: 1fr; }
+  .br { grid-template-columns: 112px 1fr 46px; font-size: 12.5px; }
+  .formula { font-size: 15px; }
+  .ficha { font-size: 13px; }
+}
 </style>
 </head>
 <body>
@@ -387,7 +445,7 @@ a.fuente span span, a.fuente > span:last-child { font-size: 13.5px; color: var(-
   <p class="bajada">Un plan "al 100%" paga el 100%, pero solo hasta su tope. Aquí ves cómo funciona, por qué un plan es más barato que otro y cómo revisar el tuyo.</p>
 
   <div class="en-corto">
-    <span class="en-corto-t">En corto <span>· Actualizado el <time datetime="2026-12-06">6 de diciembre de 2026</time></span></span>
+    <span class="en-corto-t">En corto <span>· Actualizado el <time datetime="2026-12-07">7 de diciembre de 2026</time></span></span>
     <ul>
       <li><strong>El 100% llega hasta el tope</strong> de cada prestación, en UF o en veces arancel. Lo que la clínica cobre por encima lo pagas tú.</li>
       <li><strong>En 2025 las Isapres pagaron el 66,8%</strong> de lo que se les facturó (<a href="https://www.superdesalud.gob.cl/app/uploads/2026/07/4-1-7_analisis-de-isapre-con-perspectiva-de-genero-2025_final-2.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','fuente_click',{pagina:'plan100',origen:'en_corto'})">Superintendencia de Salud</a>).</li>
@@ -398,29 +456,38 @@ a.fuente span span, a.fuente > span:last-child { font-size: 13.5px; color: var(-
   <img class="cabecera" src="img/plan-isapre-al-100.webp" alt="Ejemplo: la clínica cobra 20 UF por un día de hospitalización, el plan al 100% paga hasta su tope de 8 UF y tú pagas 12 UF" width="1000" height="450" fetchpriority="high" decoding="async">
 
   <h2>Cómo funciona el 100%</h2>
-  <p>En la tabla de beneficios de tu plan, cada atención tiene dos datos: <strong>el porcentaje</strong> que paga la Isapre y <strong>el tope</strong>, que es lo máximo que paga.</p>
-  <ul class="lista isa">
-    <li><strong>Tope por prestación:</strong> en UF, por ejemplo 8 UF por día cama, o en veces arancel.</li>
-    <li><strong>Tope anual:</strong> un máximo por año y por beneficiario en algunas prestaciones.</li>
-    <li><strong>Sin tope:</strong> paga el porcentaje completo, cobre lo que cobre la clínica. Suele aplicar solo en la red preferente.</li>
-  </ul>
+  <p>En tu plan, cada atención tiene dos datos: <strong>el porcentaje</strong> que paga la Isapre y <strong>el tope</strong>, que es lo máximo que paga.</p>
+  <div class="tjs">
+    <div class="tj mor"><span class="tj-i" aria-hidden="true">UF</span><b>Tope por prestación</b><p>Lo máximo por atención, en UF (por ejemplo, 8 UF por día cama) o en veces arancel.</p></div>
+    <div class="tj nar"><span class="tj-i" aria-hidden="true">1</span><b>Tope anual</b><p>Un máximo por año y por beneficiario en algunas prestaciones. Cuando se acaba, la cobertura baja.</p></div>
+    <div class="tj ver"><span class="tj-i" aria-hidden="true">∞</span><b>Sin tope</b><p>Paga el porcentaje completo, cobre lo que cobre la clínica. Suele aplicar solo en la red preferente.</p></div>
+  </div>
 
-  <h3 id="ejemplo">Ejemplo: dos planes al 100% en día cama</h3>
-  <p>La clínica cobra 20 UF por cada día de hospitalización:</p>
-  <table class="ej-tabla">
-    <thead><tr><th></th><th>Plan A</th><th>Plan B</th></tr></thead>
-    <tbody>
-      <tr><td>Cobertura</td><td>100%</td><td>100%</td></tr>
-      <tr><td>Tope por día cama</td><td>8 UF</td><td>Sin tope</td></tr>
-      <tr><td>Paga la Isapre por día</td><td>8 UF</td><td>20 UF</td></tr>
-      <tr><td>Pagas tú por día</td><td>12 UF</td><td>0 UF</td></tr>
-      <tr><td>Con 4 días hospitalizado</td><td>48 UF</td><td>0 UF</td></tr>
-    </tbody>
-  </table>
-  <p class="ej-nota">Valores de ejemplo, no de un plan ni de una clínica real. 48 UF son unos $2 millones.</p>
-  <p>Y es solo el día cama: <strong>honorarios médicos, pabellón y medicamentos</strong> tienen cada uno su propio tope.</p>
-  <div class="ojo">
-    <p><strong>La CAEC limita las cuentas muy grandes,</strong> pero solo en la red CAEC de tu Isapre, que puede no ser tu clínica, y después de un deducible.</p>
+  <h2 id="ejemplo">Simula: dos planes al 100% en día cama</h2>
+  <p>La clínica cobra <strong>20 UF por día</strong>. Mueve la barra y mira cuánto pagarías con cada plan:</p>
+  <div class="sim" id="sim">
+    <div class="sim-top"><b>Días hospitalizado</b><span class="sim-dias" id="sim-d">4 días</span></div>
+    <input type="range" id="sim-r" min="1" max="10" value="4" aria-label="Días hospitalizado">
+    <div class="sim-planes">
+      <div class="sim-p a">
+        <span class="sim-et">Plan A · 100% con tope de 8 UF</span>
+        <p class="sim-sub">Por día: la Isapre paga 8 UF y tú 12 UF</p>
+        <div class="sim-barra" aria-hidden="true"><span class="isa" style="width:40%">8</span><span class="tu" style="width:60%">12</span></div>
+        <div class="sim-tot">Pagas tú<strong id="sim-a">48 UF</strong><span id="sim-ap">unos $1.987.200</span></div>
+      </div>
+      <div class="sim-p b">
+        <span class="sim-et">Plan B · 100% sin tope</span>
+        <p class="sim-sub">Por día: la Isapre paga las 20 UF</p>
+        <div class="sim-barra" aria-hidden="true"><span class="isa" style="width:100%">20</span></div>
+        <div class="sim-tot">Pagas tú<strong>0 UF</strong><span>$0</span></div>
+      </div>
+    </div>
+    <div class="sim-ley"><span><i style="background:var(--mor)"></i>Paga la Isapre</span><span><i style="background:var(--nar)"></i>Pagas tú</span></div>
+  </div>
+  <p class="ej-nota">Valores de ejemplo, no de un plan ni de una clínica real. Pesos con una UF de unos $41.400.</p>
+  <div class="tjs dos">
+    <div class="tj azu"><span class="tj-i" aria-hidden="true">+</span><b>Y no es solo el día cama</b><p>Honorarios médicos, pabellón y medicamentos tienen cada uno su propio tope.</p></div>
+    <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>La CAEC ayuda, pero con condiciones</b><p>Limita las cuentas muy grandes solo en la red CAEC de tu Isapre, que puede no ser tu clínica, y después de un deducible.</p></div>
   </div>
 
   <div class="calc-cta">
@@ -429,52 +496,53 @@ a.fuente span span, a.fuente > span:last-child { font-size: 13.5px; color: var(-
   </div>
 
   <h2>Por qué un plan es más barato que otro</h2>
-  <p class="formula">Precio del plan = <strong>precio base</strong> × <strong>tu factor por edad</strong> + el GES de cada Isapre</p>
+  <div class="formula" aria-label="Precio del plan igual a precio base por factor por edad más GES">
+    <span class="ficha mor">Precio base</span> × <span class="ficha azu">Factor por edad</span> + <span class="ficha ver">GES</span> = <span class="ficha osc">Precio del plan</span>
+  </div>
   <p>El factor por edad es igual en todas las Isapres (Tabla de Factores Única). <strong>La diferencia está en el precio base</strong>, y un plan más barato suele ahorrar en:</p>
-  <ul class="lista isa">
-    <li><strong>Topes más bajos</strong> en día cama, honorarios y pabellón.</li>
-    <li><strong>Una red preferente más chica</strong> o sin las clínicas más caras.</li>
-    <li><strong>Menos cobertura ambulatoria:</strong> consultas, exámenes, kinesiología o psicología.</li>
-    <li><strong>Urgencia sin copago fijo</strong> en tu clínica.</li>
-    <li><strong>Red GES y CAEC</strong> en prestadores que quizás no usas.</li>
-  </ul>
+  <div class="tjs dos">
+    <div class="tj mor"><span class="tj-i" aria-hidden="true">↓</span><b>Topes más bajos</b><p>En día cama, honorarios y pabellón, donde están las cuentas grandes.</p></div>
+    <div class="tj azu"><span class="tj-i" aria-hidden="true">◎</span><b>Red preferente más chica</b><p>O sin las clínicas más caras. Fuera de la red se aplica la libre elección.</p></div>
+    <div class="tj ver"><span class="tj-i" aria-hidden="true">+</span><b>Menos cobertura ambulatoria</b><p>Consultas, exámenes, kinesiología o psicología con topes más bajos.</p></div>
+    <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>Urgencia y redes GES y CAEC</b><p>Sin copago fijo de urgencia en tu clínica, y GES y CAEC en prestadores que quizás no usas.</p></div>
+  </div>
 
   <h2 id="datos">Lo que dicen los datos de la Superintendencia (2025)</h2>
   <div class="datos">
-    <div class="dato"><b>66,8%</b><span>de lo facturado lo pagaron las Isapres. El resto fue copago.</span></div>
-    <div class="dato"><b>92,3%</b><span>de los afiliados tiene un plan que ya no se vende. Solo el 7,7% está en uno vigente.</span></div>
-    <div class="dato"><b>10,1%</b><span>de la renta imponible se cotiza en promedio, no el 7%.</span></div>
+    <div class="dato mor"><b>66,8%</b><span>de lo facturado lo pagaron las Isapres. El resto fue copago.</span></div>
+    <div class="dato nar"><b>92,3%</b><span>de los afiliados tiene un plan que ya no se vende. Solo el 7,7% está en uno vigente.</span></div>
+    <div class="dato azu"><b>10,1%</b><span>de la renta imponible se cotiza en promedio, no el 7%.</span></div>
   </div>
+  <div class="barras">
+    <div class="barras-t">Cuánto pagó la Isapre de cada cuenta</div>
+    <div class="br h"><span>Hospitalario, hombres</span><span class="br-fondo"><span style="width:74.5%"></span></span><b>74,5%</b></div>
+    <div class="br h"><span>Hospitalario, mujeres</span><span class="br-fondo"><span style="width:71.9%"></span></span><b>71,9%</b></div>
+    <div class="br a"><span>Ambulatorio, hombres</span><span class="br-fondo"><span style="width:61.0%"></span></span><b>61,0%</b></div>
+    <div class="br a"><span>Ambulatorio, mujeres</span><span class="br-fondo"><span style="width:58.3%"></span></span><b>58,3%</b></div>
+  </div>
+  <p class="cita"><strong>Plan más barato, menos cobertura:</strong> el informe explica la menor cobertura de las mujeres por planes "por lo general más económicos".</p>
   <a class="fuente" href="https://www.superdesalud.gob.cl/app/uploads/2026/07/4-1-7_analisis-de-isapre-con-perspectiva-de-genero-2025_final-2.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','fuente_click',{pagina:'plan100',origen:'datos'})">
     <span class="fuente-i" aria-hidden="true">PDF</span>
     <span><strong>Fuente oficial: Superintendencia de Salud</strong>Análisis estadístico del Sistema Isapre con perspectiva de género 2025, mayo de 2026 (páginas 4, 15 y 18). Ver el informe →</span>
   </a>
-  <ul class="lista isa">
-    <li><strong>Lo hospitalario se cubre más que lo ambulatorio:</strong> 74,5% contra 61,0% en hombres, y 71,9% contra 58,3% en mujeres.</li>
-    <li><strong>Plan más barato, menos cobertura:</strong> el informe explica la menor cobertura de las mujeres por planes "por lo general más económicos".</li>
-  </ul>
 
   <h2 id="checklist">Checklist para comparar dos planes</h2>
-  <ol class="pasos">
-    <li><strong>Pide el plan en PDF,</strong> no solo el precio.</li>
-    <li><strong>Busca tu clínica</strong> en los prestadores preferentes.</li>
-    <li><strong>Mira los topes de día cama, honorarios y pabellón.</strong></li>
-    <li><strong>Revisa lo ambulatorio que usas,</strong> con su tope por sesión y anual.</li>
-    <li><strong>Revisa la urgencia:</strong> copago fijo o porcentaje con tope.</li>
-    <li><strong>Compara el precio con tu 7%</strong> en la <a href="/calculadora-isapre">calculadora de Isapre</a>.</li>
-    <li><strong>Si tienes una preexistencia,</strong> revisa <a href="/preexistencias-isapre">qué pasa si te cambias</a> antes de firmar.</li>
+  <ol class="chk">
+    <li><span><strong>Pide el plan en PDF,</strong> no solo el precio.</span></li>
+    <li><span><strong>Busca tu clínica</strong> en los prestadores preferentes.</span></li>
+    <li><span><strong>Mira los topes</strong> de día cama, honorarios y pabellón.</span></li>
+    <li><span><strong>Revisa lo ambulatorio</strong> que usas, con su tope por sesión y anual.</span></li>
+    <li><span><strong>Revisa la urgencia:</strong> copago fijo o porcentaje con tope.</span></li>
+    <li><span><strong>Compara el precio con tu 7%</strong> en la <a href="/calculadora-isapre">calculadora</a>.</span></li>
+    <li><span><strong>Si tienes una preexistencia,</strong> revisa <a href="/preexistencias-isapre">qué pasa si te cambias</a> antes de firmar.</span></li>
   </ol>
 
   <section class="faq">
     <h2>Preguntas frecuentes</h2>
-    <h3>¿Dónde encuentro los topes de mi plan?</h3>
-    <p>En el PDF de tu plan, que descargas en la sucursal virtual de tu Isapre. Están en la tabla de beneficios, al lado de cada porcentaje de cobertura.</p>
-    <h3>¿Qué significa "veces arancel"?</h3>
-    <p>Es un múltiplo del arancel propio de cada Isapre, que fija un valor para cada prestación. Si el tope es 2 veces arancel y el arancel de esa prestación es 1 UF, la Isapre paga hasta 2 UF.</p>
-    <h3>¿Qué pasa si mi clínica no está en la red preferente?</h3>
-    <p>Se aplica la cobertura de libre elección, que suele tener porcentajes y topes más bajos. Muchas veces pagas la cuenta completa y después pides el reembolso.</p>
-    <h3>¿Qué es la cobertura efectiva?</h3>
-    <p>Es la parte de lo que cobran clínicas y médicos que paga la Isapre. La Superintendencia la calcula como promedio de todos los afiliados, así que no dice cuánto cubre tu plan en particular.</p>
+    <details class="faq-d"><summary>¿Dónde encuentro los topes de mi plan?</summary><p>En el PDF de tu plan, que descargas en la sucursal virtual de tu Isapre. Están en la tabla de beneficios, al lado de cada porcentaje de cobertura.</p></details>
+    <details class="faq-d"><summary>¿Qué significa "veces arancel"?</summary><p>Es un múltiplo del arancel propio de cada Isapre, que fija un valor para cada prestación. Si el tope es 2 veces arancel y el arancel de esa prestación es 1 UF, la Isapre paga hasta 2 UF.</p></details>
+    <details class="faq-d"><summary>¿Qué pasa si mi clínica no está en la red preferente?</summary><p>Se aplica la cobertura de libre elección, que suele tener porcentajes y topes más bajos. Muchas veces pagas la cuenta completa y después pides el reembolso.</p></details>
+    <details class="faq-d"><summary>¿Qué es la cobertura efectiva?</summary><p>Es la parte de lo que cobran clínicas y médicos que paga la Isapre. La Superintendencia la calcula como promedio de todos los afiliados, así que no dice cuánto cubre tu plan en particular.</p></details>
   </section>
 
   <div class="cierre" id="cierre">
@@ -505,6 +573,19 @@ a.fuente span span, a.fuente > span:last-child { font-size: 13.5px; color: var(-
 </article>
 </div>
 <script>
+/* Simulador: lo que pagas con el plan A (tope de 8 UF por día cama) según los días */
+(function () {
+  var r = document.getElementById('sim-r'); if (!r) return;
+  var UF = 41400, movio = false;
+  var fmt = function (n) { return '$' + Math.round(n).toLocaleString('es-CL'); };
+  r.addEventListener('input', function () {
+    var d = +r.value, uf = 12 * d;
+    document.getElementById('sim-d').textContent = d + (d === 1 ? ' día' : ' días');
+    document.getElementById('sim-a').textContent = uf + ' UF';
+    document.getElementById('sim-ap').textContent = 'unos ' + fmt(uf * UF);
+    if (!movio) { movio = true; if (typeof gtag === 'function') gtag('event', 'simulador_uso', { pagina: 'plan100' }); }
+  });
+})();
 /* Hasta dónde lee la gente: un evento por sección, la primera vez que aparece en pantalla */
 (function () {
   if (!('IntersectionObserver' in window)) return;
