@@ -394,6 +394,10 @@ div.calc-cta a:hover { background:#0F6E56; color:#fff; }
 .sim2-fila .t em { display: block; font-style: normal; font-size: 11.5px; color: var(--text-muted); line-height: 1.35; margin-top: 0.1rem; }
 .sim2-fila .n small { font-size: 11.5px; line-height: 1.35; }
 .sim2-fila.mejor .n::after { content: 'Pagas menos'; display: inline-block; margin-top: 0.2rem; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 800; color: #0F6E56; background: var(--ver-c); border-radius: 999px; padding: 0.05rem 0.5rem; }
+/* Cierre: un solo botón (el mismo de WhatsApp del medio) y el Informe como enlace secundario */
+.cierre .cierre-alt { margin: 0.9rem auto 0; font-size: 14px; }
+.cierre .cierre-alt a { display: inline; background: none; color: #fff; padding: 0; border-radius: 0; font-size: 14px; text-decoration: underline; }
+.cierre .cierre-alt a:hover { background: none; }
 /* Ahorro con un plan de precio parecido */
 .ahorro { background: linear-gradient(135deg, #1D9E75, #13805D); color: #fff; border-radius: 16px; padding: 0.9rem 1.1rem; margin: 0.6rem 0 0.4rem; font-size: 15.5px; line-height: 1.5; }
 .ahorro b { color: #fff; }
@@ -656,8 +660,9 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
 
   <div class="cierre" id="cierre">
     <h2>¿Hasta dónde llega tu plan?</h2>
-    <p>Con el Informe Planiapp revisamos los topes de tu plan en tu clínica y lo comparamos con el mercado. Solo pedimos nombre y WhatsApp: sin RUT ni claves. Gratis.</p>
-    <a href="/informe-planiapp" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'compara_plan',origen:'plan100_cierre'})">Pedir mi Informe Planiapp →</a>
+    <p>Mándanos tu plan por WhatsApp: revisamos sus topes en tu clínica y lo comparamos con planes de precio parecido. Sin RUT ni claves. Gratis.</p>
+    <a href="https://wa.me/56966450103?text=Hola%2C%20le%C3%AD%20la%20gu%C3%ADa%20del%20plan%20al%20100%25%20de%20Planiapp%20y%20quiero%20saber%20cu%C3%A1les%20son%20los%20topes%20de%20mi%20plan." target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','whatsapp_click',{origen:'plan100_cierre'})">Revisar mis topes →</a>
+    <p class="cierre-alt">¿Prefieres subir tu plan? <a href="/informe-planiapp" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'compara_plan',origen:'plan100_cierre'})">Pide el Informe Planiapp</a></p>
   </div>
 
   <section class="rel">
