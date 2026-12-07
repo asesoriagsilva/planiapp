@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://planiapp.cl/img/plan-isapre-al-100-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ejemplo: la clínica cobra 20 UF por un día de hospitalización, el plan al 100% paga hasta su tope de 8 UF y tú pagas 12 UF">
+<meta property="og:image:alt" content="Día cama en Clínica Alemana: cobra $899.586; un plan al 90% por libre elección paga hasta su tope de 4 UF y tú pagas $733.634">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
@@ -362,6 +362,46 @@ div.calc-cta a:hover { background:#0F6E56; color:#fff; }
 .a .sim-tot strong { color: #C2611F; } .b .sim-tot strong { color: #0F6E56; }
 .sim-ley { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 12.5px; color: var(--text-muted); margin-top: 0.7rem; }
 .sim-ley i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 0.35rem; vertical-align: -1px; }
+/* Tres planes reales */
+.planes3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; margin: 0.9rem 0 1rem; }
+.pl { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 0.9rem 0.95rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.pl-isa { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 17px; color: var(--purple-dark); }
+.pl-nom { font-size: 13px; color: var(--text-muted); line-height: 1.35; }
+.pl-precio { background: var(--mor-c); border-radius: 10px; padding: 0.45rem 0.6rem; font-size: 13px; color: var(--text-muted); }
+.pl-precio b { display: block; font-family: 'Inter', sans-serif; font-size: 19px; color: var(--mor); }
+.pl-li { font-size: 13.5px; line-height: 1.45; }
+.pl-li b { color: var(--purple-dark); }
+.pl a { margin-top: auto; font-size: 13.5px; font-weight: 700; }
+/* Simulador con datos reales: clínica y días */
+.sim2 { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 1.1rem 1.15rem 1rem; margin: 0.4rem 0 0.5rem; box-shadow: 0 18px 36px -30px rgba(38,33,92,.6); }
+.sim2-cli { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; background: #F1F0FA; border-radius: 14px; padding: 0.3rem; margin-bottom: 0.9rem; }
+.sim2-cli button { font: inherit; border: 0; background: transparent; border-radius: 10px; padding: 0.6rem 0.5rem; cursor: pointer; color: var(--text-muted); line-height: 1.25; }
+.sim2-cli button b { display: block; font-family: 'Inter', sans-serif; font-size: 15px; color: inherit; }
+.sim2-cli button small { font-size: 12px; }
+.sim2-cli button.on { background: #fff; color: var(--purple-dark); box-shadow: 0 2px 8px rgba(38,33,92,0.15); }
+.sim2 input[type=range] { width: 100%; accent-color: var(--purple); margin: 0.2rem 0 0.6rem; height: 28px; }
+.sim2-dato { font-size: 13.5px; color: var(--text-muted); margin: 0 0 0.6rem; }
+.sim2-dato b { color: var(--purple-dark); }
+.sim2-fila { display: grid; grid-template-columns: 130px 1fr 112px; gap: 0.7rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid var(--border); }
+.sim2-fila .n { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 14.5px; color: var(--purple-dark); line-height: 1.2; }
+.sim2-fila .n small { display: block; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 12px; color: var(--text-muted); }
+.sim2-fila .barra { display: flex; height: 22px; border-radius: 7px; overflow: hidden; background: #F1F0FA; }
+.sim2-fila .barra span { height: 100%; transition: width .25s; }
+.sim2-fila .barra .isa { background: var(--mor); } .sim2-fila .barra .tu { background: var(--nar); }
+.sim2-fila .t { text-align: right; font-size: 12px; color: var(--text-muted); }
+.sim2-fila .t strong { display: block; font-family: 'Inter', sans-serif; font-size: 17px; color: #C2611F; }
+.sim2-fila.mejor .t strong { color: var(--ver); }
+.sim2-fila.mejor .n::after { content: 'Pagas menos'; display: inline-block; margin-top: 0.2rem; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 800; color: #0F6E56; background: var(--ver-c); border-radius: 999px; padding: 0.05rem 0.5rem; }
+/* Prótesis, medicamentos y materiales */
+.cmp3 { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0.75rem 0 0.4rem; font-size: 14px; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.cmp3 th, .cmp3 td { padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--border); text-align: center; vertical-align: middle; line-height: 1.35; }
+.cmp3 thead th { background: var(--mor-c); color: var(--purple-dark); font-family: 'Inter', sans-serif; font-weight: 800; font-size: 13.5px; }
+.cmp3 td:first-child, .cmp3 th:first-child { text-align: left; color: var(--text-muted); font-weight: 600; }
+.cmp3 tr:last-child td { border-bottom: none; }
+.cmp3 td.rojo { background: #FDECEA; color: #A8261B; font-weight: 700; }
+.cmp3 td.verde { background: var(--ver-c); color: #0F6E56; font-weight: 700; }
+.cmp3 small { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-muted); }
+.cmp3-envuelta { overflow-x: auto; }
 /* Fórmula del precio en fichas */
 .formula { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 0.9rem; margin: 0.5rem 0 1rem; font-family: 'Inter', sans-serif; font-weight: 900; color: var(--text-muted); font-size: 18px; }
 .ficha { font-size: 14.5px; font-weight: 800; color: #fff; border-radius: 999px; padding: 0.45rem 0.9rem; }
@@ -403,7 +443,10 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
 .faq-d[open] summary::after { content: '–'; }
 .faq-d p { padding: 0 1rem 0.9rem; margin: 0; font-size: 15px; line-height: 1.55; }
 @media (max-width: 680px) {
-  .tjs, .tjs.dos, .datos, .chk { grid-template-columns: 1fr; }
+  .tjs, .tjs.dos, .datos, .chk, .planes3 { grid-template-columns: 1fr; }
+  .sim2-fila { grid-template-columns: 96px 1fr 96px; gap: 0.5rem; }
+  .sim2-fila .t strong { font-size: 15.5px; }
+  .cmp3 { font-size: 12.5px; } .cmp3 th, .cmp3 td { padding: 0.5rem 0.45rem; }
   .chk li:last-child:nth-child(odd) { grid-column: auto; }
   .sim-planes { grid-template-columns: 1fr; }
   .br { grid-template-columns: 112px 1fr 46px; font-size: 12.5px; }
@@ -449,42 +492,82 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
     <ul>
       <li><strong>El 100% llega hasta el tope</strong> de cada prestación, en UF o en veces arancel. Lo que la clínica cobre por encima lo pagas tú.</li>
       <li><strong>En 2025 las Isapres pagaron el 66,8%</strong> de lo que se les facturó (<a href="https://www.superdesalud.gob.cl/app/uploads/2026/07/4-1-7_analisis-de-isapre-con-perspectiva-de-genero-2025_final-2.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','fuente_click',{pagina:'plan100',origen:'en_corto'})">Superintendencia de Salud</a>).</li>
-      <li><strong>Un plan más barato casi siempre tiene topes más bajos</strong> o una red preferente más chica.</li>
+      <li><strong>A precio parecido, cada plan topa cosas distintas:</strong> día cama, prótesis o medicamentos. Abajo lo ves con tres planes reales.</li>
     </ul>
   </div>
 
-  <img class="cabecera" src="img/plan-isapre-al-100.webp" alt="Ejemplo: la clínica cobra 20 UF por un día de hospitalización, el plan al 100% paga hasta su tope de 8 UF y tú pagas 12 UF" width="1000" height="450" fetchpriority="high" decoding="async">
+  <img class="cabecera" src="img/plan-isapre-al-100.webp" alt="Día cama en Clínica Alemana: cobra $899.586; un plan al 90% por libre elección paga hasta su tope de 4 UF y tú pagas $733.634" width="1000" height="450" fetchpriority="high" decoding="async">
 
   <h2>Cómo funciona el 100%</h2>
   <p>En tu plan, cada atención tiene dos datos: <strong>el porcentaje</strong> que paga la Isapre y <strong>el tope</strong>, que es lo máximo que paga.</p>
   <div class="tjs">
-    <div class="tj mor"><span class="tj-i" aria-hidden="true">UF</span><b>Tope por prestación</b><p>Lo máximo por atención, en UF (por ejemplo, 8 UF por día cama) o en veces arancel.</p></div>
+    <div class="tj mor"><span class="tj-i" aria-hidden="true">UF</span><b>Tope por prestación</b><p>Lo máximo por atención, en UF (por ejemplo, 4 UF por día cama) o en veces arancel.</p></div>
     <div class="tj nar"><span class="tj-i" aria-hidden="true">1</span><b>Tope anual</b><p>Un máximo por año y por beneficiario en algunas prestaciones. Cuando se acaba, la cobertura baja.</p></div>
     <div class="tj ver"><span class="tj-i" aria-hidden="true">∞</span><b>Sin tope</b><p>Paga el porcentaje completo, cobre lo que cobre la clínica. Suele aplicar solo en la red preferente.</p></div>
   </div>
 
-  <h2 id="ejemplo">Simula: dos planes al 100% en día cama</h2>
-  <p>La clínica cobra <strong>20 UF por día</strong>. Mueve la barra y mira cuánto pagarías con cada plan:</p>
-  <div class="sim" id="sim">
-    <div class="sim-top"><b>Días hospitalizado</b><span class="sim-dias" id="sim-d">4 días</span></div>
-    <input type="range" id="sim-r" min="1" max="10" value="4" aria-label="Días hospitalizado">
-    <div class="sim-planes">
-      <div class="sim-p a">
-        <span class="sim-et">Plan A · 100% con tope de 8 UF</span>
-        <p class="sim-sub">Por día: la Isapre paga 8 UF y tú 12 UF</p>
-        <div class="sim-barra" aria-hidden="true"><span class="isa" style="width:40%">8</span><span class="tu" style="width:60%">12</span></div>
-        <div class="sim-tot">Pagas tú<strong id="sim-a">48 UF</strong><span id="sim-ap">unos $1.987.200</span></div>
-      </div>
-      <div class="sim-p b">
-        <span class="sim-et">Plan B · 100% sin tope</span>
-        <p class="sim-sub">Por día: la Isapre paga las 20 UF</p>
-        <div class="sim-barra" aria-hidden="true"><span class="isa" style="width:100%">20</span></div>
-        <div class="sim-tot">Pagas tú<strong>0 UF</strong><span>$0</span></div>
-      </div>
+  <h2 id="ejemplo">Tres planes reales, una persona de 30 años</h2>
+  <p>Tres planes de precio parecido, probados en <strong>Indisa</strong> (sector medio, en la red de los tres) y en <strong>Clínica Alemana</strong> (sector alto, fuera de la red de los tres). Los datos salen de sus PDF y de los precios que publican las clínicas.</p>
+  <div class="planes3">
+    <div class="pl">
+      <span class="pl-isa">Nueva Masvida</span>
+      <span class="pl-nom">Pleno Salud · PS260913</span>
+      <span class="pl-precio">Para 30 años<b>2,71 UF al mes</b>unos $112.598</span>
+      <span class="pl-li"><b>Indisa:</b> red preferente, 80% sin tope</span>
+      <span class="pl-li"><b>Alemana:</b> libre elección, 70% con tope de 7 UF por día cama</span>
+      <a href="/planes/nueva-masvida-ps260913.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','plan_pdf',{pagina:'plan100',plan:'PS260913'})">Ver el plan en PDF →</a>
     </div>
+    <div class="pl">
+      <span class="pl-isa">Vida Tres</span>
+      <span class="pl-nom">Vanguardia Plus Gold 56 · VPG260756</span>
+      <span class="pl-precio">Para 30 años<b>2,63 UF al mes</b>unos $109.196</span>
+      <span class="pl-li"><b>Indisa:</b> red preferente, 70% sin tope</span>
+      <span class="pl-li"><b>Alemana:</b> libre elección, 60% con tope de 5 UF por día cama</span>
+      <a href="/planes/vida-tres-vpg260756.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','plan_pdf',{pagina:'plan100',plan:'VPG260756'})">Ver el plan en PDF →</a>
+    </div>
+    <div class="pl">
+      <span class="pl-isa">Colmena</span>
+      <span class="pl-nom">Blue 3269070 · BU3269070</span>
+      <span class="pl-precio">Para 30 años<b>3,13 UF al mes</b>unos $129.691</span>
+      <span class="pl-li"><b>Indisa:</b> red preferente, 90% sin tope</span>
+      <span class="pl-li"><b>Alemana:</b> libre elección, 90% con tope de 4 UF por día cama</span>
+      <a href="/planes/colmena-bu3269070.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','plan_pdf',{pagina:'plan100',plan:'BU3269070'})">Ver el plan en PDF →</a>
+    </div>
+  </div>
+
+  <div class="sim2" id="sim">
+    <div class="sim2-cli" role="radiogroup" aria-label="Clínica">
+      <button type="button" role="radio" aria-checked="false" data-c="indisa"><b>Clínica Indisa</b><small>Sector medio · en la red</small></button>
+      <button type="button" role="radio" aria-checked="true" class="on" data-c="alemana"><b>Clínica Alemana</b><small>Sector alto · libre elección</small></button>
+    </div>
+    <p class="sim2-dato" id="sim-dato"><b>Clínica Alemana</b> cobra <b>$899.586</b> por día (día cama pieza exclusiva, medicina y cirugía, valor para paciente Isapre).</p>
+    <div class="sim-top"><b>Días hospitalizado</b><span class="sim-dias" id="sim-d">3 días</span></div>
+    <input type="range" id="sim-r" min="1" max="10" value="3" aria-label="Días hospitalizado">
+    <div class="sim2-fila mejor" data-p="nmv"><span class="n">Nueva Masvida<small>70%, tope 7 UF</small></span><span class="barra"><span class="isa" style="width:32.3%"></span><span class="tu" style="width:67.7%"></span></span><span class="t">Pagas tú<strong>$1.827.510</strong></span></div>
+    <div class="sim2-fila" data-p="v3"><span class="n">Vida Tres<small>60%, tope 5 UF</small></span><span class="barra"><span class="isa" style="width:23.1%"></span><span class="tu" style="width:76.9%"></span></span><span class="t">Pagas tú<strong>$2.076.438</strong></span></div>
+    <div class="sim2-fila" data-p="col"><span class="n">Colmena<small>90%, tope 4 UF</small></span><span class="barra"><span class="isa" style="width:18.4%"></span><span class="tu" style="width:81.6%"></span></span><span class="t">Pagas tú<strong>$2.200.902</strong></span></div>
     <div class="sim-ley"><span><i style="background:var(--mor)"></i>Paga la Isapre</span><span><i style="background:var(--nar)"></i>Pagas tú</span></div>
   </div>
-  <p class="ej-nota">Valores de ejemplo, no de un plan ni de una clínica real. Pesos con una UF de unos $41.400.</p>
+  <p class="ej-nota">Solo el día cama. Precios publicados por cada clínica; topes de los PDF de cada plan; UF del 7 de diciembre de 2026 ($41.488).</p>
+  <div class="tjs dos">
+    <div class="tj ver"><span class="tj-i" aria-hidden="true">%</span><b>En la red, manda el porcentaje</b><p>En Indisa, el plan al 90% te deja $55.422 por día y el plan al 70%, $166.265.</p></div>
+    <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>Fuera de la red, manda el tope</b><p>En Alemana, el plan al 90% paga como máximo 4 UF por día y te deja $733.634. El porcentaje casi no importa.</p></div>
+  </div>
+
+  <h3>Prótesis, medicamentos y materiales</h3>
+  <p>Una fractura con placas y tornillos o una prótesis se cobra aparte de la cirugía. Aquí los planes se separan mucho:</p>
+  <div class="cmp3-envuelta">
+  <table class="cmp3">
+    <thead><tr><th></th><th>Nueva Masvida</th><th>Vida Tres</th><th>Colmena</th></tr></thead>
+    <tbody>
+      <tr><td>Prótesis en la red, máximo al año</td><td class="rojo">15 UF<small>unos $622.320</small></td><td class="verde">Sin tope</td><td>Solo por libre elección</td></tr>
+      <tr><td>Prótesis por libre elección, máximo al año</td><td>10 UF<small>hasta 10 UF por prótesis</small></td><td>28 UF<small>hasta 14 UF por prótesis</small></td><td>55 UF<small>hasta 5 veces arancel por prótesis</small></td></tr>
+      <tr><td>Medicamentos en la red, máximo al año</td><td>240 UF</td><td>800 UF</td><td>800 UF</td></tr>
+      <tr><td>Materiales e insumos en la red, máximo al año</td><td>220 UF</td><td>800 UF</td><td>800 UF</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="ej-nota">Como referencia, el <a href="https://www.vidatres.cl/wp-content/uploads/2025/12/VT-GES-12-2025.pdf" target="_blank" rel="noopener">arancel del GES</a> valora una cirugía de prótesis total de cadera, con la prótesis incluida, en $7.774.370.</p>
   <div class="tjs dos">
     <div class="tj azu"><span class="tj-i" aria-hidden="true">+</span><b>Y no es solo el día cama</b><p>Honorarios médicos, pabellón y medicamentos tienen cada uno su propio tope.</p></div>
     <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>La CAEC ayuda, pero con condiciones</b><p>Limita las cuentas muy grandes solo en la red CAEC de tu Isapre, que puede no ser tu clínica, y después de un deducible.</p></div>
@@ -569,21 +652,41 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
     </div>
   </section>
 
-  <p class="aviso">Datos de 2025 del <a href="https://www.superdesalud.gob.cl/app/uploads/2026/07/4-1-7_analisis-de-isapre-con-perspectiva-de-genero-2025_final-2.pdf" target="_blank" rel="noopener">Análisis estadístico del Sistema Isapre con perspectiva de género 2025</a> de la Superintendencia de Salud (mayo de 2026). Tabla de Factores Única: Circular IF/N°343 de 2019 y Ley N°21.674. Los topes de cada plan están en su PDF. La información es general: para tu caso, te recomendamos una asesoría.</p>
+  <p class="aviso">Datos de 2025 del <a href="https://www.superdesalud.gob.cl/app/uploads/2026/07/4-1-7_analisis-de-isapre-con-perspectiva-de-genero-2025_final-2.pdf" target="_blank" rel="noopener">Análisis estadístico del Sistema Isapre con perspectiva de género 2025</a> de la Superintendencia de Salud (mayo de 2026). Tabla de Factores Única: Circular IF/N°343 de 2019 y Ley N°21.674. Planes de Nueva Masvida, Vida Tres y Colmena: topes y porcentajes de sus PDF, precio base de noviembre de 2026 con factor 1,0 (25 a 34 años) y el GES 2026 de cada Isapre. Precios del día cama publicados por Clínica Indisa y Clínica Alemana, consultados el 7 de diciembre de 2026. La información es general: para tu caso, te recomendamos una asesoría.</p>
 </article>
 </div>
 <script>
-/* Simulador: lo que pagas con el plan A (tope de 8 UF por día cama) según los días */
+/* Simulador: tres planes reales, Indisa o Alemana, de 1 a 10 días (mismos datos que el generador) */
 (function () {
+  var D = {"UF":41488,"CLINICAS":{"indisa":{"nombre":"Clínica Indisa","precio":554215,"que":"día cama individual estándar adulto, valor publicado por Indisa"},"alemana":{"nombre":"Clínica Alemana","precio":899586,"que":"día cama pieza exclusiva, medicina y cirugía, valor para paciente Isapre"}},"PLANES":[{"id":"nmv","indisa":{"pct":0.8},"alemana":{"pct":0.7,"tope":7}},{"id":"v3","indisa":{"pct":0.7},"alemana":{"pct":0.6,"tope":5}},{"id":"col","indisa":{"pct":0.9},"alemana":{"pct":0.9,"tope":4}}]};
   var r = document.getElementById('sim-r'); if (!r) return;
-  var UF = 41400, movio = false;
+  var cli = 'alemana', movio = false;
   var fmt = function (n) { return '$' + Math.round(n).toLocaleString('es-CL'); };
-  r.addEventListener('input', function () {
-    var d = +r.value, uf = 12 * d;
+  var nombre = { indisa: 'Clínica Indisa', alemana: 'Clínica Alemana' };
+  function isa(p, c) { var x = p[c], precio = D.CLINICAS[c].precio; return Math.min(precio * x.pct, x.tope ? x.tope * D.UF : Infinity); }
+  function pinta() {
+    var d = +r.value, precio = D.CLINICAS[cli].precio;
     document.getElementById('sim-d').textContent = d + (d === 1 ? ' día' : ' días');
-    document.getElementById('sim-a').textContent = uf + ' UF';
-    document.getElementById('sim-ap').textContent = 'unos ' + fmt(uf * UF);
-    if (!movio) { movio = true; if (typeof gtag === 'function') gtag('event', 'simulador_uso', { pagina: 'plan100' }); }
+    document.getElementById('sim-dato').innerHTML = '<b>' + nombre[cli] + '</b> cobra <b>' + fmt(precio) + '</b> por día (' + D.CLINICAS[cli].que + ').';
+    var menor = Math.min.apply(null, D.PLANES.map(function (p) { return precio - isa(p, cli); }));
+    D.PLANES.forEach(function (p) {
+      var f = document.querySelector('.sim2-fila[data-p="' + p.id + '"]'); if (!f) return;
+      var i = isa(p, cli), x = p[cli];
+      f.querySelector('.n small').textContent = Math.round(x.pct * 100) + '%' + (x.tope ? ', tope ' + x.tope + ' UF' : ' sin tope');
+      f.querySelector('.barra .isa').style.width = (i / precio * 100).toFixed(1) + '%';
+      f.querySelector('.barra .tu').style.width = ((precio - i) / precio * 100).toFixed(1) + '%';
+      f.querySelector('.t strong').textContent = fmt((precio - i) * d);
+      f.classList.toggle('mejor', precio - i === menor);
+    });
+  }
+  function uso() { if (!movio) { movio = true; if (typeof gtag === 'function') gtag('event', 'simulador_uso', { pagina: 'plan100' }); } }
+  r.addEventListener('input', function () { pinta(); uso(); });
+  document.querySelectorAll('.sim2-cli button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      cli = b.getAttribute('data-c');
+      document.querySelectorAll('.sim2-cli button').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on ? 'true' : 'false'); });
+      pinta(); uso();
+    });
   });
 })();
 /* Hasta dónde lee la gente: un evento por sección, la primera vez que aparece en pantalla */
