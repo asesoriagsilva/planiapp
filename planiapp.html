@@ -1209,7 +1209,8 @@ footer { background: #1a1730; padding: 2rem 3rem; display: grid; grid-template-c
   <!-- GUIAS (enlaces a los articulos) -->
   <style>
   .guias-wrap { max-width:1100px; margin:3.75rem auto; padding:0 1.5rem; }
-  .gu-lista { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; } /* 9 guías: 3 filas de 3 */
+  .gu-lista { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; } /* 10 guías: 3 filas de 3 y la última al centro */
+  .gu-lista > .gu:last-child:nth-child(3n+1) { grid-column:2; }
   .gu { display:flex; flex-direction:column; background:var(--white); border:1px solid var(--border); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; transition:transform .2s, box-shadow .2s, border-color .2s; }
   .gu:hover { transform:translateY(-4px); border-color:var(--purple-mid); box-shadow:0 16px 30px -18px rgba(38,33,92,.5); }
   .gu:focus-visible { outline:3px solid var(--purple-mid); outline-offset:3px; }
@@ -1250,11 +1251,15 @@ footer { background: #1a1730; padding: 2rem 3rem; display: grid; grid-template-c
   <section class="guias-wrap" id="guias">
     <h2 class="sec-t">Guías para elegir tu plan</h2>
     <p class="sec-p">Lo que conviene saber antes de contratar, sin letra chica.</p>
-    <a class="gu-dest" href="/mejor-isapre" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'mejor_isapre',origen:'portada_destacado'})">
-      <span class="gu-dest-fig"><img src="img/mejor-isapre-card.webp" alt="Pareja revisando planes de Isapre en un computador" width="480" height="300" loading="lazy" decoding="async"></span>
-      <span class="gu-dest-txt"><span class="gu-dest-tag">Artículo destacado</span><span class="gu-dest-t">¿Cuál es la mejor Isapre en 2026? Tabla comparativa de las 7 Isapres</span><span class="gu-dest-p">Coberturas, urgencias, reembolsos y el precio del plan de entrada según tu edad, en UF y en pesos.</span><span class="gu-dest-cta">Ver la tabla →</span></span>
+    <a class="gu-dest" href="/plan-isapre-al-100" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'plan100',origen:'portada_destacado'})">
+      <span class="gu-dest-fig"><img src="img/plan-isapre-al-100-card.webp" alt="100% hasta el tope de tu plan" width="480" height="300" loading="lazy" decoding="async"></span>
+      <span class="gu-dest-txt"><span class="gu-dest-tag">Artículo destacado</span><span class="gu-dest-t">Plan Isapre al 100%: por qué igual puedes terminar pagando millones</span><span class="gu-dest-p">Qué significan los topes en UF, por qué un plan es más barato que otro y los datos 2025 de la Superintendencia de Salud.</span><span class="gu-dest-cta">Leer la guía →</span></span>
     </a>
     <div class="gu-lista">
+      <a class="gu" href="/mejor-isapre" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'mejor_isapre'})">
+        <span class="gu-fig"><img class="gu-img" src="img/mejor-isapre-card.webp" alt="Pareja revisando planes de Isapre en un computador" width="480" height="300" loading="lazy" decoding="async"></span>
+        <span class="gu-txt"><span class="gu-tag">Comparación</span><span class="gu-t">¿Cuál es la mejor Isapre en 2026? Tabla de las 7 Isapres</span></span>
+      </a>
       <a class="gu" href="/clinicas" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'clinicas'})">
         <span class="gu-fig"><img class="gu-img" src="img/clinicas-card.webp" alt="Recepción de una clínica" width="480" height="300" loading="lazy" decoding="async"></span>
         <span class="gu-txt"><span class="gu-tag">Ranking</span><span class="gu-t">Ranking de las mejores clínicas de Chile</span></span>
@@ -1292,7 +1297,7 @@ footer { background: #1a1730; padding: 2rem 3rem; display: grid; grid-template-c
         <span class="gu-txt"><span class="gu-tag">Fonasa</span><span class="gu-t">Fonasa + seguro complementario: la verdad</span></span>
       </a>
     </div>
-    <p class="gu-hint">Desliza para ver las 9 guías →</p>
+    <p class="gu-hint">Desliza para ver las 10 guías →</p>
   </section>
 
   <!-- FAQ -->
