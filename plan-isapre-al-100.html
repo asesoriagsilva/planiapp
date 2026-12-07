@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://planiapp.cl/img/plan-isapre-al-100-og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Día cama en Clínica Alemana: cobra $899.586; un plan al 90% por libre elección paga hasta su tope de 4 UF y tú pagas $733.634">
+<meta property="og:image:alt" content="Prótesis de $2.000.000 en Clínica Indisa con un plan al 80%: la Isapre paga hasta su tope de 15 UF al año y tú pagas $1.377.680">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
@@ -394,6 +394,10 @@ div.calc-cta a:hover { background:#0F6E56; color:#fff; }
 .sim2-fila .t em { display: block; font-style: normal; font-size: 11.5px; color: var(--text-muted); line-height: 1.35; margin-top: 0.1rem; }
 .sim2-fila .n small { font-size: 11.5px; line-height: 1.35; }
 .sim2-fila.mejor .n::after { content: 'Pagas menos'; display: inline-block; margin-top: 0.2rem; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 800; color: #0F6E56; background: var(--ver-c); border-radius: 999px; padding: 0.05rem 0.5rem; }
+/* Ahorro con un plan de precio parecido */
+.ahorro { background: linear-gradient(135deg, #1D9E75, #13805D); color: #fff; border-radius: 16px; padding: 0.9rem 1.1rem; margin: 0.6rem 0 0.4rem; font-size: 15.5px; line-height: 1.5; }
+.ahorro b { color: #fff; }
+.ahorro strong { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 900; color: #fff; white-space: nowrap; }
 /* Prótesis, medicamentos y materiales */
 .cmp3 { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0.75rem 0 0.4rem; font-size: 14px; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
 .cmp3 th, .cmp3 td { padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--border); text-align: center; vertical-align: middle; line-height: 1.35; }
@@ -499,25 +503,26 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
     </ul>
   </div>
 
-  <img class="cabecera" src="img/plan-isapre-al-100.webp" alt="Día cama en Clínica Alemana: cobra $899.586; un plan al 90% por libre elección paga hasta su tope de 4 UF y tú pagas $733.634" width="1000" height="450" fetchpriority="high" decoding="async">
+  <img class="cabecera" src="img/plan-isapre-al-100.webp" alt="Prótesis de $2.000.000 en Clínica Indisa con un plan al 80%: la Isapre paga hasta su tope de 15 UF al año y tú pagas $1.377.680" width="1000" height="450" fetchpriority="high" decoding="async">
 
   <h2>Cómo funciona el 100%</h2>
   <p>En tu plan, cada atención tiene dos datos: <strong>el porcentaje</strong> que paga la Isapre y <strong>el tope</strong>, que es lo máximo que paga.</p>
   <div class="tjs">
-    <div class="tj mor"><span class="tj-i" aria-hidden="true">UF</span><b>Tope por prestación</b><p>Lo máximo por atención, en UF (por ejemplo, 4 UF por día cama) o en veces arancel.</p></div>
+    <div class="tj mor"><span class="tj-i" aria-hidden="true">UF</span><b>Tope por prestación</b><p>Lo máximo por atención, en UF (por ejemplo, 7 UF por día cama) o en veces arancel.</p></div>
     <div class="tj nar"><span class="tj-i" aria-hidden="true">1</span><b>Tope anual</b><p>Un máximo por año y por beneficiario en algunas prestaciones. Cuando se acaba, la cobertura baja.</p></div>
     <div class="tj ver"><span class="tj-i" aria-hidden="true">∞</span><b>Sin tope</b><p>Paga el porcentaje completo, cobre lo que cobre la clínica. Suele aplicar solo en la red preferente.</p></div>
   </div>
 
   <h2 id="ejemplo">Tres planes reales, una persona de 30 años</h2>
-  <p>Tres planes de precio parecido, probados en <strong>Indisa</strong> (sector medio, en la red de los tres) y en <strong>Clínica Alemana</strong> (sector alto, fuera de la red de los tres). Los datos salen de sus PDF y de los precios que publican las clínicas.</p>
+  <p>Tres planes de precio parecido, probados en <strong>Clínica Indisa</strong> y <strong>Clínica Santa María</strong>, que están en la red preferente de los tres. Los datos salen de sus PDF y de los precios que publican las clínicas.</p>
   <div class="planes3">
     <div class="pl">
       <span class="pl-isa">Nueva Masvida</span>
       <span class="pl-nom">Pleno Salud · PS260913</span>
       <span class="pl-precio">Para 30 años<b>2,71 UF al mes</b>unos $112.598</span>
       <span class="pl-li"><b>Indisa:</b> red preferente, 80% sin tope</span>
-      <span class="pl-li"><b>Alemana:</b> libre elección, 70% con tope de 7 UF por día cama</span>
+      <span class="pl-li"><b>Santa María:</b> red preferente, 60% sin tope</span>
+      <span class="pl-li"><b>Prótesis:</b> máximo 15 UF al año, aun en la red</span>
       <a href="/planes/nueva-masvida-ps260913.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','plan_pdf',{pagina:'plan100',plan:'PS260913'})">Ver el plan en PDF →</a>
     </div>
     <div class="pl">
@@ -525,16 +530,18 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
       <span class="pl-nom">Vanguardia Plus Gold 56 · VPG260756</span>
       <span class="pl-precio">Para 30 años<b>2,63 UF al mes</b>unos $109.196</span>
       <span class="pl-li"><b>Indisa:</b> red preferente, 70% sin tope</span>
-      <span class="pl-li"><b>Alemana:</b> libre elección, 60% con tope de 5 UF por día cama</span>
+      <span class="pl-li"><b>Santa María:</b> red preferente, 60% sin tope</span>
+      <span class="pl-li"><b>Prótesis:</b> sin tope en la red</span>
       <a href="/planes/vida-tres-vpg260756.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','plan_pdf',{pagina:'plan100',plan:'VPG260756'})">Ver el plan en PDF →</a>
     </div>
     <div class="pl">
       <span class="pl-isa">Colmena</span>
-      <span class="pl-nom">Blue 3269070 · BU3269070</span>
-      <span class="pl-precio">Para 30 años<b>3,13 UF al mes</b>unos $129.691</span>
-      <span class="pl-li"><b>Indisa:</b> red preferente, 90% sin tope</span>
-      <span class="pl-li"><b>Alemana:</b> libre elección, 90% con tope de 4 UF por día cama</span>
-      <a href="/planes/colmena-bu3269070.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','plan_pdf',{pagina:'plan100',plan:'BU3269070'})">Ver el plan en PDF →</a>
+      <span class="pl-nom">Elite 1264040 · EL1264040</span>
+      <span class="pl-precio">Para 30 años<b>2,80 UF al mes</b>unos $116.000</span>
+      <span class="pl-li"><b>Indisa:</b> red preferente, 50% sin tope</span>
+      <span class="pl-li"><b>Santa María:</b> red preferente, 40% sin tope</span>
+      <span class="pl-li"><b>Prótesis:</b> solo por libre elección: 40%, máximo 51 UF al año</span>
+      <a href="/planes/colmena-el1264040.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','plan_pdf',{pagina:'plan100',plan:'EL1264040'})">Ver el plan en PDF →</a>
     </div>
   </div>
 
@@ -543,7 +550,7 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
   <div class="sim2" id="sim">
     <div class="sim2-cli" role="radiogroup" aria-label="Clínica">
       <button type="button" role="radio" aria-checked="true" class="on" data-c="indisa"><b>Clínica Indisa</b><small>Sector medio · en la red</small></button>
-      <button type="button" role="radio" aria-checked="false" data-c="alemana"><b>Clínica Alemana</b><small>Sector alto · libre elección</small></button>
+      <button type="button" role="radio" aria-checked="false" data-c="santaMaria"><b>Clínica Santa María</b><small>Sector alto · en la red</small></button>
     </div>
     <p class="sim2-dato" id="sim-dato"><b>Clínica Indisa</b> cobra <b>$554.215</b> por día (día cama individual estándar adulto, valor publicado por Indisa).</p>
     <div class="sim-top"><b>Días hospitalizado</b><span class="sim-dias" id="sim-d">3 días</span></div>
@@ -552,31 +559,35 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
     <input type="range" id="sim-p" min="500000" max="6000000" step="100000" value="2000000" aria-label="Valor de la prótesis">
     <div class="sim2-fila" data-p="nmv"><span class="n">Nueva Masvida<small>Día cama 80% sin tope · prótesis 80% hasta 15 UF al año</small></span><span class="barra"><span class="isa" style="width:53.3%"></span><span class="tu" style="width:46.7%"></span></span><span class="t">Pagas tú<strong>$1.710.209</strong><em>Estadía $332.529 · prótesis $1.377.680</em></span></div>
     <div class="sim2-fila mejor" data-p="v3"><span class="n">Vida Tres<small>Día cama 70% sin tope · prótesis 70% sin tope</small></span><span class="barra"><span class="isa" style="width:70.0%"></span><span class="tu" style="width:30.0%"></span></span><span class="t">Pagas tú<strong>$1.098.794</strong><em>Estadía $498.794 · prótesis $600.000</em></span></div>
+    <div class="sim2-fila" data-p="col"><span class="n">Colmena<small>Día cama 50% sin tope · prótesis 40% por libre elección, hasta 51 UF al año</small></span><span class="barra"><span class="isa" style="width:44.5%"></span><span class="tu" style="width:55.5%"></span></span><span class="t">Pagas tú<strong>$2.031.323</strong><em>Estadía $831.323 · prótesis $1.200.000</em></span></div>
     <div class="sim-ley"><span><i style="background:var(--mor)"></i>Paga la Isapre</span><span><i style="background:var(--nar)"></i>Pagas tú</span></div>
   </div>
-  <p class="ej-nota">Estadía = día cama al precio que publica cada clínica. El valor de la prótesis depende del tipo (rodilla, cadera, placas y tornillos); como referencia, el <a href="https://www.vidatres.cl/wp-content/uploads/2025/12/VT-GES-12-2025.pdf" target="_blank" rel="noopener">arancel del GES</a> valora la cirugía completa de prótesis total de cadera en $7.774.370. Colmena no entra en este cálculo: su tope por prótesis está en veces arancel Colmena (5 AC) y su PDF no lo indica en UF. UF del 7 de diciembre de 2026 ($41.488).</p>
+  <p class="ahorro" id="sim-ahorro">Con <b>Vida Tres</b>, un plan de precio parecido (2,63 UF al mes contra 2,71 de Nueva Masvida), en esta cirugía pagas <strong>$611.415 menos</strong>.</p>
+  <p class="ej-nota">Estadía = día cama al precio que publica cada clínica. El valor de la prótesis depende del tipo (rodilla, cadera, placas y tornillos); como referencia, el <a href="https://www.vidatres.cl/wp-content/uploads/2025/12/VT-GES-12-2025.pdf" target="_blank" rel="noopener">arancel del GES</a> valora la cirugía completa de prótesis total de cadera en $7.774.370. En Colmena la prótesis va solo por libre elección: 40%, con tope de 5 veces arancel Colmena por prótesis y 51 UF al año; usamos el máximo anual. UF del 7 de diciembre de 2026 ($41.488).</p>
   <div class="tjs dos">
     <div class="tj ver"><span class="tj-i" aria-hidden="true">%</span><b>Sin tope pesa más que el porcentaje</b><p>Vida Tres cubre la prótesis al 70% sin tope. Desde una prótesis de unos $889.000, paga más que un plan al 80% con un máximo de 15 UF al año.</p></div>
-    <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>Fuera de la red, manda el tope</b><p>En Alemana, un plan al 90% paga como máximo 4 UF por día cama y te deja $733.634 por día. El porcentaje casi no importa.</p></div>
+    <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>Preferente no es todo</b><p>Colmena Elite tiene Indisa y Santa María en su red, pero la prótesis va solo por libre elección: 40%, con un máximo de 51 UF al año.</p></div>
   </div>
 
-  <h3>Prótesis, medicamentos y materiales</h3>
+  <h3>Prótesis, quimioterapia y medicamentos</h3>
   <p>Una fractura con placas y tornillos o una prótesis se cobra aparte de la cirugía. Aquí los planes se separan mucho:</p>
   <div class="cmp3-envuelta">
   <table class="cmp3">
     <thead><tr><th></th><th>Nueva Masvida</th><th>Vida Tres</th><th>Colmena</th></tr></thead>
     <tbody>
       <tr><td>Prótesis en la red, máximo al año</td><td class="rojo">15 UF<small>unos $622.320</small></td><td class="verde">Sin tope</td><td>Solo por libre elección</td></tr>
-      <tr><td>Prótesis por libre elección, máximo al año</td><td>10 UF<small>hasta 10 UF por prótesis</small></td><td>28 UF<small>hasta 14 UF por prótesis</small></td><td>55 UF<small>hasta 5 veces arancel por prótesis</small></td></tr>
+      <tr><td>Prótesis por libre elección, máximo al año</td><td>10 UF<small>70%, hasta 10 UF por prótesis</small></td><td>28 UF<small>60%, hasta 14 UF por prótesis</small></td><td>51 UF<small>40%, hasta 5 veces arancel por prótesis</small></td></tr>
+      <tr><td>Quimioterapia en la red, máximo al año</td><td class="rojo">100 UF<small>unos $4.148.800</small></td><td>800 UF</td><td>800 UF</td></tr>
+      <tr><td>Radioterapia en la red, máximo al año</td><td class="rojo">60 UF<small>unos $2.489.280</small></td><td>800 UF</td><td>400 UF<small>al 60%, solo en IRAM y Centro del Cáncer UC</small></td></tr>
       <tr><td>Medicamentos en la red, máximo al año</td><td>240 UF</td><td>800 UF</td><td>800 UF</td></tr>
       <tr><td>Materiales e insumos en la red, máximo al año</td><td>220 UF</td><td>800 UF</td><td>800 UF</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="ej-nota">Como referencia, el <a href="https://www.vidatres.cl/wp-content/uploads/2025/12/VT-GES-12-2025.pdf" target="_blank" rel="noopener">arancel del GES</a> valora una cirugía de prótesis total de cadera, con la prótesis incluida, en $7.774.370.</p>
+  <p class="cita"><strong>En un cáncer, la diferencia es enorme:</strong> Nueva Masvida cubre la quimioterapia hasta 100 UF al año (unos $4.148.800); Vida Tres y Colmena, hasta 800 UF (unos $33.190.400).</p>
   <div class="tjs dos">
     <div class="tj azu"><span class="tj-i" aria-hidden="true">+</span><b>Y no es solo el día cama</b><p>Honorarios médicos, pabellón y medicamentos tienen cada uno su propio tope.</p></div>
-    <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>La CAEC ayuda, pero con condiciones</b><p>Limita las cuentas muy grandes solo en la red CAEC de tu Isapre, que puede no ser tu clínica, y después de un deducible.</p></div>
+    <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>La CAEC ayuda, pero con condiciones</b><p>Limita las cuentas muy grandes, pero solo en la red CAEC de tu Isapre y después de un deducible. Si tu plan es con Indisa, la CAEC no funciona en esa clínica: tendrás que ir a la que te derive tu Isapre.</p></div>
   </div>
 
   <div class="calc-cta">
@@ -658,17 +669,18 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
     </div>
   </section>
 
-  <p class="aviso">Datos de 2025 del <a href="https://www.superdesalud.gob.cl/app/uploads/2026/07/4-1-7_analisis-de-isapre-con-perspectiva-de-genero-2025_final-2.pdf" target="_blank" rel="noopener">Análisis estadístico del Sistema Isapre con perspectiva de género 2025</a> de la Superintendencia de Salud (mayo de 2026). Tabla de Factores Única: Circular IF/N°343 de 2019 y Ley N°21.674. Planes de Nueva Masvida, Vida Tres y Colmena: topes y porcentajes de sus PDF, precio base de noviembre de 2026 con factor 1,0 (25 a 34 años) y el GES 2026 de cada Isapre. Precios del día cama publicados por Clínica Indisa y Clínica Alemana, consultados el 7 de diciembre de 2026. La información es general: para tu caso, te recomendamos una asesoría.</p>
+  <p class="aviso">Datos de 2025 del <a href="https://www.superdesalud.gob.cl/app/uploads/2026/07/4-1-7_analisis-de-isapre-con-perspectiva-de-genero-2025_final-2.pdf" target="_blank" rel="noopener">Análisis estadístico del Sistema Isapre con perspectiva de género 2025</a> de la Superintendencia de Salud (mayo de 2026). Tabla de Factores Única: Circular IF/N°343 de 2019 y Ley N°21.674. Planes Nueva Masvida Pleno Salud, Vida Tres Vanguardia Plus Gold 56 y Colmena Elite 1264040: topes y porcentajes de sus PDF, precio base de noviembre de 2026 con factor 1,0 (25 a 34 años) y el GES 2026 de cada Isapre. Precios del día cama publicados por Clínica Indisa y Clínica Santa María, consultados el 7 de diciembre de 2026. La información es general: para tu caso, te recomendamos una asesoría.</p>
 </article>
 </div>
 <script>
-/* Simulador: cirugía con prótesis = estadía (día cama) + prótesis, en Indisa o Alemana (mismos datos que el generador) */
+/* Simulador: cirugía con prótesis = estadía (día cama) + prótesis, en Indisa o Santa María (mismos datos que el generador) */
 (function () {
-  var D = {"UF":41488,"CLINICAS":{"indisa":{"nombre":"Clínica Indisa","precio":554215,"que":"día cama individual estándar adulto, valor publicado por Indisa"},"alemana":{"nombre":"Clínica Alemana","precio":899586,"que":"día cama pieza exclusiva, medicina y cirugía, valor para paciente Isapre"}},"PLANES":[{"id":"nmv","indisa":{"pct":0.8},"alemana":{"pct":0.7,"tope":7},"prot":{"indisa":{"pct":0.8,"tope":15,"txt":"80% hasta 15 UF al año"},"alemana":{"pct":0.7,"tope":10,"txt":"70% hasta 10 UF"}}},{"id":"v3","indisa":{"pct":0.7},"alemana":{"pct":0.6,"tope":5},"prot":{"indisa":{"pct":0.7,"tope":null,"txt":"70% sin tope"},"alemana":{"pct":0.6,"tope":14,"txt":"60% hasta 14 UF"}}}]};
+  var D = {"UF":41488,"CLINICAS":{"indisa":{"nombre":"Clínica Indisa","precio":554215,"que":"día cama individual estándar adulto, valor publicado por Indisa"},"santaMaria":{"nombre":"Clínica Santa María","precio":608100,"que":"habitación médico quirúrgica, valor para paciente Isapre"}},"PLANES":[{"id":"nmv","isapre":"Nueva Masvida","precio30":2.71,"indisa":{"pct":0.8},"santaMaria":{"pct":0.6},"prot":{"indisa":{"pct":0.8,"tope":15,"txt":"80% hasta 15 UF al año"},"santaMaria":{"pct":0.6,"tope":15,"txt":"60% hasta 15 UF al año"}}},{"id":"v3","isapre":"Vida Tres","precio30":2.63,"indisa":{"pct":0.7},"santaMaria":{"pct":0.6},"prot":{"indisa":{"pct":0.7,"tope":null,"txt":"70% sin tope"},"santaMaria":{"pct":0.6,"tope":null,"txt":"60% sin tope"}}},{"id":"col","isapre":"Colmena","precio30":2.8,"indisa":{"pct":0.5},"santaMaria":{"pct":0.4},"prot":{"indisa":{"pct":0.4,"tope":51,"txt":"40% por libre elección, hasta 51 UF al año"},"santaMaria":{"pct":0.4,"tope":51,"txt":"40% por libre elección, hasta 51 UF al año"}}}]};
   var r = document.getElementById('sim-r'), rp = document.getElementById('sim-p'); if (!r || !rp) return;
   var cli = 'indisa', movio = false;
   var fmt = function (n) { return '$' + Math.round(n).toLocaleString('es-CL'); };
-  var nombre = { indisa: 'Clínica Indisa', alemana: 'Clínica Alemana' };
+  var nombre = { indisa: 'Clínica Indisa', santaMaria: 'Clínica Santa María' };
+  var uf2 = function (n) { return n.toFixed(2).replace('.', ','); };
   function tope(x) { return x.tope ? x.tope * D.UF : Infinity; }
   function diaTu(p, c) { var precio = D.CLINICAS[c].precio; return precio - Math.min(precio * p[c].pct, tope(p[c])); }
   function protTu(p, c, v) { return v - Math.min(v * p.prot[c].pct, tope(p.prot[c])); }
@@ -691,6 +703,11 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
       f.querySelector('.t em').textContent = 'Estadía ' + fmt(diaTu(p, cli) * d) + ' · prótesis ' + fmt(protTu(p, cli, v));
       f.classList.toggle('mejor', tu === menor);
     });
+    // Ahorro con un plan de precio parecido frente a Nueva Masvida
+    var nmv = tus[0], k = tus[1] <= tus[2] ? 1 : 2, mejor = D.PLANES[k], dif = Math.round(nmv) - Math.round(tus[k]);
+    document.getElementById('sim-ahorro').innerHTML = dif > 0
+      ? 'Con <b>' + mejor.isapre + '</b>, un plan de precio parecido (' + uf2(mejor.precio30) + ' UF al mes contra ' + uf2(D.PLANES[0].precio30) + ' de Nueva Masvida), en esta cirugía pagas <strong>' + fmt(dif) + ' menos</strong>.'
+      : 'Con una prótesis de este valor, Nueva Masvida te deja pagar <strong>' + fmt(-dif) + ' menos</strong> que ' + mejor.isapre + '. Sube el valor de la prótesis y mira qué pasa.';
   }
   function uso() { if (!movio) { movio = true; if (typeof gtag === 'function') gtag('event', 'simulador_uso', { pagina: 'plan100' }); } }
   r.addEventListener('input', function () { pinta(); uso(); });
