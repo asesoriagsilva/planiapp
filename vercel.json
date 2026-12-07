@@ -56,6 +56,11 @@
       "permanent": true
     },
     {
+      "source": "/plan-isapre-al-100.html",
+      "destination": "/plan-isapre-al-100",
+      "permanent": true
+    },
+    {
       "source": "/fonasa-y-seguro-complementario.html",
       "destination": "/fonasa-y-seguro-complementario",
       "permanent": true
@@ -339,6 +344,10 @@
     {
       "source": "/autismo-isapre",
       "destination": "/autismo-isapre.html"
+    },
+    {
+      "source": "/plan-isapre-al-100",
+      "destination": "/plan-isapre-al-100.html"
     },
     {
       "source": "/fonasa-y-seguro-complementario",
