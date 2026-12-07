@@ -346,6 +346,12 @@ ol.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 
 .dato b { display: block; font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 900; color: var(--purple); line-height: 1.1; }
 .dato span { display: block; font-size: 14px; color: var(--text-muted); line-height: 1.45; margin-top: 0.3rem; }
 @media (max-width: 680px) { .datos { grid-template-columns: 1fr; } }
+/* Enlace visible al informe oficial, para que se vea de dónde salen los datos */
+a.fuente { display: flex; gap: 0.8rem; align-items: center; background: #F4F7FB; border: 1px solid #D6E2F0; border-radius: 14px; padding: 0.75rem 1rem; margin: 0 0 1.25rem; text-decoration: none; color: var(--text); transition: border-color .15s; }
+a.fuente:hover { border-color: #185FA5; }
+.fuente-i { flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px; background: #185FA5; color: #fff; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+a.fuente strong { display: block; color: #0C447C; font-size: 15px; }
+a.fuente span span, a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -384,7 +390,7 @@ ol.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 
     <span class="en-corto-t">En corto <span>· Actualizado el <time datetime="2026-12-06">6 de diciembre de 2026</time></span></span>
     <ul>
       <li><strong>El 100% llega hasta el tope</strong> de cada prestación, en UF o en veces arancel. Lo que la clínica cobre por encima lo pagas tú.</li>
-      <li><strong>En 2025 las Isapres pagaron el 66,8%</strong> de lo que se les facturó (Superintendencia de Salud).</li>
+      <li><strong>En 2025 las Isapres pagaron el 66,8%</strong> de lo que se les facturó (<a href="https://www.superdesalud.gob.cl/app/uploads/2026/07/4-1-7_analisis-de-isapre-con-perspectiva-de-genero-2025_final-2.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','fuente_click',{pagina:'plan100',origen:'en_corto'})">Superintendencia de Salud</a>).</li>
       <li><strong>Un plan más barato casi siempre tiene topes más bajos</strong> o una red preferente más chica.</li>
     </ul>
   </div>
@@ -439,6 +445,10 @@ ol.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 
     <div class="dato"><b>92,3%</b><span>de los afiliados tiene un plan que ya no se vende. Solo el 7,7% está en uno vigente.</span></div>
     <div class="dato"><b>10,1%</b><span>de la renta imponible se cotiza en promedio, no el 7%.</span></div>
   </div>
+  <a class="fuente" href="https://www.superdesalud.gob.cl/app/uploads/2026/07/4-1-7_analisis-de-isapre-con-perspectiva-de-genero-2025_final-2.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','fuente_click',{pagina:'plan100',origen:'datos'})">
+    <span class="fuente-i" aria-hidden="true">PDF</span>
+    <span><strong>Fuente oficial: Superintendencia de Salud</strong>Análisis estadístico del Sistema Isapre con perspectiva de género 2025, mayo de 2026 (páginas 4, 15 y 18). Ver el informe →</span>
+  </a>
   <ul class="lista isa">
     <li><strong>Lo hospitalario se cubre más que lo ambulatorio:</strong> 74,5% contra 61,0% en hombres, y 71,9% contra 58,3% en mujeres.</li>
     <li><strong>Plan más barato, menos cobertura:</strong> el informe explica la menor cobertura de las mujeres por planes "por lo general más económicos".</li>
