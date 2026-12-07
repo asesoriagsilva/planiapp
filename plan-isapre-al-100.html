@@ -7,10 +7,10 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>¿Un plan de Isapre al 100% cubre el 100%? Topes y precios | Planiapp</title>
-<meta name="description" content="Por qué un plan &quot;al 100%&quot; no paga toda la cuenta, qué son los topes y por qué una Isapre es más barata que otra. Con datos de la Superintendencia de Salud.">
+<title>Plan Isapre al 100%: el detalle oculto de los topes en UF</title>
+<meta name="description" content="Un plan &quot;al 100%&quot; no siempre paga toda la clínica. Revisa cómo funcionan los topes en UF, datos reales de la Superintendencia y compara tu plan.">
 <link rel="canonical" href="https://planiapp.cl/plan-isapre-al-100">
-<meta property="og:title" content="¿Un plan de Isapre al 100% cubre de verdad el 100%?">
+<meta property="og:title" content="Plan Isapre al 100%: por qué igual puedes terminar pagando millones">
 <meta property="og:description" content="En 2025 las Isapres pagaron en promedio el 66,8% de lo que cobraron clínicas y médicos. Por qué pasa y cómo revisar los topes de tu plan.">
 <meta property="og:url" content="https://planiapp.cl/plan-isapre-al-100">
 <meta property="og:type" content="article">
@@ -229,8 +229,8 @@ footer a { color: var(--text-muted); }
   {
    "@type": "Article",
    "@id": "https://planiapp.cl/plan-isapre-al-100#articulo",
-   "headline": "¿Un plan de Isapre al 100% cubre de verdad el 100%?",
-   "description": "Por qué un plan \"al 100%\" no paga toda la cuenta, qué son los topes y por qué una Isapre es más barata que otra. Con datos de la Superintendencia de Salud.",
+   "headline": "Plan Isapre al 100%: por qué igual puedes terminar pagando millones",
+   "description": "Un plan \"al 100%\" no siempre paga toda la clínica. Revisa cómo funcionan los topes en UF, datos reales de la Superintendencia y compara tu plan.",
    "image": [
     "https://planiapp.cl/img/plan-isapre-al-100-og.jpg"
    ],
@@ -263,7 +263,7 @@ footer a { color: var(--text-muted); }
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Plan al 100%",
+     "name": "Plan Isapre al 100%",
      "item": "https://planiapp.cl/plan-isapre-al-100"
     }
    ]
@@ -275,10 +275,10 @@ footer a { color: var(--text-muted); }
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "¿Qué es el tope en un plan de Isapre?",
+     "name": "¿Dónde encuentro los topes de mi plan?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Es lo máximo que paga la Isapre por una prestación, aunque el porcentaje diga 100%. Aparece en UF o en veces arancel, y lo que el prestador cobre por encima lo pagas tú."
+      "text": "En el PDF de tu plan, que descargas en la sucursal virtual de tu Isapre. Están en la tabla de beneficios, al lado de cada porcentaje de cobertura."
      }
     },
     {
@@ -291,26 +291,18 @@ footer a { color: var(--text-muted); }
     },
     {
      "@type": "Question",
-     "name": "¿Un plan \"sin tope\" cubre todo?",
+     "name": "¿Qué pasa si mi clínica no está en la red preferente?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Paga el porcentaje del plan sobre lo que cobre el prestador, sin un monto máximo. Normalmente eso aplica solo en los prestadores de la red preferente: fuera de esa red se usan las coberturas de libre elección, con sus propios topes."
+      "text": "Se aplica la cobertura de libre elección, que suele tener porcentajes y topes más bajos. Muchas veces pagas la cuenta completa y después pides el reembolso."
      }
     },
     {
      "@type": "Question",
-     "name": "¿Por qué una Isapre es más barata que otra?",
+     "name": "¿Qué es la cobertura efectiva?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Cada Isapre fija el precio base de sus planes, y ese precio depende de cuánto promete pagar el plan: sus topes, su red preferente y su cobertura ambulatoria. El factor por edad es el mismo en todas las Isapres, así que no explica la diferencia."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿Cuánto cubren las Isapres en promedio?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "En 2025, el 66,8% de lo facturado por prestaciones de salud, según la Superintendencia de Salud. El resto lo pagaron las personas como copago."
+      "text": "Es la parte de lo que cobran clínicas y médicos que paga la Isapre. La Superintendencia la calcula como promedio de todos los afiliados, así que no dice cuánto cubre tu plan en particular."
      }
     }
    ]
@@ -328,15 +320,18 @@ div.calc-cta a:hover { background:#0F6E56; color:#fff; }
 @media (max-width:600px) { div.calc-cta { flex-direction:column; align-items:stretch; } div.calc-cta a { text-align:center; } }
 </style>
 <style>
+/* Una sola columna: sin barra lateral, para que haya un solo cierre y un solo bloque de relacionados */
+@media (min-width: 1100px) { .pagina.sola { grid-template-columns: minmax(0, 760px); } }
 ol.pasos { list-style: none; counter-reset: paso; margin: 0.5rem 0 1rem; }
-ol.pasos li { counter-increment: paso; position: relative; padding: 0.75rem 0 0.75rem 2.6rem; border-bottom: 1px solid var(--border); font-size: 15.5px; }
+ol.pasos li { counter-increment: paso; position: relative; padding: 0.7rem 0 0.7rem 2.6rem; border-bottom: 1px solid var(--border); font-size: 15.5px; }
 ol.pasos li:last-child { border-bottom: none; }
-ol.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 0.7rem; width: 28px; height: 28px; border-radius: 50%; background: var(--purple-light); color: var(--purple); font-family: 'Inter', sans-serif; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
-/* Respuesta directa arriba (para las personas y para que las IAs tengan qué citar) */
+ol.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 0.65rem; width: 28px; height: 28px; border-radius: 50%; background: var(--purple-light); color: var(--purple); font-family: 'Inter', sans-serif; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+/* Respuesta directa arriba, en viñetas (para las personas y para que las IAs tengan qué citar) */
 .en-corto { background: var(--purple-light); border-left: 3px solid var(--purple); border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; margin: -0.75rem 0 1.5rem; }
 .en-corto-t { display: block; font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 800; color: var(--purple); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
 .en-corto-t span { font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text-muted); }
-.en-corto p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text); }
+.en-corto ul { margin: 0; padding-left: 1.1rem; }
+.en-corto li { font-size: 16px; line-height: 1.55; color: var(--text); margin: 0.25rem 0; }
 /* Ejemplo: dos planes al 100% con distinto tope */
 .ej-tabla { width: 100%; border-collapse: collapse; margin: 0.75rem 0 0.4rem; font-size: 15px; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
 .ej-tabla th, .ej-tabla td { padding: 0.6rem 0.8rem; text-align: right; border-bottom: 1px solid var(--border); }
@@ -344,6 +339,7 @@ ol.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 
 .ej-tabla thead th { background: var(--purple-light); color: var(--purple); font-family: 'Inter', sans-serif; font-weight: 800; }
 .ej-tabla tr:last-child td { border-bottom: none; font-weight: 800; color: var(--text); }
 .ej-nota { font-size: 13px; color: var(--text-muted); margin: 0 0 1rem; }
+.formula { font-size: 16px; background: #fff; border: 1px dashed #C9C4F0; border-radius: 12px; padding: 0.7rem 1rem; margin: 0.5rem 0 1rem; }
 /* Datos de la Superintendencia */
 .datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0.75rem 0 1rem; }
 .dato { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem 1rem; }
@@ -377,31 +373,34 @@ ol.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 
   <a class="nav-cta" href="/#opciones">Cotizar<span class="nav-cta-extra"> gratis</span></a>
 </nav>
 
-<div class="pagina">
+<div class="pagina sola">
 <article class="art">
-  <div class="miga"><a href="/">Inicio</a> › Plan al 100%</div>
+  <div class="miga"><a href="/">Inicio</a> › Plan Isapre al 100%</div>
 
-  <h1>¿Un plan de Isapre al 100% cubre de verdad el 100%?</h1>
-  <p class="bajada">Muchas Isapres te ofrecen un plan "al 100%" o te muestran solo el precio. Te explicamos qué hay detrás de ese número, por qué un plan es más barato que otro y cómo comparar sin llevarte sorpresas.</p>
+  <h1>Plan Isapre al 100%: por qué igual puedes terminar pagando millones</h1>
+  <p class="bajada">Un plan "al 100%" paga el 100%, pero solo hasta su tope. Aquí ves cómo funciona, por qué un plan es más barato que otro y cómo revisar el tuyo.</p>
 
   <div class="en-corto">
     <span class="en-corto-t">En corto <span>· Actualizado el <time datetime="2026-12-06">6 de diciembre de 2026</time></span></span>
-    <p>No siempre. El 100% se paga solo hasta el tope de cada prestación, que aparece en el plan en UF o en veces arancel: si la clínica cobra más, la diferencia la pagas tú. Por eso, en 2025 las Isapres cubrieron en promedio el 66,8% de lo que se les facturó (Superintendencia de Salud). Entre dos planes parecidos, el más barato casi siempre tiene topes más bajos o una red preferente más chica.</p>
+    <ul>
+      <li><strong>El 100% llega hasta el tope</strong> de cada prestación, en UF o en veces arancel. Lo que la clínica cobre por encima lo pagas tú.</li>
+      <li><strong>En 2025 las Isapres pagaron el 66,8%</strong> de lo que se les facturó (Superintendencia de Salud).</li>
+      <li><strong>Un plan más barato casi siempre tiene topes más bajos</strong> o una red preferente más chica.</li>
+    </ul>
   </div>
 
   <img class="cabecera" src="img/plan-isapre-al-100.webp" alt="Ejemplo: la clínica cobra 20 UF por un día de hospitalización, el plan al 100% paga hasta su tope de 8 UF y tú pagas 12 UF" width="1000" height="450" fetchpriority="high" decoding="async">
 
-  <h2>Qué significa el 100% en un plan de Isapre</h2>
-  <p>El porcentaje es la parte de cada atención que paga la Isapre, pero <strong>siempre hasta un límite: el tope</strong>. En la tabla de beneficios de tu plan, cada línea tiene los dos datos, uno al lado del otro.</p>
+  <h2>Cómo funciona el 100%</h2>
+  <p>En la tabla de beneficios de tu plan, cada atención tiene dos datos: <strong>el porcentaje</strong> que paga la Isapre y <strong>el tope</strong>, que es lo máximo que paga.</p>
   <ul class="lista isa">
-    <li><strong>El porcentaje de bonificación.</strong> Es la parte de la cuenta que paga la Isapre. Puede ser distinto en la red preferente del plan y en libre elección.</li>
-    <li><strong>El tope por prestación.</strong> Es lo máximo que paga la Isapre por esa atención, aunque el porcentaje diga 100%. Puede estar en UF, por ejemplo 8 UF por día cama, o en veces arancel, un múltiplo del arancel propio de cada Isapre.</li>
-    <li><strong>El tope anual.</strong> Algunas prestaciones tienen además un máximo por año para cada beneficiario. Cuando se acaba, la cobertura baja mucho.</li>
-    <li><strong>"Sin tope".</strong> La Isapre paga el porcentaje completo, cobre lo que cobre el prestador. Normalmente aplica solo en los prestadores de la red preferente del plan.</li>
+    <li><strong>Tope por prestación:</strong> en UF, por ejemplo 8 UF por día cama, o en veces arancel.</li>
+    <li><strong>Tope anual:</strong> un máximo por año y por beneficiario en algunas prestaciones.</li>
+    <li><strong>Sin tope:</strong> paga el porcentaje completo, cobre lo que cobre la clínica. Suele aplicar solo en la red preferente.</li>
   </ul>
 
-  <h3>Un ejemplo con números redondos</h3>
-  <p>Dos planes dicen 100% en día cama. La clínica cobra 20 UF por cada día de hospitalización:</p>
+  <h3 id="ejemplo">Ejemplo: dos planes al 100% en día cama</h3>
+  <p>La clínica cobra 20 UF por cada día de hospitalización:</p>
   <table class="ej-tabla">
     <thead><tr><th></th><th>Plan A</th><th>Plan B</th></tr></thead>
     <tbody>
@@ -412,71 +411,65 @@ ol.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 
       <tr><td>Con 4 días hospitalizado</td><td>48 UF</td><td>0 UF</td></tr>
     </tbody>
   </table>
-  <p class="ej-nota">Son valores de ejemplo, no de un plan ni de una clínica real. 48 UF son unos $2 millones.</p>
-  <p>Y eso es solo el día cama. En una cirugía también cuentan los honorarios médicos, el pabellón y los medicamentos, cada uno con su propio tope. <strong>Los dos planes dicen 100%, pero en una hospitalización uno te puede costar millones y el otro casi nada.</strong></p>
+  <p class="ej-nota">Valores de ejemplo, no de un plan ni de una clínica real. 48 UF son unos $2 millones.</p>
+  <p>Y es solo el día cama: <strong>honorarios médicos, pabellón y medicamentos</strong> tienen cada uno su propio tope.</p>
   <div class="ojo">
-    <p><strong>Para las cuentas muy grandes existe la CAEC</strong>, que pone un límite a lo que pagas. Pero solo funciona si te atiendes en la red CAEC que define tu Isapre, que puede no ser tu clínica, y después de pagar un deducible.</p>
+    <p><strong>La CAEC limita las cuentas muy grandes,</strong> pero solo en la red CAEC de tu Isapre, que puede no ser tu clínica, y después de un deducible.</p>
   </div>
-
-  <h2>Por qué una Isapre es más barata que otra</h2>
-  <p>El precio de un plan sale de multiplicar su <strong>precio base</strong>, que fija cada Isapre, por el <strong>factor de cada persona</strong> según su edad y si es cotizante o carga. A eso se suma el GES, que cada Isapre cobra por persona.</p>
-  <p>Desde la Tabla de Factores Única, el factor por edad es el mismo en todas las Isapres, así que no explica la diferencia. <strong>Lo que hace más barato a un plan es su precio base, y ese precio depende de cuánto promete pagar.</strong> Un plan más barato casi siempre ahorra en alguna de estas cosas:</p>
-  <ul class="lista isa">
-    <li><strong>Topes más bajos</strong> en día cama, honorarios médicos y pabellón, que es donde están las cuentas grandes.</li>
-    <li><strong>Una red preferente más chica,</strong> o sin las clínicas más caras. Fuera de la red se aplica la libre elección, con porcentajes y topes menores.</li>
-    <li><strong>Menos cobertura ambulatoria:</strong> consultas, exámenes, kinesiología o psicología con topes por sesión o anuales más bajos.</li>
-    <li><strong>Urgencia sin copago fijo</strong> en tu clínica, solo con un porcentaje y su tope.</li>
-    <li><strong>La red GES y la CAEC</strong> en prestadores que quizás no son los que usas.</li>
-  </ul>
-  <p>Por eso dos planes que dicen 100% pueden costar muy distinto. Lo que cambia no es el porcentaje: es hasta dónde llega.</p>
 
   <div class="calc-cta">
-    <div><strong>¿Tu plan dice 100%?</strong><p>Mándanos tu plan por WhatsApp y te decimos cuáles son sus topes en tu clínica. Gratis y sin compromiso.</p></div>
-    <a href="https://wa.me/56966450103?text=Hola%2C%20le%C3%AD%20la%20gu%C3%ADa%20del%20plan%20al%20100%25%20de%20Planiapp%20y%20quiero%20saber%20cu%C3%A1les%20son%20los%20topes%20de%20mi%20plan." target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','whatsapp_click',{origen:'plan100_medio'})">Escribir por WhatsApp →</a>
+    <div><strong>¿Cuál es el tope de tu plan en tu clínica?</strong><p>Mándanos tu plan por WhatsApp y te lo decimos. Sin RUT ni claves.</p></div>
+    <a href="https://wa.me/56966450103?text=Hola%2C%20le%C3%AD%20la%20gu%C3%ADa%20del%20plan%20al%20100%25%20de%20Planiapp%20y%20quiero%20saber%20cu%C3%A1les%20son%20los%20topes%20de%20mi%20plan." target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','whatsapp_click',{origen:'plan100_medio'})">Revisar mis topes →</a>
   </div>
 
-  <h2>Lo que muestran los datos de la Superintendencia</h2>
-  <p>La Superintendencia de Salud publica cada año cuánto pagan las Isapres de lo que cobran clínicas y médicos. Estos son los datos de 2025:</p>
+  <h2>Por qué un plan es más barato que otro</h2>
+  <p class="formula">Precio del plan = <strong>precio base</strong> × <strong>tu factor por edad</strong> + el GES de cada Isapre</p>
+  <p>El factor por edad es igual en todas las Isapres (Tabla de Factores Única). <strong>La diferencia está en el precio base</strong>, y un plan más barato suele ahorrar en:</p>
+  <ul class="lista isa">
+    <li><strong>Topes más bajos</strong> en día cama, honorarios y pabellón.</li>
+    <li><strong>Una red preferente más chica</strong> o sin las clínicas más caras.</li>
+    <li><strong>Menos cobertura ambulatoria:</strong> consultas, exámenes, kinesiología o psicología.</li>
+    <li><strong>Urgencia sin copago fijo</strong> en tu clínica.</li>
+    <li><strong>Red GES y CAEC</strong> en prestadores que quizás no usas.</li>
+  </ul>
+
+  <h2 id="datos">Lo que dicen los datos de la Superintendencia (2025)</h2>
   <div class="datos">
-    <div class="dato"><b>66,8%</b><span>de lo facturado lo pagaron las Isapres. El resto fue copago de las personas.</span></div>
-    <div class="dato"><b>92,3%</b><span>de los afiliados tiene un plan que ya no se vende. Solo el 7,7% está en un plan que hoy se ofrece.</span></div>
-    <div class="dato"><b>10,1%</b><span>de su renta imponible paga en promedio quien está en Isapre, no el 7%.</span></div>
+    <div class="dato"><b>66,8%</b><span>de lo facturado lo pagaron las Isapres. El resto fue copago.</span></div>
+    <div class="dato"><b>92,3%</b><span>de los afiliados tiene un plan que ya no se vende. Solo el 7,7% está en uno vigente.</span></div>
+    <div class="dato"><b>10,1%</b><span>de la renta imponible se cotiza en promedio, no el 7%.</span></div>
   </div>
   <ul class="lista isa">
-    <li><strong>Lo hospitalario se cubre más que lo ambulatorio.</strong> Las Isapres pagaron el 74,5% de las hospitalizaciones de los hombres y el 71,9% de las de las mujeres, pero solo el 61,0% y el 58,3% de lo ambulatorio.</li>
-    <li><strong>Plan más barato, menos cobertura.</strong> El informe explica que las mujeres recibían menos cobertura porque sus planes eran "por lo general más económicos" que los de los hombres, por los precios más altos que pagaban antes de la Tabla de Factores Única.</li>
-    <li><strong>Muchos llevan años con el mismo plan.</strong> Si el tuyo ya no se vende, es probable que tenga topes que nunca revisaste y que hoy haya planes con mejores coberturas por un precio parecido.</li>
+    <li><strong>Lo hospitalario se cubre más que lo ambulatorio:</strong> 74,5% contra 61,0% en hombres, y 71,9% contra 58,3% en mujeres.</li>
+    <li><strong>Plan más barato, menos cobertura:</strong> el informe explica la menor cobertura de las mujeres por planes "por lo general más económicos".</li>
   </ul>
-  <p class="ej-nota">La cobertura efectiva es un promedio de todos los afiliados: no dice cuánto cubre tu plan. Para saberlo hay que mirar sus topes.</p>
 
-  <h2>Cómo comparar dos planes de verdad</h2>
+  <h2 id="checklist">Checklist para comparar dos planes</h2>
   <ol class="pasos">
-    <li><strong>Pide el plan en PDF,</strong> no solo el precio. Lo descargas en la sucursal virtual de tu Isapre.</li>
-    <li><strong>Busca tu clínica</strong> en la tabla de prestadores preferentes. Si no aparece, se aplica la cobertura de libre elección.</li>
-    <li><strong>Mira el tope en día cama, honorarios médicos quirúrgicos y pabellón.</strong> Ahí están las cuentas que te pueden complicar.</li>
-    <li><strong>Revisa lo ambulatorio que usas:</strong> consultas, exámenes, kinesiología y psicología, con su tope por sesión y anual.</li>
-    <li><strong>Revisa la urgencia:</strong> si tiene copago fijo en tu clínica o solo un porcentaje con tope.</li>
-    <li><strong>Compara el precio total con tu 7%.</strong> Puedes calcularlo en la <a href="/calculadora-isapre">calculadora de Isapre</a>.</li>
+    <li><strong>Pide el plan en PDF,</strong> no solo el precio.</li>
+    <li><strong>Busca tu clínica</strong> en los prestadores preferentes.</li>
+    <li><strong>Mira los topes de día cama, honorarios y pabellón.</strong></li>
+    <li><strong>Revisa lo ambulatorio que usas,</strong> con su tope por sesión y anual.</li>
+    <li><strong>Revisa la urgencia:</strong> copago fijo o porcentaje con tope.</li>
+    <li><strong>Compara el precio con tu 7%</strong> en la <a href="/calculadora-isapre">calculadora de Isapre</a>.</li>
+    <li><strong>Si tienes una preexistencia,</strong> revisa <a href="/preexistencias-isapre">qué pasa si te cambias</a> antes de firmar.</li>
   </ol>
-  <p>Y si te vas a cambiar, revisa antes tu situación de salud: te lo explicamos en <a href="/preexistencias-isapre">qué pasa con las preexistencias si te quieres cambiar</a>.</p>
 
   <section class="faq">
     <h2>Preguntas frecuentes</h2>
-    <h3>¿Qué es el tope en un plan de Isapre?</h3>
-    <p>Es lo máximo que paga la Isapre por una prestación, aunque el porcentaje diga 100%. Aparece en UF o en veces arancel, y lo que el prestador cobre por encima lo pagas tú.</p>
+    <h3>¿Dónde encuentro los topes de mi plan?</h3>
+    <p>En el PDF de tu plan, que descargas en la sucursal virtual de tu Isapre. Están en la tabla de beneficios, al lado de cada porcentaje de cobertura.</p>
     <h3>¿Qué significa "veces arancel"?</h3>
     <p>Es un múltiplo del arancel propio de cada Isapre, que fija un valor para cada prestación. Si el tope es 2 veces arancel y el arancel de esa prestación es 1 UF, la Isapre paga hasta 2 UF.</p>
-    <h3>¿Un plan "sin tope" cubre todo?</h3>
-    <p>Paga el porcentaje del plan sobre lo que cobre el prestador, sin un monto máximo. Normalmente eso aplica solo en los prestadores de la red preferente: fuera de esa red se usan las coberturas de libre elección, con sus propios topes.</p>
-    <h3>¿Por qué una Isapre es más barata que otra?</h3>
-    <p>Cada Isapre fija el precio base de sus planes, y ese precio depende de cuánto promete pagar el plan: sus topes, su red preferente y su cobertura ambulatoria. El factor por edad es el mismo en todas las Isapres, así que no explica la diferencia.</p>
-    <h3>¿Cuánto cubren las Isapres en promedio?</h3>
-    <p>En 2025, el 66,8% de lo facturado por prestaciones de salud, según la Superintendencia de Salud. El resto lo pagaron las personas como copago.</p>
+    <h3>¿Qué pasa si mi clínica no está en la red preferente?</h3>
+    <p>Se aplica la cobertura de libre elección, que suele tener porcentajes y topes más bajos. Muchas veces pagas la cuenta completa y después pides el reembolso.</p>
+    <h3>¿Qué es la cobertura efectiva?</h3>
+    <p>Es la parte de lo que cobran clínicas y médicos que paga la Isapre. La Superintendencia la calcula como promedio de todos los afiliados, así que no dice cuánto cubre tu plan en particular.</p>
   </section>
 
-  <div class="cierre">
-    <h2>¿Quieres saber hasta dónde llega tu plan?</h2>
-    <p>Con el Informe Planiapp revisamos los topes de tu plan en tu clínica, lo comparamos con otros planes del mercado y te decimos si te conviene cambiarte o quedarte. Gratis y sin compromiso.</p>
+  <div class="cierre" id="cierre">
+    <h2>¿Hasta dónde llega tu plan?</h2>
+    <p>Con el Informe Planiapp revisamos los topes de tu plan en tu clínica y lo comparamos con el mercado. Solo pedimos nombre y WhatsApp: sin RUT ni claves. Gratis.</p>
     <a href="/informe-planiapp" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'compara_plan',origen:'plan100_cierre'})">Pedir mi Informe Planiapp →</a>
   </div>
 
@@ -491,45 +484,31 @@ ol.pasos li::before { content: counter(paso); position: absolute; left: 0; top: 
       <img src="img/mejor-isapre-card.webp" alt="" width="480" height="300" loading="lazy" decoding="async">
       <span class="rel-tx"><span class="rel-t">¿Cuál es la mejor Isapre en 2026? Tabla comparativa</span><span class="rel-p">Las 7 Isapres abiertas comparadas: precios por edad, urgencias, reembolsos y reclamos.</span></span>
     </a>
-    <a class="rel-c" href="/errores-al-contratar-isapre" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'errores',origen:'final'})">
-      <img src="img/errores-al-contratar-isapre-card.webp" alt="" width="480" height="300" loading="lazy" decoding="async">
-      <span class="rel-tx"><span class="rel-t">Los 8 errores más comunes al contratar una Isapre</span><span class="rel-p">Empezando por el más grave: esperar a estar enfermo. Te contamos cuáles son y cómo evitarlos.</span></span>
+    <a class="rel-c" href="/preexistencias-isapre" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'preexistencias',origen:'final'})">
+      <img src="img/preexistencias-isapre-card.webp" alt="" width="480" height="300" loading="lazy" decoding="async">
+      <span class="rel-tx"><span class="rel-t">Preexistencias en Isapres: ¿qué pasa si me quiero cambiar?</span><span class="rel-p">Qué es realmente una preexistencia, las 3 respuestas que te puede dar una Isapre y el riesgo de no declarar.</span></span>
     </a>
     </div>
   </section>
 
-  <p class="aviso">La información de este artículo es general. Los datos de 2025 son del <a href="https://www.superdesalud.gob.cl/app/uploads/2026/07/4-1-7_analisis-de-isapre-con-perspectiva-de-genero-2025_final-2.pdf" target="_blank" rel="noopener">Análisis estadístico del Sistema Isapre con perspectiva de género 2025</a> de la Superintendencia de Salud (mayo de 2026). La Tabla de Factores Única viene de la Circular IF/N°343 de 2019 y la Ley N°21.674. Los topes y coberturas de cada plan están en su PDF. Para evaluar tu caso particular, te recomendamos una asesoría.</p>
+  <p class="aviso">Datos de 2025 del <a href="https://www.superdesalud.gob.cl/app/uploads/2026/07/4-1-7_analisis-de-isapre-con-perspectiva-de-genero-2025_final-2.pdf" target="_blank" rel="noopener">Análisis estadístico del Sistema Isapre con perspectiva de género 2025</a> de la Superintendencia de Salud (mayo de 2026). Tabla de Factores Única: Circular IF/N°343 de 2019 y Ley N°21.674. Los topes de cada plan están en su PDF. La información es general: para tu caso, te recomendamos una asesoría.</p>
 </article>
-
-<aside class="lateral" aria-label="Asesoría y artículos relacionados">
-  <div class="lateral-in">
-    <div class="lat-cta">
-      <div class="lat-cta-t">¿Quieres que revisemos tu caso?</div>
-      <p>Comparamos planes según tu situación, gratis y sin compromiso.</p>
-      <a href="/#opciones" onclick="if(typeof gtag==='function')gtag('event','cotizar_isapre',{isapre:'Sin definir',origen:'lateral'})">Cotizar gratis →</a>
-    </div>
-    <div class="lat-rel">
-      <div class="lat-rel-t">Artículos relacionados</div>
-      <a class="lat-i" href="/fonasa-o-isapre" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'fonasa_o_isapre',origen:'lateral'})">
-        <img src="img/fonasa-o-isapre-mini.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
-        <span><span class="lat-i-t">¿Fonasa o Isapre? ¿Qué conviene más?</span><span class="lat-i-p">Te explicamos las diferencias reales, sin letra chica y sin empujarte a ningún lado.</span></span>
-      </a>
-      <a class="lat-i" href="/preexistencias-isapre" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'preexistencias',origen:'lateral'})">
-        <img src="img/preexistencias-isapre-mini.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
-        <span><span class="lat-i-t">Preexistencias en Isapres: ¿qué pasa si me quiero cambiar?</span><span class="lat-i-p">Qué es realmente una preexistencia, las 3 respuestas que te puede dar una Isapre y el riesgo de no declarar.</span></span>
-      </a>
-      <a class="lat-i" href="/fonasa-y-seguro-complementario" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'seguro_complementario',origen:'lateral'})">
-        <img src="img/fonasa-y-seguro-complementario-mini.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
-        <span><span class="lat-i-t">Fonasa + seguro complementario: la verdad detrás de esta combinación</span><span class="lat-i-p">Cómo funcionan de verdad la BMI, el deducible y los topes, con ejercicios, y la comparación con una Isapre.</span></span>
-      </a>
-      <a class="lat-i" href="/isapre-embarazada" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'embarazo',origen:'lateral'})">
-        <img src="img/isapre-embarazada-mini.webp" alt="" width="58" height="58" loading="lazy" decoding="async">
-        <span><span class="lat-i-t">¿Conviene contratar una Isapre estando embarazada?</span><span class="lat-i-p">La regla de los novenos, lo que no cubre el PAD de Fonasa y el plazo para inscribir a tu hijo.</span></span>
-      </a>
-    </div>
-  </div>
-</aside>
 </div>
+<script>
+/* Hasta dónde lee la gente: un evento por sección, la primera vez que aparece en pantalla */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var visto = {};
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting || visto[e.target.id]) return;
+      visto[e.target.id] = true; io.unobserve(e.target);
+      if (typeof gtag === 'function') gtag('event', 'seccion_vista', { pagina: 'plan100', seccion: e.target.id });
+    });
+  }, { threshold: 0.5 });
+  ['ejemplo', 'datos', 'checklist', 'cierre'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>
 
 <footer>
   <div style="line-height:1.9;margin-bottom:0.35rem"><strong>Sucursales virtuales:</strong> <a href="https://login.isaprebanmedica.cl/login" target="_blank" rel="noopener nofollow">Banmédica</a> · <a href="https://www.colmena.cl/afiliados/#/login/" target="_blank" rel="noopener nofollow">Colmena</a> · <a href="https://clientes.consalud.cl/#/login" target="_blank" rel="noopener nofollow">Consalud</a> · <a href="https://sitio.cruzblanca.cl/MICRUZBLANCA/login.aspx" target="_blank" rel="noopener nofollow">Cruz Blanca</a> · <a href="https://sucursalvirtual.somosesencial.cl/" target="_blank" rel="noopener nofollow">Esencial</a> · <a href="https://sv.nuevamasvida.cl/" target="_blank" rel="noopener nofollow">Nueva Masvida</a> · <a href="https://login.isaprevidatres.cl/login" target="_blank" rel="noopener nofollow">Vida Tres</a></div>
