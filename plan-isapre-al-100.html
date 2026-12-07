@@ -382,7 +382,7 @@ div.calc-cta a:hover { background:#0F6E56; color:#fff; }
 .sim2 input[type=range] { width: 100%; accent-color: var(--purple); margin: 0.2rem 0 0.6rem; height: 28px; }
 .sim2-dato { font-size: 13.5px; color: var(--text-muted); margin: 0 0 0.6rem; }
 .sim2-dato b { color: var(--purple-dark); }
-.sim2-fila { display: grid; grid-template-columns: 130px 1fr 112px; gap: 0.7rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid var(--border); }
+.sim2-fila { display: grid; grid-template-columns: 170px 1fr 150px; gap: 0.7rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid var(--border); }
 .sim2-fila .n { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 14.5px; color: var(--purple-dark); line-height: 1.2; }
 .sim2-fila .n small { display: block; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 12px; color: var(--text-muted); }
 .sim2-fila .barra { display: flex; height: 22px; border-radius: 7px; overflow: hidden; background: #F1F0FA; }
@@ -391,6 +391,8 @@ div.calc-cta a:hover { background:#0F6E56; color:#fff; }
 .sim2-fila .t { text-align: right; font-size: 12px; color: var(--text-muted); }
 .sim2-fila .t strong { display: block; font-family: 'Inter', sans-serif; font-size: 17px; color: #C2611F; }
 .sim2-fila.mejor .t strong { color: var(--ver); }
+.sim2-fila .t em { display: block; font-style: normal; font-size: 11.5px; color: var(--text-muted); line-height: 1.35; margin-top: 0.1rem; }
+.sim2-fila .n small { font-size: 11.5px; line-height: 1.35; }
 .sim2-fila.mejor .n::after { content: 'Pagas menos'; display: inline-block; margin-top: 0.2rem; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 800; color: #0F6E56; background: var(--ver-c); border-radius: 999px; padding: 0.05rem 0.5rem; }
 /* Prótesis, medicamentos y materiales */
 .cmp3 { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0.75rem 0 0.4rem; font-size: 14px; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
@@ -444,7 +446,8 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
 .faq-d p { padding: 0 1rem 0.9rem; margin: 0; font-size: 15px; line-height: 1.55; }
 @media (max-width: 680px) {
   .tjs, .tjs.dos, .datos, .chk, .planes3 { grid-template-columns: 1fr; }
-  .sim2-fila { grid-template-columns: 96px 1fr 96px; gap: 0.5rem; }
+  .sim2-fila { grid-template-columns: 1fr 1fr; gap: 0.35rem 0.6rem; }
+  .sim2-fila .barra { grid-column: 1 / -1; grid-row: 2; }
   .sim2-fila .t strong { font-size: 15.5px; }
   .cmp3 { font-size: 12.5px; } .cmp3 th, .cmp3 td { padding: 0.5rem 0.45rem; }
   .chk li:last-child:nth-child(odd) { grid-column: auto; }
@@ -535,23 +538,26 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
     </div>
   </div>
 
+  <h3>Una cirugía con prótesis: estadía y prótesis en un solo cálculo</h3>
+  <p>Aquí es donde se separan los planes: muchos cubren bien la estadía, pero la prótesis casi nada. Elige la clínica, los días y el valor de la prótesis:</p>
   <div class="sim2" id="sim">
     <div class="sim2-cli" role="radiogroup" aria-label="Clínica">
-      <button type="button" role="radio" aria-checked="false" data-c="indisa"><b>Clínica Indisa</b><small>Sector medio · en la red</small></button>
-      <button type="button" role="radio" aria-checked="true" class="on" data-c="alemana"><b>Clínica Alemana</b><small>Sector alto · libre elección</small></button>
+      <button type="button" role="radio" aria-checked="true" class="on" data-c="indisa"><b>Clínica Indisa</b><small>Sector medio · en la red</small></button>
+      <button type="button" role="radio" aria-checked="false" data-c="alemana"><b>Clínica Alemana</b><small>Sector alto · libre elección</small></button>
     </div>
-    <p class="sim2-dato" id="sim-dato"><b>Clínica Alemana</b> cobra <b>$899.586</b> por día (día cama pieza exclusiva, medicina y cirugía, valor para paciente Isapre).</p>
+    <p class="sim2-dato" id="sim-dato"><b>Clínica Indisa</b> cobra <b>$554.215</b> por día (día cama individual estándar adulto, valor publicado por Indisa).</p>
     <div class="sim-top"><b>Días hospitalizado</b><span class="sim-dias" id="sim-d">3 días</span></div>
     <input type="range" id="sim-r" min="1" max="10" value="3" aria-label="Días hospitalizado">
-    <div class="sim2-fila mejor" data-p="nmv"><span class="n">Nueva Masvida<small>70%, tope 7 UF</small></span><span class="barra"><span class="isa" style="width:32.3%"></span><span class="tu" style="width:67.7%"></span></span><span class="t">Pagas tú<strong>$1.827.510</strong></span></div>
-    <div class="sim2-fila" data-p="v3"><span class="n">Vida Tres<small>60%, tope 5 UF</small></span><span class="barra"><span class="isa" style="width:23.1%"></span><span class="tu" style="width:76.9%"></span></span><span class="t">Pagas tú<strong>$2.076.438</strong></span></div>
-    <div class="sim2-fila" data-p="col"><span class="n">Colmena<small>90%, tope 4 UF</small></span><span class="barra"><span class="isa" style="width:18.4%"></span><span class="tu" style="width:81.6%"></span></span><span class="t">Pagas tú<strong>$2.200.902</strong></span></div>
+    <div class="sim-top"><b>Valor de la prótesis</b><span class="sim-dias" id="sim-pv">$2.000.000</span></div>
+    <input type="range" id="sim-p" min="500000" max="6000000" step="100000" value="2000000" aria-label="Valor de la prótesis">
+    <div class="sim2-fila" data-p="nmv"><span class="n">Nueva Masvida<small>Día cama 80% sin tope · prótesis 80% hasta 15 UF al año</small></span><span class="barra"><span class="isa" style="width:53.3%"></span><span class="tu" style="width:46.7%"></span></span><span class="t">Pagas tú<strong>$1.710.209</strong><em>Estadía $332.529 · prótesis $1.377.680</em></span></div>
+    <div class="sim2-fila mejor" data-p="v3"><span class="n">Vida Tres<small>Día cama 70% sin tope · prótesis 70% sin tope</small></span><span class="barra"><span class="isa" style="width:70.0%"></span><span class="tu" style="width:30.0%"></span></span><span class="t">Pagas tú<strong>$1.098.794</strong><em>Estadía $498.794 · prótesis $600.000</em></span></div>
     <div class="sim-ley"><span><i style="background:var(--mor)"></i>Paga la Isapre</span><span><i style="background:var(--nar)"></i>Pagas tú</span></div>
   </div>
-  <p class="ej-nota">Solo el día cama. Precios publicados por cada clínica; topes de los PDF de cada plan; UF del 7 de diciembre de 2026 ($41.488).</p>
+  <p class="ej-nota">Estadía = día cama al precio que publica cada clínica. El valor de la prótesis depende del tipo (rodilla, cadera, placas y tornillos); como referencia, el <a href="https://www.vidatres.cl/wp-content/uploads/2025/12/VT-GES-12-2025.pdf" target="_blank" rel="noopener">arancel del GES</a> valora la cirugía completa de prótesis total de cadera en $7.774.370. Colmena no entra en este cálculo: su tope por prótesis está en veces arancel Colmena (5 AC) y su PDF no lo indica en UF. UF del 7 de diciembre de 2026 ($41.488).</p>
   <div class="tjs dos">
-    <div class="tj ver"><span class="tj-i" aria-hidden="true">%</span><b>En la red, manda el porcentaje</b><p>En Indisa, el plan al 90% te deja $55.422 por día y el plan al 70%, $166.265.</p></div>
-    <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>Fuera de la red, manda el tope</b><p>En Alemana, el plan al 90% paga como máximo 4 UF por día y te deja $733.634. El porcentaje casi no importa.</p></div>
+    <div class="tj ver"><span class="tj-i" aria-hidden="true">%</span><b>Sin tope pesa más que el porcentaje</b><p>Vida Tres cubre la prótesis al 70% sin tope. Desde una prótesis de unos $889.000, paga más que un plan al 80% con un máximo de 15 UF al año.</p></div>
+    <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>Fuera de la red, manda el tope</b><p>En Alemana, un plan al 90% paga como máximo 4 UF por día cama y te deja $733.634 por día. El porcentaje casi no importa.</p></div>
   </div>
 
   <h3>Prótesis, medicamentos y materiales</h3>
@@ -656,31 +662,39 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
 </article>
 </div>
 <script>
-/* Simulador: tres planes reales, Indisa o Alemana, de 1 a 10 días (mismos datos que el generador) */
+/* Simulador: cirugía con prótesis = estadía (día cama) + prótesis, en Indisa o Alemana (mismos datos que el generador) */
 (function () {
-  var D = {"UF":41488,"CLINICAS":{"indisa":{"nombre":"Clínica Indisa","precio":554215,"que":"día cama individual estándar adulto, valor publicado por Indisa"},"alemana":{"nombre":"Clínica Alemana","precio":899586,"que":"día cama pieza exclusiva, medicina y cirugía, valor para paciente Isapre"}},"PLANES":[{"id":"nmv","indisa":{"pct":0.8},"alemana":{"pct":0.7,"tope":7}},{"id":"v3","indisa":{"pct":0.7},"alemana":{"pct":0.6,"tope":5}},{"id":"col","indisa":{"pct":0.9},"alemana":{"pct":0.9,"tope":4}}]};
-  var r = document.getElementById('sim-r'); if (!r) return;
-  var cli = 'alemana', movio = false;
+  var D = {"UF":41488,"CLINICAS":{"indisa":{"nombre":"Clínica Indisa","precio":554215,"que":"día cama individual estándar adulto, valor publicado por Indisa"},"alemana":{"nombre":"Clínica Alemana","precio":899586,"que":"día cama pieza exclusiva, medicina y cirugía, valor para paciente Isapre"}},"PLANES":[{"id":"nmv","indisa":{"pct":0.8},"alemana":{"pct":0.7,"tope":7},"prot":{"indisa":{"pct":0.8,"tope":15,"txt":"80% hasta 15 UF al año"},"alemana":{"pct":0.7,"tope":10,"txt":"70% hasta 10 UF"}}},{"id":"v3","indisa":{"pct":0.7},"alemana":{"pct":0.6,"tope":5},"prot":{"indisa":{"pct":0.7,"tope":null,"txt":"70% sin tope"},"alemana":{"pct":0.6,"tope":14,"txt":"60% hasta 14 UF"}}}]};
+  var r = document.getElementById('sim-r'), rp = document.getElementById('sim-p'); if (!r || !rp) return;
+  var cli = 'indisa', movio = false;
   var fmt = function (n) { return '$' + Math.round(n).toLocaleString('es-CL'); };
   var nombre = { indisa: 'Clínica Indisa', alemana: 'Clínica Alemana' };
-  function isa(p, c) { var x = p[c], precio = D.CLINICAS[c].precio; return Math.min(precio * x.pct, x.tope ? x.tope * D.UF : Infinity); }
+  function tope(x) { return x.tope ? x.tope * D.UF : Infinity; }
+  function diaTu(p, c) { var precio = D.CLINICAS[c].precio; return precio - Math.min(precio * p[c].pct, tope(p[c])); }
+  function protTu(p, c, v) { return v - Math.min(v * p.prot[c].pct, tope(p.prot[c])); }
+  function txt(p, c) { var x = p[c]; return 'Día cama ' + Math.round(x.pct * 100) + '%' + (x.tope ? ' hasta ' + x.tope + ' UF' : ' sin tope') + ' · prótesis ' + p.prot[c].txt; }
   function pinta() {
-    var d = +r.value, precio = D.CLINICAS[cli].precio;
+    var d = +r.value, v = +rp.value, precio = D.CLINICAS[cli].precio;
     document.getElementById('sim-d').textContent = d + (d === 1 ? ' día' : ' días');
+    document.getElementById('sim-pv').textContent = fmt(v);
     document.getElementById('sim-dato').innerHTML = '<b>' + nombre[cli] + '</b> cobra <b>' + fmt(precio) + '</b> por día (' + D.CLINICAS[cli].que + ').';
-    var menor = Math.min.apply(null, D.PLANES.map(function (p) { return precio - isa(p, cli); }));
-    D.PLANES.forEach(function (p) {
+    var tot = precio * d + v;
+    var tus = D.PLANES.map(function (p) { return diaTu(p, cli) * d + protTu(p, cli, v); });
+    var menor = Math.min.apply(null, tus);
+    D.PLANES.forEach(function (p, k) {
       var f = document.querySelector('.sim2-fila[data-p="' + p.id + '"]'); if (!f) return;
-      var i = isa(p, cli), x = p[cli];
-      f.querySelector('.n small').textContent = Math.round(x.pct * 100) + '%' + (x.tope ? ', tope ' + x.tope + ' UF' : ' sin tope');
-      f.querySelector('.barra .isa').style.width = (i / precio * 100).toFixed(1) + '%';
-      f.querySelector('.barra .tu').style.width = ((precio - i) / precio * 100).toFixed(1) + '%';
-      f.querySelector('.t strong').textContent = fmt((precio - i) * d);
-      f.classList.toggle('mejor', precio - i === menor);
+      var tu = tus[k];
+      f.querySelector('.n small').textContent = txt(p, cli);
+      f.querySelector('.barra .isa').style.width = ((tot - tu) / tot * 100).toFixed(1) + '%';
+      f.querySelector('.barra .tu').style.width = (tu / tot * 100).toFixed(1) + '%';
+      f.querySelector('.t strong').textContent = fmt(tu);
+      f.querySelector('.t em').textContent = 'Estadía ' + fmt(diaTu(p, cli) * d) + ' · prótesis ' + fmt(protTu(p, cli, v));
+      f.classList.toggle('mejor', tu === menor);
     });
   }
   function uso() { if (!movio) { movio = true; if (typeof gtag === 'function') gtag('event', 'simulador_uso', { pagina: 'plan100' }); } }
   r.addEventListener('input', function () { pinta(); uso(); });
+  rp.addEventListener('input', function () { pinta(); uso(); });
   document.querySelectorAll('.sim2-cli button').forEach(function (b) {
     b.addEventListener('click', function () {
       cli = b.getAttribute('data-c');
