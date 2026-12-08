@@ -71,6 +71,16 @@
       "permanent": true
     },
     {
+      "source": "/como-funciona.html",
+      "destination": "/como-funciona",
+      "permanent": true
+    },
+    {
+      "source": "/ejemplo-de-informe.html",
+      "destination": "/ejemplo-de-informe",
+      "permanent": true
+    },
+    {
       "source": "/fonasa-y-seguro-complementario.html",
       "destination": "/fonasa-y-seguro-complementario",
       "permanent": true
@@ -358,6 +368,14 @@
     {
       "source": "/calculadora-de-cobertura",
       "destination": "/calculadora-de-cobertura.html"
+    },
+    {
+      "source": "/como-funciona",
+      "destination": "/como-funciona.html"
+    },
+    {
+      "source": "/ejemplo-de-informe",
+      "destination": "/ejemplo-de-informe.html"
     },
     {
       "source": "/fonasa-y-seguro-complementario",
