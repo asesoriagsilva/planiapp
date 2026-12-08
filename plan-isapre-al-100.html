@@ -388,6 +388,8 @@ div.calc-cta a:hover { background:#0F6E56; color:#fff; }
 .sim2-cli button img.logo-sm { height: 38px; margin-top: -4px; margin-bottom: 0.15rem; }
 .sim2-cli button.on { background: #fff; color: var(--purple-dark); box-shadow: 0 2px 8px rgba(38,33,92,0.15); }
 .sim2 input[type=range] { width: 100%; accent-color: var(--purple); margin: 0.2rem 0 0.6rem; height: 28px; }
+.sim-sub { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; margin: -0.45rem 0 0.9rem; }
+.sim-sub b { color: var(--purple-dark); }
 .sim2-dato { font-size: 13.5px; color: var(--text-muted); margin: 0 0 0.6rem; }
 .sim2-dato b { color: var(--purple-dark); }
 .sim2-fila { display: grid; grid-template-columns: 170px 1fr 150px; gap: 0.7rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid var(--border); }
@@ -572,9 +574,11 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
     </div>
     <p class="sim2-dato" id="sim-dato"><b>Clínica Indisa</b> cobra <b>$554.215</b> por día (día cama individual estándar adulto, valor publicado por Indisa).</p>
     <div class="sim-top"><b>Días hospitalizado</b><span class="sim-dias" id="sim-d">3 días</span></div>
-    <input type="range" id="sim-r" min="1" max="10" value="3" aria-label="Días hospitalizado">
+    <input type="range" id="sim-r" min="1" max="15" value="3" aria-label="Días hospitalizado">
+    <p class="sim-sub" id="sim-tot">Sin Isapre, 3 días de cama suman <b>$1.662.645</b>.</p>
     <div class="sim-top"><b>Valor de la prótesis</b><span class="sim-dias" id="sim-pv">$2.000.000</span></div>
-    <input type="range" id="sim-p" min="500000" max="6000000" step="100000" value="2000000" aria-label="Valor de la prótesis">
+    <input type="range" id="sim-p" min="500000" max="12000000" step="100000" value="2000000" aria-label="Valor de la prótesis">
+    <p class="sim-sub">Valores referenciales: el precio cambia según el tipo de prótesis, la marca y la clínica, y algunas cuestan todavía más.</p>
     <div class="sim2-fila" data-p="nmv"><span class="n">Nueva Masvida<small>Día cama 80% sin tope · prótesis 80% hasta 15 UF al año</small></span><span class="barra"><span class="isa" style="width:53.3%"></span><span class="tu" style="width:46.7%"></span></span><span class="t">Pagas tú<strong>$1.710.209</strong><em>Estadía $332.529 · prótesis $1.377.680</em></span></div>
     <div class="sim2-fila mejor" data-p="v3"><span class="n">Vida Tres<small>Día cama 70% sin tope · prótesis 70% sin tope</small></span><span class="barra"><span class="isa" style="width:70.0%"></span><span class="tu" style="width:30.0%"></span></span><span class="t">Pagas tú<strong>$1.098.794</strong><em>Estadía $498.794 · prótesis $600.000</em></span></div>
     <div class="sim2-fila" data-p="col"><span class="n">Colmena<small>Día cama 50% sin tope · prótesis 40% por libre elección, hasta 51 UF al año</small></span><span class="barra"><span class="isa" style="width:44.5%"></span><span class="tu" style="width:55.5%"></span></span><span class="t">Pagas tú<strong>$2.031.323</strong><em>Estadía $831.323 · prótesis $1.200.000</em></span></div>
@@ -719,6 +723,7 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
     var d = +r.value, v = +rp.value, precio = D.CLINICAS[cli].precio;
     document.getElementById('sim-d').textContent = d + (d === 1 ? ' día' : ' días');
     document.getElementById('sim-pv').textContent = fmt(v);
+    document.getElementById('sim-tot').innerHTML = 'Sin Isapre, ' + d + (d === 1 ? ' día' : ' días') + ' de cama ' + (d === 1 ? 'cuesta' : 'suman') + ' <b>' + fmt(precio * d) + '</b>.';
     document.getElementById('sim-dato').innerHTML = '<b>' + nombre[cli] + '</b> cobra <b>' + fmt(precio) + '</b> por día (' + D.CLINICAS[cli].que + ').';
     var tot = precio * d + v;
     var tus = D.PLANES.map(function (p) { return diaTu(p, cli) * d + protTu(p, cli, v); });
