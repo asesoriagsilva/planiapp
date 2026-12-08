@@ -383,6 +383,9 @@ div.calc-cta a:hover { background:#0F6E56; color:#fff; }
 .sim2-cli button { font: inherit; border: 0; background: transparent; border-radius: 10px; padding: 0.6rem 0.5rem; cursor: pointer; color: var(--text-muted); line-height: 1.25; }
 .sim2-cli button b { display: block; font-family: 'Inter', sans-serif; font-size: 15px; color: inherit; }
 .sim2-cli button small { font-size: 12px; }
+.sim2-cli button img { display: block; height: 30px; width: auto; margin: 0 auto 0.3rem; opacity: 0.72; filter: grayscale(0.35); transition: opacity 0.15s, filter 0.15s; }
+.sim2-cli button.on img { opacity: 1; filter: none; }
+.sim2-cli button img.logo-sm { height: 38px; margin-top: -4px; margin-bottom: 0.15rem; }
 .sim2-cli button.on { background: #fff; color: var(--purple-dark); box-shadow: 0 2px 8px rgba(38,33,92,0.15); }
 .sim2 input[type=range] { width: 100%; accent-color: var(--purple); margin: 0.2rem 0 0.6rem; height: 28px; }
 .sim2-dato { font-size: 13.5px; color: var(--text-muted); margin: 0 0 0.6rem; }
@@ -417,6 +420,10 @@ div.calc-cta a:hover { background:#0F6E56; color:#fff; }
 .cmp3 td.verde { background: var(--ver-c); color: #0F6E56; font-weight: 700; }
 .cmp3 small { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-muted); }
 .cmp3-envuelta { overflow-x: auto; }
+.bloque-mor { background: var(--mor-c); border: 1px solid #DCD8FA; border-radius: 18px; padding: 1.1rem 1.2rem 0.9rem; margin: 1.6rem 0 1rem; }
+.bloque-mor > h3 { margin-top: 0; }
+.bloque-mor > p { margin-bottom: 0.2rem; }
+.bloque-mor .cmp3 thead th { background: #F7F6FF; }
 /* Fórmula del precio en fichas */
 .formula { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 0.9rem; margin: 0.5rem 0 1rem; font-family: 'Inter', sans-serif; font-weight: 900; color: var(--text-muted); font-size: 18px; }
 .ficha { font-size: 14.5px; font-weight: 800; color: #fff; border-radius: 999px; padding: 0.45rem 0.9rem; }
@@ -462,6 +469,7 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
   .sim2-fila { grid-template-columns: 1fr 1fr; gap: 0.35rem 0.6rem; }
   .sim2-fila .barra { grid-column: 1 / -1; grid-row: 2; }
   .sim2-fila .t strong { font-size: 15.5px; }
+  .bloque-mor { padding: 0.9rem 0.7rem 0.7rem; margin-left: -0.3rem; margin-right: -0.3rem; }
   .cmp3 { font-size: 12.5px; } .cmp3 th, .cmp3 td { padding: 0.5rem 0.45rem; }
   .chk li:last-child:nth-child(odd) { grid-column: auto; }
   .sim-planes { grid-template-columns: 1fr; }
@@ -559,8 +567,8 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
   <p>Aquí es donde se separan los planes: muchos cubren bien la estadía, pero la prótesis casi nada. Elige la clínica, los días y el valor de la prótesis:</p>
   <div class="sim2" id="sim">
     <div class="sim2-cli" role="radiogroup" aria-label="Clínica">
-      <button type="button" role="radio" aria-checked="true" class="on" data-c="indisa"><b>Clínica Indisa</b><small>Sector medio · en la red</small></button>
-      <button type="button" role="radio" aria-checked="false" data-c="santaMaria"><b>Clínica Santa María</b><small>Sector alto · en la red</small></button>
+      <button type="button" role="radio" aria-checked="true" class="on" data-c="indisa"><img src="/logos/clinicas/indisa.webp" alt="Clínica Indisa" width="243" height="80"><small>Sector medio · en la red</small></button>
+      <button type="button" role="radio" aria-checked="false" data-c="santaMaria"><img src="/logos/clinicas/santa-maria.webp" alt="Clínica Santa María" width="206" height="80" class="logo-sm"><small>Sector alto · en la red</small></button>
     </div>
     <p class="sim2-dato" id="sim-dato"><b>Clínica Indisa</b> cobra <b>$554.215</b> por día (día cama individual estándar adulto, valor publicado por Indisa).</p>
     <div class="sim-top"><b>Días hospitalizado</b><span class="sim-dias" id="sim-d">3 días</span></div>
@@ -579,6 +587,7 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
     <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>Preferente no es todo</b><p>Colmena Elite tiene Indisa y Santa María en su red, pero la prótesis va solo por libre elección: 40%, con un máximo de 51 UF al año.</p></div>
   </div>
 
+  <div class="bloque-mor">
   <h3>Prótesis, quimioterapia y medicamentos</h3>
   <p>Una fractura con placas y tornillos o una prótesis se cobra aparte de la cirugía. Aquí los planes se separan mucho:</p>
   <div class="cmp3-envuelta">
@@ -593,6 +602,7 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
       <tr><td>Materiales e insumos en la red, máximo al año</td><td>220 UF</td><td>800 UF</td><td>800 UF</td></tr>
     </tbody>
   </table>
+  </div>
   </div>
   <p class="cita mor"><strong>En un cáncer, la diferencia es enorme:</strong> Nueva Masvida cubre la quimioterapia hasta 100 UF al año (unos $4.148.800); Vida Tres y Colmena, hasta 800 UF (unos $33.190.400).</p>
   <div class="tjs dos">
