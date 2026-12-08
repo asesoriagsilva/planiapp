@@ -57,7 +57,17 @@
     },
     {
       "source": "/plan-isapre-al-100.html",
-      "destination": "/plan-isapre-al-100",
+      "destination": "/calculadora-de-cobertura",
+      "permanent": true
+    },
+    {
+      "source": "/plan-isapre-al-100",
+      "destination": "/calculadora-de-cobertura",
+      "permanent": true
+    },
+    {
+      "source": "/calculadora-de-cobertura.html",
+      "destination": "/calculadora-de-cobertura",
       "permanent": true
     },
     {
@@ -346,8 +356,8 @@
       "destination": "/autismo-isapre.html"
     },
     {
-      "source": "/plan-isapre-al-100",
-      "destination": "/plan-isapre-al-100.html"
+      "source": "/calculadora-de-cobertura",
+      "destination": "/calculadora-de-cobertura.html"
     },
     {
       "source": "/fonasa-y-seguro-complementario",
