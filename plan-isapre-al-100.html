@@ -365,7 +365,12 @@ div.calc-cta a:hover { background:#0F6E56; color:#fff; }
 /* Tres planes reales */
 .planes3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; margin: 0.9rem 0 1rem; }
 .pl { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 0.9rem 0.95rem; display: flex; flex-direction: column; gap: 0.35rem; }
-.pl-isa { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 17px; color: var(--purple-dark); }
+.pl-logo { height: 30px; width: auto; align-self: flex-start; margin-bottom: 0.2rem; }
+/* Recuadro: el análisis se puede hacer con cualquier clínica e Isapre */
+.nota-caso { display: flex; gap: 0.7rem; align-items: flex-start; background: var(--azu-c); border: 1px solid #CFE2F5; border-radius: 14px; padding: 0.8rem 1rem; margin: 0 0 1.4rem; font-size: 15px; line-height: 1.5; }
+.nota-caso strong { color: #0C447C; }
+.nota-caso-i { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--azu); color: #fff; font-family: 'Inter', sans-serif; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.cita.mor { background: var(--mor-c); border-left-color: var(--mor); }
 .pl-nom { font-size: 13px; color: var(--text-muted); line-height: 1.35; }
 .pl-precio { background: var(--mor-c); border-radius: 10px; padding: 0.45rem 0.6rem; font-size: 13px; color: var(--text-muted); }
 .pl-precio b { display: block; font-family: 'Inter', sans-serif; font-size: 19px; color: var(--mor); }
@@ -521,7 +526,7 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
   <p>Tres planes de precio parecido, probados en <strong>Clínica Indisa</strong> y <strong>Clínica Santa María</strong>, que están en la red preferente de los tres. Los datos salen de sus PDF y de los precios que publican las clínicas.</p>
   <div class="planes3">
     <div class="pl">
-      <span class="pl-isa">Nueva Masvida</span>
+      <img class="pl-logo" src="/logos/nueva-masvida.png" alt="Nueva Masvida" width="106" height="40" loading="lazy" decoding="async">
       <span class="pl-nom">Pleno Salud · PS260913</span>
       <span class="pl-precio">Para 30 años<b>2,71 UF al mes</b>unos $112.598</span>
       <span class="pl-li"><b>Indisa:</b> red preferente, 80% sin tope</span>
@@ -530,7 +535,7 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
       <a href="/planes/nueva-masvida-ps260913.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','plan_pdf',{pagina:'plan100',plan:'PS260913'})">Ver el plan en PDF →</a>
     </div>
     <div class="pl">
-      <span class="pl-isa">Vida Tres</span>
+      <img class="pl-logo" src="/logos/vida-tres.png" alt="Vida Tres" width="152" height="40" loading="lazy" decoding="async">
       <span class="pl-nom">Vanguardia Plus Gold 56 · VPG260756</span>
       <span class="pl-precio">Para 30 años<b>2,63 UF al mes</b>unos $109.196</span>
       <span class="pl-li"><b>Indisa:</b> red preferente, 70% sin tope</span>
@@ -539,7 +544,7 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
       <a href="/planes/vida-tres-vpg260756.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','plan_pdf',{pagina:'plan100',plan:'VPG260756'})">Ver el plan en PDF →</a>
     </div>
     <div class="pl">
-      <span class="pl-isa">Colmena</span>
+      <img class="pl-logo" src="/logos/colmena.png" alt="Colmena" width="152" height="40" loading="lazy" decoding="async">
       <span class="pl-nom">Elite 1264040 · EL1264040</span>
       <span class="pl-precio">Para 30 años<b>2,80 UF al mes</b>unos $116.000</span>
       <span class="pl-li"><b>Indisa:</b> red preferente, 50% sin tope</span>
@@ -548,6 +553,7 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
       <a href="/planes/colmena-el1264040.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','plan_pdf',{pagina:'plan100',plan:'EL1264040'})">Ver el plan en PDF →</a>
     </div>
   </div>
+  <p class="nota-caso"><span class="nota-caso-i" aria-hidden="true">i</span><span><strong>Este análisis se puede hacer con cualquier clínica e Isapre.</strong> Aquí elegimos tres planes del mismo rango de precio para alguien que quiere atenderse en Indisa y en Santa María.</span></p>
 
   <h3>Una cirugía con prótesis: estadía y prótesis en un solo cálculo</h3>
   <p>Aquí es donde se separan los planes: muchos cubren bien la estadía, pero la prótesis casi nada. Elige la clínica, los días y el valor de la prótesis:</p>
@@ -588,7 +594,7 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
     </tbody>
   </table>
   </div>
-  <p class="cita"><strong>En un cáncer, la diferencia es enorme:</strong> Nueva Masvida cubre la quimioterapia hasta 100 UF al año (unos $4.148.800); Vida Tres y Colmena, hasta 800 UF (unos $33.190.400).</p>
+  <p class="cita mor"><strong>En un cáncer, la diferencia es enorme:</strong> Nueva Masvida cubre la quimioterapia hasta 100 UF al año (unos $4.148.800); Vida Tres y Colmena, hasta 800 UF (unos $33.190.400).</p>
   <div class="tjs dos">
     <div class="tj azu"><span class="tj-i" aria-hidden="true">+</span><b>Y no es solo el día cama</b><p>Honorarios médicos, pabellón y medicamentos tienen cada uno su propio tope.</p></div>
     <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>La CAEC ayuda, pero con condiciones</b><p>Limita las cuentas muy grandes, pero solo en la red CAEC de tu Isapre y después de un deducible. Si tu plan es con Indisa, la CAEC no funciona en esa clínica: tendrás que ir a la que te derive tu Isapre.</p></div>
