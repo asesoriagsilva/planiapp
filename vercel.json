@@ -71,6 +71,11 @@
       "permanent": true
     },
     {
+      "source": "/cuanto-cubren-las-isapres.html",
+      "destination": "/cuanto-cubren-las-isapres",
+      "permanent": true
+    },
+    {
       "source": "/como-funciona.html",
       "destination": "/como-funciona",
       "permanent": true
@@ -368,6 +373,10 @@
     {
       "source": "/calculadora-de-cobertura",
       "destination": "/calculadora-de-cobertura.html"
+    },
+    {
+      "source": "/cuanto-cubren-las-isapres",
+      "destination": "/cuanto-cubren-las-isapres.html"
     },
     {
       "source": "/como-funciona",

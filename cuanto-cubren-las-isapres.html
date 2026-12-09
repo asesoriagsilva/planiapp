@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>¿Cuánto cubren las Isapres? Datos de la Superintendencia</title>
+<meta name="description" content="En 2025 las Isapres pagaron el 66,8% de lo que cobraron clínicas y médicos. Por qué un plan cubre menos que otro, y compruébalo con tres planes reales.">
+<link rel="canonical" href="https://planiapp.cl/cuanto-cubren-las-isapres">
+<meta property="og:title" content="¿Cuánto cubren las Isapres? Lo que dicen los datos de la Superintendencia">
+<meta property="og:description" content="En 2025 las Isapres pagaron el 66,8% de lo que cobraron clínicas y médicos. Por qué un plan cubre menos que otro, y compruébalo con tres planes reales.">
+<meta property="og:url" content="https://planiapp.cl/cuanto-cubren-las-isapres">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://planiapp.cl/img/cuanto-cubren-las-isapres-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="En 2025 las Isapres pagaron el 66,8% de lo que se les cobró: entre 71,9% y 74,5% en hospitalización y entre 58,3% y 61% en atención ambulatoria">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+
+<!-- Google Ads + Analytics (sin evento de conversion: ese va solo en gracias.html) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18388610233"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18388610233');
+  /* Trafico interno: entrar una vez con ?interno=1 marca este navegador y ?interno=0 lo desmarca */
+  var planiappInterno = false;
+  try {
+    if (/[?&]interno=1(&|$)/.test(location.search)) localStorage.setItem('planiapp_interno', '1');
+    if (/[?&]interno=0(&|$)/.test(location.search)) localStorage.removeItem('planiapp_interno');
+    planiappInterno = localStorage.getItem('planiapp_interno') === '1';
+  } catch (e) {}
+  gtag('config', 'G-L8TDJPFVRM', planiappInterno ? { traffic_type: 'internal' } : {});
+  /* Origen del visitante: la última fuente externa (buscador, anuncio, red social o enlace con utm). Los formularios lo envían con el lead. */
+  try {
+    (function () {
+      var q = new URLSearchParams(location.search), r = document.referrer, h = '', o = '';
+      try { h = r ? new URL(r).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+      var us = q.get('utm_source') || '', pago = /cpc|ppc|paid|ads/.test((q.get('utm_medium') || '').toLowerCase());
+      var may = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+      if (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) o = 'Google Ads';
+      else if (us) o = pago ? 'Anuncio ' + may(us) : may(us) + ' (enlace)';
+      else if (q.get('fbclid')) o = 'Facebook o Instagram';
+      else if (h && h !== location.hostname.replace(/^www\./, '')) {
+        o = /gemini\.google\./.test(h) ? 'Gemini'
+          : /(^|\.)google\./.test(h) || /googlequicksearchbox/.test(r) ? 'Google (SEO)'
+          : /bing\.|yahoo\.|duckduckgo\.|ecosia\./.test(h) ? 'Otro buscador (SEO)'
+          : /instagram\./.test(h) ? 'Instagram'
+          : /facebook\.|fb\.me/.test(h) ? 'Facebook'
+          : /whatsapp|wa\.me/.test(h) ? 'WhatsApp'
+          : /chatgpt\.|openai\./.test(h) ? 'ChatGPT'
+          : /perplexity\./.test(h) ? 'Perplexity'
+          : /copilot\.microsoft\./.test(h) ? 'Copilot'
+          : /(^|\.)claude\.ai$/.test(h) ? 'Claude'
+          : 'Otro sitio: ' + h;
+      }
+      var antes = localStorage.getItem('planiapp_origen');
+      if (o || !antes) localStorage.setItem('planiapp_origen', JSON.stringify({ o: o || 'Directo', p: location.pathname, t: Date.now() }));
+    })();
+  } catch (e) {}
+  window.planiappOrigen = function () { try { var g = JSON.parse(localStorage.getItem('planiapp_origen') || 'null'); return g ? g.o + ' · entró por ' + (g.p === '/' ? 'la portada' : g.p) : 'Directo'; } catch (e) { return ''; } };
+</script>
+
+<style>
+:root {
+  --purple: #534AB7; --purple-light: #EEEDFE; --purple-mid: #7F77DD;
+  --purple-dark: #26215C; --purple-deep: #3C3489;
+  --blue: #185FA5; --blue-light: #E6F1FB;
+  --text: #1a1830; --text-muted: #6b6b8a; --border: #E7E5F5;
+  --bg: #f8f7ff; --white: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+a { color: var(--purple); }
+
+nav { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.5rem; background: var(--white); border-bottom: 1px solid var(--border); }
+.nav-logo img { height: 64px; width: auto; display: block; }
+.nav-cta { background: var(--purple); color: #fff; text-decoration: none; border-radius: 24px; padding: 0.55rem 1.2rem; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.nav-cta:hover { background: var(--purple-deep); }
+
+/* Carrusel de logos de Isapres en la barra superior */
+.nav-carrusel { flex: 1; min-width: 0; overflow: hidden; margin: 0 1.5rem; padding: 0 1rem; border-left: 1px solid rgba(83,74,183,0.15); border-right: 1px solid rgba(83,74,183,0.15); }
+.nav-tk { display: inline-flex; align-items: center; animation: ticker 24s linear infinite; }
+.nav-tk img { flex-shrink: 0; margin-right: 2rem; opacity: 0.85; }
+.nav-carrusel:hover .nav-tk { animation-play-state: paused; }
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .nav-tk { animation: none; } }
+@media (max-width: 680px) { .nav-carrusel { margin: 0 0.6rem; padding: 0 0.6rem; } .nav-tk img { margin-right: 1.25rem; } }
+@media (max-width: 420px) { .nav-cta-extra { display: none; } }
+
+.art { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
+.miga { font-size: 13px; color: var(--text-muted); margin-bottom: 1.25rem; }
+.miga a { color: var(--text-muted); text-decoration: none; }
+.miga a:hover { color: var(--purple); }
+h1 { font-family: 'Inter', sans-serif; font-size: 38px; font-weight: 900; color: var(--purple-dark); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.9rem; }
+.bajada { font-size: 18px; color: var(--text-muted); margin-bottom: 1.75rem; }
+h2 { font-family: 'Inter', sans-serif; font-size: 25px; font-weight: 800; color: var(--purple-dark); letter-spacing: -0.01em; line-height: 1.25; margin: 2.5rem 0 0.9rem; }
+p { font-size: 16px; margin-bottom: 1rem; }
+
+/* Tabla comparativa */
+.cmp { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin: 1.25rem 0 0.5rem; }
+.cmp-row, .cmp-head { display: grid; grid-template-columns: 170px 1fr 1fr; }
+.cmp-head div { padding: 0.85rem 1rem; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 15px; }
+.cmp-head .h-fon { background: var(--blue-light); color: var(--blue); }
+.cmp-head .h-isa { background: var(--purple-light); color: var(--purple); }
+.cmp-row { border-top: 1px solid var(--border); }
+.cmp-row > div { padding: 0.8rem 1rem; font-size: 14px; line-height: 1.5; }
+.cmp-k { font-weight: 600; color: var(--purple-dark); background: #FBFAFF; }
+.cmp-nota { font-size: 12px; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+/* Listas de "cuando conviene" */
+.lista { list-style: none; margin: 0.25rem 0 1rem; }
+.lista li { position: relative; padding: 0.7rem 0 0.7rem 1.9rem; border-bottom: 1px solid var(--border); font-size: 15.5px; }
+.lista li:last-child { border-bottom: none; }
+.lista li::before { content: '✓'; position: absolute; left: 0.25rem; top: 0.7rem; font-weight: 700; }
+.lista.fon li::before { color: var(--blue); }
+.lista.isa li::before { color: var(--purple); }
+.lista strong { color: var(--text); }
+
+/* Respuesta directa arriba (para las personas y para que las IAs tengan qué citar) */
+.en-corto { background: var(--purple-light); border-left: 3px solid var(--purple); border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; margin: -0.75rem 0 1.5rem; }
+.en-corto-t { display: block; font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 800; color: var(--purple); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+.en-corto-t span { font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text-muted); }
+.en-corto p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text); }
+.ojo { background: #FFF8E6; border-left: 3px solid #E0A526; border-radius: 0 12px 12px 0; padding: 1.1rem 1.25rem; margin: 1rem 0; }
+.ojo p { font-size: 15px; margin-bottom: 0.6rem; }
+.ojo p:last-child { margin-bottom: 0; }
+.ojo.fon { background: #EEF5FC; border-left-color: #185FA5; }
+
+.cierre { background: linear-gradient(160deg, #534AB7 0%, #3C3489 100%); border-radius: 18px; padding: 1.9rem 1.75rem; margin-top: 2.75rem; color: #fff; text-align: center; }
+.cierre h2 { color: #fff; margin: 0 0 0.6rem; }
+.cierre p { color: rgba(255,255,255,0.88); max-width: 560px; margin: 0 auto 1.3rem; }
+.cierre a { display: inline-block; background: #fff; color: var(--purple-deep); text-decoration: none; font-weight: 600; border-radius: 24px; padding: 0.8rem 1.7rem; font-size: 15px; }
+.cierre a:hover { background: var(--purple-light); }
+
+.aviso { font-size: 12px; color: var(--text-muted); margin-top: 2rem; line-height: 1.55; }
+footer { text-align: center; font-size: 13px; color: var(--text-muted); padding: 1.5rem; border-top: 1px solid var(--border); background: var(--white); }
+footer a { color: var(--text-muted); }
+
+.relacionado { margin-top: 2rem; padding: 1rem 1.2rem; background: var(--white); border: 1px solid var(--border); border-radius: 12px; font-size: 15px; }
+.relacionado a { font-weight: 600; text-decoration: none; }
+
+.cabecera { display: block; width: 100%; height: auto; aspect-ratio: 20 / 9; object-fit: cover; border-radius: 16px; margin: 0 0 1.5rem; background: var(--purple-light); }
+
+/* Las 3 respuestas de la Isapre */
+.resp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; margin: 1.25rem 0 1rem; }
+.resp-c { background: var(--white); border: 1px solid var(--border); border-top: 4px solid; border-radius: 14px; padding: 1rem 1.1rem; }
+.resp-c.si { border-top-color: #1D9E75; }
+.resp-c.res { border-top-color: #E0A526; }
+.resp-c.no { border-top-color: #D93025; }
+.resp-i { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-weight: 700; font-size: 14px; margin-bottom: 0.5rem; }
+.resp-c.si .resp-i { background: #1D9E75; }
+.resp-c.res .resp-i { background: #B7791F; }
+.resp-c.no .resp-i { background: #D93025; }
+.resp-t { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 800; color: var(--purple-dark); line-height: 1.25; margin-bottom: 0.35rem; }
+.resp-c p { font-size: 14.5px; line-height: 1.5; margin: 0; }
+
+.faq h3 { font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 800; color: var(--purple-dark); line-height: 1.3; margin: 1.4rem 0 0.35rem; }
+.faq p { font-size: 15.5px; }
+
+@media (max-width: 680px) {
+  .resp { grid-template-columns: 1fr; }
+  nav { padding: 0.6rem 1rem; }
+  .nav-logo img { height: 46px; }
+  .nav-cta { font-size: 13px; padding: 0.5rem 0.95rem; }
+  .art { padding: 1.75rem 1.1rem 2.5rem; }
+  h1 { font-size: 29px; }
+  .bajada { font-size: 16.5px; }
+  h2 { font-size: 21px; margin-top: 2rem; }
+  /* En celular: la etiqueta ocupa el ancho y debajo van Fonasa | Isapre */
+  .cmp-head { grid-template-columns: 1fr 1fr; }
+  .cmp-head .h-vacio { display: none; }
+  .cmp-row { grid-template-columns: 1fr 1fr; }
+  .cmp-k { grid-column: 1 / -1; padding-bottom: 0.35rem !important; }
+  .cmp-row > div { font-size: 13.5px; padding: 0.6rem 0.8rem; }
+  .cierre { padding: 1.6rem 1.2rem; }
+}
+/* relacionados:inicio */
+.rel { margin-top: 2.75rem; }
+.rel h2 { margin: 0 0 1rem; }
+.rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.rel-c { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; text-decoration: none; color: var(--text); transition: transform .2s, box-shadow .2s; }
+.rel-c:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(83,74,183,0.13); }
+.rel-c img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--purple-light); }
+.rel-tx { padding: 0.85rem 0.95rem 1rem; }
+.rel-t { display: block; font-family: 'Inter', sans-serif; font-size: 15.5px; font-weight: 800; color: var(--purple-dark); line-height: 1.3; margin-bottom: 0.35rem; }
+.rel-c:hover .rel-t { color: var(--purple); }
+.rel-p { display: block; font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+.lateral { display: none; }
+@media (min-width: 1100px) {
+  .pagina { display: grid; grid-template-columns: minmax(0, 760px) 300px; gap: 3rem; justify-content: center; padding: 0 1.5rem; }
+  .pagina > .art { max-width: none; margin: 0; padding-left: 0; padding-right: 0; }
+  .lateral { display: block; padding: 2.5rem 0 3rem; }
+  .lateral-in { position: sticky; top: 1.25rem; }
+}
+.lat-cta { background: linear-gradient(160deg, #534AB7 0%, #3C3489 100%); border-radius: 18px; padding: 1.4rem 1.3rem; color: #fff; text-align: center; box-shadow: 0 12px 28px rgba(60,52,137,0.25); }
+.lat-cta-t { font-family: 'Inter', sans-serif; font-size: 19px; font-weight: 800; line-height: 1.25; margin-bottom: 0.45rem; }
+.lat-cta p { font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.5; margin-bottom: 1rem; }
+.lat-cta a { display: block; background: #fff; color: var(--purple-deep); text-decoration: none; font-weight: 600; border-radius: 24px; padding: 0.7rem 1rem; font-size: 15px; }
+.lat-cta a:hover { background: var(--purple-light); }
+.lat-rel { margin-top: 1.25rem; background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 1.15rem 1.1rem 0.4rem; }
+.lat-rel-t { font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 800; color: var(--purple-dark); margin-bottom: 0.4rem; }
+.lat-i { display: flex; gap: 0.8rem; align-items: center; padding: 0.8rem 0; border-top: 1px solid var(--border); text-decoration: none; }
+.lat-i:first-of-type { border-top: none; }
+.lat-i img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--purple-light); }
+.lat-i-t { display: block; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 800; color: var(--purple-dark); line-height: 1.3; }
+.lat-i:hover .lat-i-t { color: var(--purple); }
+.lat-i-p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; color: var(--text-muted); line-height: 1.45; margin-top: 0.15rem; }
+@media (max-width: 680px) {
+  .rel-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+  .rel-c { flex-direction: row; align-items: center; }
+  .rel-c img { width: 104px; height: 104px; aspect-ratio: auto; flex-shrink: 0; }
+  .rel-tx { padding: 0.7rem 0.85rem; }
+  .rel-t { font-size: 14.5px; }
+  .rel-p { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+/* relacionados:fin */
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://planiapp.cl/cuanto-cubren-las-isapres#articulo",
+   "headline": "¿Cuánto cubren las Isapres? Lo que dicen los datos de la Superintendencia",
+   "description": "En 2025 las Isapres pagaron el 66,8% de lo que cobraron clínicas y médicos. Por qué un plan cubre menos que otro, y compruébalo con tres planes reales.",
+   "image": [
+    "https://planiapp.cl/img/cuanto-cubren-las-isapres-og.jpg"
+   ],
+   "datePublished": "2026-12-09",
+   "dateModified": "2026-12-09",
+   "inLanguage": "es-CL",
+   "mainEntityOfPage": "https://planiapp.cl/cuanto-cubren-las-isapres",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://planiapp.cl/#organizacion",
+    "name": "Planiapp",
+    "url": "https://planiapp.cl/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://planiapp.cl/#organizacion",
+    "name": "Planiapp",
+    "url": "https://planiapp.cl/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inicio",
+     "item": "https://planiapp.cl/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Cuánto cubren las Isapres",
+     "item": "https://planiapp.cl/cuanto-cubren-las-isapres"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://planiapp.cl/cuanto-cubren-las-isapres#preguntas",
+   "url": "https://planiapp.cl/cuanto-cubren-las-isapres",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Qué es la cobertura efectiva?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Es la parte de lo que cobran clínicas y médicos que paga la Isapre. La Superintendencia la calcula como promedio de todos los afiliados, así que no dice cuánto cubre tu plan en particular."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿El factor por edad es igual en todas las Isapres?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Todas usan la misma Tabla de Factores Única, así que a igual edad el factor es el mismo. La diferencia de precio entre planes está en el precio base y en el GES de cada Isapre."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Por qué tanta gente está en planes que ya no se venden?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Porque las Isapres renuevan su oferta y los planes antiguos dejan de venderse, pero siguen vigentes para quienes ya los tienen. Según la Superintendencia, el 92,3% de los afiliados está en un plan que ya no se comercializa."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+/* Llamado a la calculadora dentro de los artículos */
+div.calc-cta { display:flex; align-items:center; gap:1.1rem; background:linear-gradient(135deg,#E6F9F0,#D3F2E3); border:1px solid #BDE6D2; border-radius:16px; padding:1.1rem 1.25rem; margin:1.75rem 0; }
+div.calc-cta strong { display:block; font-size:16.5px; color:#0B4A38; margin-bottom:0.2rem; line-height:1.3; }
+div.calc-cta p { margin:0; font-size:14.5px; line-height:1.5; color:#2F5D50; }
+div.calc-cta a { flex-shrink:0; background:#1D9E75; color:#fff; text-decoration:none; font-weight:700; font-size:14.5px; border-radius:999px; padding:0.7rem 1.15rem; white-space:nowrap; box-shadow:0 10px 20px -12px rgba(29,158,117,.9); }
+div.calc-cta a:hover { background:#0F6E56; color:#fff; }
+@media (max-width:600px) { div.calc-cta { flex-direction:column; align-items:stretch; } div.calc-cta a { text-align:center; } }
+</style>
+<style>
+/* Una sola columna: sin barra lateral, para que haya un solo cierre y un solo bloque de relacionados */
+@media (min-width: 1100px) { .pagina.sola { grid-template-columns: minmax(0, 760px); } }
+:root { --mor: #534AB7; --mor-c: #EEEDFE; --nar: #E0782E; --nar-c: #FFF1E6; --ver: #1D9E75; --ver-c: #E6F7F0; --azu: #185FA5; --azu-c: #E6F1FB; }
+/* Respuesta directa arriba, en viñetas (para las personas y para que las IAs tengan qué citar) */
+.en-corto { background: var(--purple-light); border-left: 3px solid var(--purple); border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; margin: -0.75rem 0 1.5rem; }
+.en-corto-t { display: block; font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 800; color: var(--purple); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.35rem; }
+.en-corto-t span { font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text-muted); }
+.en-corto ul { margin: 0; padding-left: 1.1rem; }
+.en-corto li { font-size: 16px; line-height: 1.55; color: var(--text); margin: 0.25rem 0; }
+.ej-nota { font-size: 13px; color: var(--text-muted); margin: 0.4rem 0 1rem; }
+/* Tarjetas de colores */
+.tjs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0.9rem 0 1.4rem; }
+.tjs.dos { grid-template-columns: repeat(2, 1fr); }
+.tj { border-radius: 16px; padding: 1rem 1.05rem; border: 1px solid transparent; }
+.tj-i { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: #fff; font-family: 'Inter', sans-serif; font-weight: 900; font-size: 17px; margin-bottom: 0.6rem; }
+.tj b { display: block; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 800; line-height: 1.3; margin-bottom: 0.25rem; }
+.tj p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--text); }
+.tj.mor { background: var(--mor-c); border-color: #DCD8FA; } .tj.mor .tj-i { background: var(--mor); } .tj.mor b { color: #3C3489; }
+.tj.nar { background: var(--nar-c); border-color: #F8D9BF; } .tj.nar .tj-i { background: var(--nar); } .tj.nar b { color: #9A4A1C; }
+.tj.ver { background: var(--ver-c); border-color: #CDEBDD; } .tj.ver .tj-i { background: var(--ver); } .tj.ver b { color: #0F6E56; }
+.tj.azu { background: var(--azu-c); border-color: #CFE2F5; } .tj.azu .tj-i { background: var(--azu); } .tj.azu b { color: #0C447C; }
+/* Simulador: dos planes al 100%, mueve los días */
+.sim { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 1.1rem 1.15rem 1rem; margin: 0.8rem 0 0.5rem; box-shadow: 0 18px 36px -30px rgba(38,33,92,.6); }
+.sim-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
+.sim-top b { font-family: 'Inter', sans-serif; font-size: 16px; color: var(--purple-dark); }
+.sim-dias { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 22px; color: var(--purple); }
+.sim input[type=range] { width: 100%; accent-color: var(--purple); margin: 0.2rem 0 1rem; height: 28px; }
+.sim-planes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.sim-p { border-radius: 14px; padding: 0.85rem 0.9rem; }
+.sim-p.a { background: var(--nar-c); border: 1px solid #F8D9BF; }
+.sim-p.b { background: var(--ver-c); border: 1px solid #CDEBDD; }
+.sim-et { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.a .sim-et { color: #9A4A1C; } .b .sim-et { color: #0F6E56; }
+.sim-sub { font-size: 13px; color: var(--text-muted); margin: 0.1rem 0 0.55rem; }
+.sim-barra { display: flex; height: 26px; border-radius: 8px; overflow: hidden; font-size: 12px; font-weight: 800; color: #fff; margin-bottom: 0.55rem; }
+.sim-barra span { display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+.sim-barra .isa { background: var(--mor); } .sim-barra .tu { background: var(--nar); }
+.sim-tot { font-size: 13px; color: var(--text-muted); }
+.sim-tot strong { display: block; font-family: 'Inter', sans-serif; font-size: 26px; font-weight: 900; line-height: 1.1; }
+.a .sim-tot strong { color: #C2611F; } .b .sim-tot strong { color: #0F6E56; }
+.sim-ley { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 12.5px; color: var(--text-muted); margin-top: 0.7rem; }
+.sim-ley i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 0.35rem; vertical-align: -1px; }
+/* Tres planes reales */
+.planes3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; margin: 0.9rem 0 1rem; }
+.pl { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 0.9rem 0.95rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.pl-logo { height: 30px; width: auto; align-self: flex-start; margin-bottom: 0.2rem; }
+/* Recuadro: el análisis se puede hacer con cualquier clínica e Isapre */
+.nota-caso { display: flex; gap: 0.7rem; align-items: flex-start; background: var(--azu-c); border: 1px solid #CFE2F5; border-radius: 14px; padding: 0.8rem 1rem; margin: 0 0 1.4rem; font-size: 15px; line-height: 1.5; }
+.nota-caso strong { color: #0C447C; }
+.nota-caso-i { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--azu); color: #fff; font-family: 'Inter', sans-serif; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.cita.mor { background: var(--mor-c); border-left-color: var(--mor); }
+.pl-nom { font-size: 13px; color: var(--text-muted); line-height: 1.35; }
+.pl-precio { background: var(--mor-c); border-radius: 10px; padding: 0.45rem 0.6rem; font-size: 13px; color: var(--text-muted); }
+.pl-precio b { display: block; font-family: 'Inter', sans-serif; font-size: 19px; color: var(--mor); }
+.pl-li { font-size: 13.5px; line-height: 1.45; }
+.pl-li b { color: var(--purple-dark); }
+.pl a { margin-top: auto; font-size: 13.5px; font-weight: 700; }
+/* Simulador con datos reales: clínica y días */
+.sim2 { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 1.1rem 1.15rem 1rem; margin: 0.4rem 0 0.5rem; box-shadow: 0 18px 36px -30px rgba(38,33,92,.6); }
+.sim2-cli { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; background: #F1F0FA; border-radius: 14px; padding: 0.3rem; margin-bottom: 0.9rem; }
+.sim2-cli button { font: inherit; border: 0; background: transparent; border-radius: 10px; padding: 0.6rem 0.5rem; cursor: pointer; color: var(--text-muted); line-height: 1.25; }
+.sim2-cli button b { display: block; font-family: 'Inter', sans-serif; font-size: 15px; color: inherit; }
+.sim2-cli button small { font-size: 12px; }
+.sim2-cli button img { display: block; height: 30px; width: auto; margin: 0 auto 0.3rem; opacity: 0.72; filter: grayscale(0.35); transition: opacity 0.15s, filter 0.15s; }
+.sim2-cli button.on img { opacity: 1; filter: none; }
+.sim2-cli button img.logo-sm { height: 38px; margin-top: -4px; margin-bottom: 0.15rem; }
+.sim2-cli button.on { background: #fff; color: var(--purple-dark); box-shadow: 0 2px 8px rgba(38,33,92,0.15); }
+.sim2 input[type=range] { width: 100%; accent-color: var(--purple); margin: 0.2rem 0 0.6rem; height: 28px; }
+.sim-sub { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; margin: -0.45rem 0 0.9rem; }
+.sim-sub b { color: var(--purple-dark); }
+.sim2-dato { font-size: 13.5px; color: var(--text-muted); margin: 0 0 0.6rem; }
+.sim2-dato b { color: var(--purple-dark); }
+.sim2-fila { display: grid; grid-template-columns: 170px 1fr 150px; gap: 0.7rem; align-items: center; padding: 0.55rem 0; border-top: 1px solid var(--border); }
+.sim2-fila .n { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 14.5px; color: var(--purple-dark); line-height: 1.2; }
+.sim2-fila .n small { display: block; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 12px; color: var(--text-muted); }
+.sim2-fila .barra { display: flex; height: 22px; border-radius: 7px; overflow: hidden; background: #F1F0FA; }
+.sim2-fila .barra span { height: 100%; transition: width .25s; }
+.sim2-fila .barra .isa { background: var(--mor); } .sim2-fila .barra .tu { background: var(--nar); }
+.sim2-fila .t { text-align: right; font-size: 12px; color: var(--text-muted); }
+.sim2-fila .t strong { display: block; font-family: 'Inter', sans-serif; font-size: 17px; color: #C2611F; }
+.sim2-fila.mejor .t strong { color: var(--ver); }
+.sim2-fila .t em { display: block; font-style: normal; font-size: 11.5px; color: var(--text-muted); line-height: 1.35; margin-top: 0.1rem; }
+.sim2-fila .n small { font-size: 11.5px; line-height: 1.35; }
+.sim2-fila.mejor .n::after { content: 'Pagas menos'; display: inline-block; margin-top: 0.2rem; font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 800; color: #0F6E56; background: var(--ver-c); border-radius: 999px; padding: 0.05rem 0.5rem; }
+/* Cierre: un solo botón (el mismo de WhatsApp del medio) y el Informe como enlace secundario */
+.cierre .cierre-alt { margin: 0.9rem auto 0; font-size: 14px; }
+.cierre .cierre-alt a { display: inline; background: none; color: #fff; padding: 0; border-radius: 0; font-size: 14px; text-decoration: underline; }
+.cierre .cierre-alt a:hover { background: none; }
+/* Ahorro con un plan de precio parecido */
+.ahorro { background: linear-gradient(135deg, #1D9E75, #13805D); color: #fff; border-radius: 16px; padding: 0.9rem 1.1rem; margin: 0.6rem 0 0.4rem; font-size: 15.5px; line-height: 1.5; }
+.ahorro b { color: #fff; }
+.ahorro strong { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 900; color: #fff; white-space: nowrap; }
+/* Prótesis, medicamentos y materiales */
+.cmp3 { width: 100%; border-collapse: separate; border-spacing: 0; margin: 0.75rem 0 0.4rem; font-size: 14px; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.cmp3 th, .cmp3 td { padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--border); text-align: center; vertical-align: middle; line-height: 1.35; }
+.cmp3 thead th { background: var(--mor-c); color: var(--purple-dark); font-family: 'Inter', sans-serif; font-weight: 800; font-size: 13.5px; }
+.cmp3 td:first-child, .cmp3 th:first-child { text-align: left; color: var(--text-muted); font-weight: 600; }
+.cmp3 tr:last-child td { border-bottom: none; }
+.cmp3 td.rojo { background: #FDECEA; color: #A8261B; font-weight: 700; }
+.cmp3 td.verde { background: var(--ver-c); color: #0F6E56; font-weight: 700; }
+.cmp3 small { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-muted); }
+.cmp3-envuelta { overflow-x: auto; }
+/* Enlace resaltado entre /calculadora-de-cobertura y /cuanto-cubren-las-isapres */
+a.resalta { color: var(--purple-dark); font-weight: 700; text-decoration: none; background: linear-gradient(transparent 52%, #FFD9B3 52%); padding: 0 0.1em; border-radius: 2px; }
+a.resalta:hover { background: #FFD9B3; }
+a.fuente.puente { background: var(--mor-c); border-color: #DCD8FA; }
+a.fuente.puente:hover { border-color: var(--mor); }
+a.fuente.puente .fuente-i { background: var(--mor); font-size: 17px; }
+a.fuente.puente strong { color: #3C3489; }
+.bloque-mor { background: var(--mor-c); border: 1px solid #DCD8FA; border-radius: 18px; padding: 1.1rem 1.2rem 0.9rem; margin: 1.6rem 0 1rem; }
+.bloque-mor > h3 { margin-top: 0; }
+.bloque-mor > p { margin-bottom: 0.2rem; }
+.bloque-mor .cmp3 thead th { background: #F7F6FF; }
+/* Fórmula del precio en fichas */
+.formula { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 0.9rem; margin: 0.5rem 0 1rem; font-family: 'Inter', sans-serif; font-weight: 900; color: var(--text-muted); font-size: 18px; }
+.ficha { font-size: 14.5px; font-weight: 800; color: #fff; border-radius: 999px; padding: 0.45rem 0.9rem; }
+.ficha.mor { background: var(--mor); } .ficha.azu { background: var(--azu); } .ficha.ver { background: var(--ver); } .ficha.osc { background: #26215C; }
+/* Datos de la Superintendencia */
+.datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0.75rem 0 1rem; }
+.dato { border-radius: 16px; padding: 0.95rem 1rem; }
+.dato b { display: block; font-family: 'Inter', sans-serif; font-size: 32px; font-weight: 900; line-height: 1.1; }
+.dato span { display: block; font-size: 14px; color: var(--text); line-height: 1.45; margin-top: 0.3rem; }
+.dato.mor { background: var(--mor-c); } .dato.mor b { color: var(--mor); }
+.dato.nar { background: var(--nar-c); } .dato.nar b { color: #C2611F; }
+.dato.azu { background: var(--azu-c); } .dato.azu b { color: var(--azu); }
+/* Barras: cuánto se cubre de lo hospitalario y de lo ambulatorio */
+.barras { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 1rem 1.05rem; margin: 0 0 1rem; }
+.barras-t { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 15.5px; color: var(--purple-dark); margin-bottom: 0.6rem; }
+.br { display: grid; grid-template-columns: 150px 1fr 52px; align-items: center; gap: 0.6rem; margin: 0.35rem 0; font-size: 13.5px; }
+.br-fondo { background: #F1F0FA; border-radius: 6px; height: 14px; overflow: hidden; }
+.br-fondo span { display: block; height: 100%; border-radius: 6px; }
+.br b { font-family: 'Inter', sans-serif; font-size: 14px; text-align: right; }
+.br.h .br-fondo > span { background: var(--mor); } .br.a .br-fondo > span { background: var(--azu); }
+.cita { background: var(--nar-c); border-left: 4px solid var(--nar); border-radius: 0 14px 14px 0; padding: 0.8rem 1rem; margin: 0 0 1rem; font-size: 15px; }
+/* Enlace visible al informe oficial, para que se vea de dónde salen los datos */
+a.fuente { display: flex; gap: 0.8rem; align-items: center; background: #F4F7FB; border: 1px solid #D6E2F0; border-radius: 14px; padding: 0.75rem 1rem; margin: 0 0 1.25rem; text-decoration: none; color: var(--text); transition: border-color .15s; }
+a.fuente:hover { border-color: #185FA5; }
+.fuente-i { flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px; background: #185FA5; color: #fff; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+a.fuente strong { display: block; color: #0C447C; font-size: 15px; }
+a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-height: 1.45; }
+/* Checklist en tarjetas numeradas */
+.chk { list-style: none; counter-reset: chk; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.6rem 0 1rem; padding: 0; }
+.chk li { counter-increment: chk; display: flex; gap: 0.7rem; align-items: flex-start; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 0.75rem 0.85rem; font-size: 14.5px; line-height: 1.45; }
+.chk li::before { content: counter(chk); flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--mor); color: #fff; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 13.5px; display: flex; align-items: center; justify-content: center; }
+.chk li:nth-child(3n+2)::before { background: var(--azu); } .chk li:nth-child(3n)::before { background: var(--ver); }
+.chk li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* Preguntas desplegables */
+.faq-d { margin: 0 0 0.55rem; background: #fff; border: 1px solid var(--border); border-radius: 14px; }
+.faq-d summary { cursor: pointer; list-style: none; padding: 0.85rem 1rem; font-family: 'Inter', sans-serif; font-weight: 800; font-size: 15.5px; color: var(--purple-dark); display: flex; justify-content: space-between; gap: 1rem; }
+.faq-d summary::-webkit-details-marker { display: none; }
+.faq-d summary::after { content: '+'; color: var(--purple); font-size: 20px; line-height: 1; }
+.faq-d[open] summary::after { content: '–'; }
+.faq-d p { padding: 0 1rem 0.9rem; margin: 0; font-size: 15px; line-height: 1.55; }
+@media (max-width: 680px) {
+  .tjs, .tjs.dos, .datos, .chk, .planes3 { grid-template-columns: 1fr; }
+  .sim2-fila { grid-template-columns: 1fr 1fr; gap: 0.35rem 0.6rem; }
+  .sim2-fila .barra { grid-column: 1 / -1; grid-row: 2; }
+  .sim2-fila .t strong { font-size: 15.5px; }
+  .bloque-mor { padding: 0.9rem 0.7rem 0.7rem; margin-left: -0.3rem; margin-right: -0.3rem; }
+  .cmp3 { font-size: 12.5px; } .cmp3 th, .cmp3 td { padding: 0.5rem 0.45rem; }
+  .chk li:last-child:nth-child(odd) { grid-column: auto; }
+  .sim-planes { grid-template-columns: 1fr; }
+  .br { grid-template-columns: 112px 1fr 46px; font-size: 12.5px; }
+  .formula { font-size: 15px; }
+  .ficha { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMzUgNDUgNDMwIDEwNSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8dGl0bGU+UGxhbmlBcHAgTG9nbyBBPC90aXRsZT4KICA8Y2lyY2xlIGN4PSI5MCIgY3k9IjEwMCIgcj0iNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUzNEFCNyIgc3Ryb2tlLXdpZHRoPSIyLjgiLz4KICA8cG9seWxpbmUgcG9pbnRzPSI1MiwxMDAgNjUsMTAwIDc0LDc3IDgzLDEyMyA5Miw4NSAxMDEsMTExIDEwOCwxMDAgMTI4LDEwMCIKICAgIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzUzNEFCNyIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjEyNyIgY3k9IjYxIiByPSIxNiIgZmlsbD0iIzFEOUU3NSIvPgogIDxyZWN0IHg9IjExOCIgeT0iNTQiIHdpZHRoPSIxOCIgaGVpZ2h0PSIxMiIgcng9IjEuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIvPgogIDxyZWN0IHg9IjExNSIgeT0iNjYiIHdpZHRoPSIyNCIgaGVpZ2h0PSIzIiByeD0iMSIgZmlsbD0iI2ZmZiIvPgogIDxsaW5lIHgxPSIxMjEiIHkxPSI1NyIgeDI9IjEzMyIgeTI9IjU3IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMSIgb3BhY2l0eT0iMC42Ii8+CiAgPGxpbmUgeDE9IjEyMSIgeTE9IjYwIiB4Mj0iMTI5IiB5Mj0iNjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIwLjYiLz4KICA8dGV4dCB4PSIxNTgiIHk9Ijg4IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzYiIGZvbnQtd2VpZ2h0PSI1MDAiIGxldHRlci1zcGFjaW5nPSItMC41Ij4KICAgIDx0c3BhbiBmaWxsPSIjMUQ5RTc1Ij5QbGFuaTwvdHNwYW4+PHRzcGFuIGZpbGw9IiM1MzRBQjciPkFwcDwvdHNwYW4+CiAgPC90ZXh0PgogIDx0ZXh0IHg9IjE1OCIgeT0iMTEzIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM4ODg3ODAiIGxldHRlci1zcGFjaW5nPSIxLjIiPkFTRVNPUsONQSBESUdJVEFMIFBBUkEgVFUgUExBTjwvdGV4dD4KICA8dGV4dCB4PSIxNTgiIHk9IjEzMiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMUQ5RTc1IiBsZXR0ZXItc3BhY2luZz0iMS4yIj5JU0FQUkUgKyBJQTwvdGV4dD4KPC9zdmc+" alt="Planiapp"/></a>
+  <div class="nav-carrusel" aria-hidden="true">
+    <div class="nav-tk">
+      <img src="/logos/mini/banmedica.png" alt="" width="85" height="22">
+      <img src="/logos/mini/colmena.png" alt="" width="95" height="20">
+      <img src="/logos/mini/consalud.png" alt="" width="76" height="25">
+      <img src="/logos/mini/cruz-blanca.png" alt="" width="96" height="20">
+      <img src="/logos/mini/esencial.png" alt="" width="94" height="20">
+      <img src="/logos/mini/nueva-masvida.png" alt="" width="80" height="24">
+      <img src="/logos/mini/vida-tres.png" alt="" width="100" height="19">
+      <img src="/logos/mini/banmedica.png" alt="" width="85" height="22">
+      <img src="/logos/mini/colmena.png" alt="" width="95" height="20">
+      <img src="/logos/mini/consalud.png" alt="" width="76" height="25">
+      <img src="/logos/mini/cruz-blanca.png" alt="" width="96" height="20">
+      <img src="/logos/mini/esencial.png" alt="" width="94" height="20">
+      <img src="/logos/mini/nueva-masvida.png" alt="" width="80" height="24">
+      <img src="/logos/mini/vida-tres.png" alt="" width="100" height="19">
+    </div>
+  </div>
+  <a class="nav-cta" href="/#opciones">Cotizar<span class="nav-cta-extra"> gratis</span></a>
+</nav>
+
+<div class="pagina sola">
+<article class="art">
+  <div class="miga"><a href="/">Inicio</a> › Cuánto cubren las Isapres</div>
+
+  <h1>¿Cuánto cubren las Isapres? Lo que dicen los datos de la Superintendencia</h1>
+  <p class="bajada">Cuánto pagan de verdad las Isapres de cada cuenta, por qué un plan es más barato que otro y un cálculo con planes reales para comprobarlo.</p>
+
+  <div class="en-corto">
+    <span class="en-corto-t">En corto <span>· Actualizado el <time datetime="2026-12-09">9 de diciembre de 2026</time></span></span>
+    <ul>
+      <li><strong>En 2025 las Isapres pagaron el 66,8%</strong> de lo que cobraron clínicas y médicos. El resto lo pagaron los afiliados como copago (<a href="https://www.superdesalud.gob.cl/app/uploads/2026/07/4-1-7_analisis-de-isapre-con-perspectiva-de-genero-2025_final-2.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','fuente_click',{pagina:'plan100',origen:'b_en_corto'})">Superintendencia de Salud</a>).</li>
+      <li><strong>En hospitalización cubrieron más que en lo ambulatorio:</strong> entre 71,9% y 74,5% de la cuenta, contra 58,3% y 61%.</li>
+      <li><strong>El promedio no dice cuánto cubre tu plan:</strong> eso depende de sus topes. Abajo lo compruebas con tres planes reales de precio parecido.</li>
+    </ul>
+  </div>
+
+  <img class="cabecera" src="img/cuanto-cubren-las-isapres.webp" alt="En 2025 las Isapres pagaron el 66,8% de lo que se les cobró: entre 71,9% y 74,5% en hospitalización y entre 58,3% y 61% en atención ambulatoria" width="1000" height="450" fetchpriority="high" decoding="async">
+
+  <h2 id="datos">Lo que dicen los datos de la Superintendencia (2025)</h2>
+  <div class="datos">
+    <div class="dato mor"><b>66,8%</b><span>de lo facturado lo pagaron las Isapres. El resto fue copago.</span></div>
+    <div class="dato nar"><b>92,3%</b><span>de los afiliados tiene un plan que ya no se vende. Solo el 7,7% está en uno vigente.</span></div>
+    <div class="dato azu"><b>10,1%</b><span>de la renta imponible se cotiza en promedio, no el 7%.</span></div>
+  </div>
+  <div class="barras">
+    <div class="barras-t">Cuánto pagó la Isapre de cada cuenta</div>
+    <div class="br h"><span>Hospitalario, hombres</span><span class="br-fondo"><span style="width:74.5%"></span></span><b>74,5%</b></div>
+    <div class="br h"><span>Hospitalario, mujeres</span><span class="br-fondo"><span style="width:71.9%"></span></span><b>71,9%</b></div>
+    <div class="br a"><span>Ambulatorio, hombres</span><span class="br-fondo"><span style="width:61.0%"></span></span><b>61,0%</b></div>
+    <div class="br a"><span>Ambulatorio, mujeres</span><span class="br-fondo"><span style="width:58.3%"></span></span><b>58,3%</b></div>
+  </div>
+  <p class="cita"><strong>Plan más barato, menos cobertura:</strong> el informe explica la menor cobertura de las mujeres por planes "por lo general más económicos".</p>
+  <a class="fuente" href="https://www.superdesalud.gob.cl/app/uploads/2026/07/4-1-7_analisis-de-isapre-con-perspectiva-de-genero-2025_final-2.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','fuente_click',{pagina:'plan100',origen:'datos'})">
+    <span class="fuente-i" aria-hidden="true">PDF</span>
+    <span><strong>Fuente oficial: Superintendencia de Salud</strong>Análisis estadístico del Sistema Isapre con perspectiva de género 2025, mayo de 2026 (páginas 4, 15 y 18). Ver el informe →</span>
+  </a>
+
+  <h2>Por qué un plan es más barato que otro</h2>
+  <div class="formula" aria-label="Precio del plan igual a precio base por factor por edad más GES">
+    <span class="ficha mor">Precio base</span> × <span class="ficha azu">Factor por edad</span> + <span class="ficha ver">GES</span> = <span class="ficha osc">Precio del plan</span>
+  </div>
+  <p>El factor por edad es igual en todas las Isapres (Tabla de Factores Única). <strong>La diferencia está en el precio base</strong>, y un plan más barato suele ahorrar en:</p>
+  <div class="tjs dos">
+    <div class="tj mor"><span class="tj-i" aria-hidden="true">↓</span><b>Topes más bajos</b><p>En día cama, honorarios y pabellón, donde están las cuentas grandes.</p></div>
+    <div class="tj azu"><span class="tj-i" aria-hidden="true">◎</span><b>Red preferente más chica</b><p>O sin las clínicas más caras. Fuera de la red se aplica la libre elección.</p></div>
+    <div class="tj ver"><span class="tj-i" aria-hidden="true">+</span><b>Menos cobertura ambulatoria</b><p>Consultas, exámenes, kinesiología o psicología con topes más bajos.</p></div>
+    <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>Urgencia y redes GES y CAEC</b><p>Sin copago fijo de urgencia en tu clínica, y GES y CAEC en prestadores que quizás no usas.</p></div>
+  </div>
+
+  <p>Por eso dos planes de precio parecido pueden cubrir muy distinto. Para saber cuánto cubre el tuyo hay que mirar sus topes, y eso es lo que hace la <a class="resalta" href="/calculadora-de-cobertura" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'plan100',origen:'cobertura_texto'})">calculadora de cobertura</a>.</p>
+
+  <h2 id="calculadora">Compruébalo: tres planes reales de precio parecido</h2>
+  <p>Tres planes para una persona de 30 años, en <strong>Clínica Indisa</strong> y <strong>Clínica Santa María</strong>, que están en la red preferente de los tres. Los datos salen de sus PDF y de los precios que publican las clínicas.</p>
+  <div class="planes3">
+    <div class="pl">
+      <img class="pl-logo" src="/logos/nueva-masvida.png" alt="Nueva Masvida" width="106" height="40" loading="lazy" decoding="async">
+      <span class="pl-nom">Pleno Salud · PS260913</span>
+      <span class="pl-precio">Para 30 años<b>2,71 UF al mes</b>unos $112.598</span>
+      <span class="pl-li"><b>Indisa:</b> red preferente, 80% sin tope</span>
+      <span class="pl-li"><b>Santa María:</b> red preferente, 60% sin tope</span>
+      <span class="pl-li"><b>Prótesis:</b> máximo 15 UF al año, aun en la red</span>
+      <a href="/planes/nueva-masvida-ps260913.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','plan_pdf',{pagina:'plan100',plan:'PS260913'})">Ver el plan en PDF →</a>
+    </div>
+    <div class="pl">
+      <img class="pl-logo" src="/logos/vida-tres.png" alt="Vida Tres" width="152" height="40" loading="lazy" decoding="async">
+      <span class="pl-nom">Vanguardia Plus Gold 56 · VPG260756</span>
+      <span class="pl-precio">Para 30 años<b>2,63 UF al mes</b>unos $109.196</span>
+      <span class="pl-li"><b>Indisa:</b> red preferente, 70% sin tope</span>
+      <span class="pl-li"><b>Santa María:</b> red preferente, 60% sin tope</span>
+      <span class="pl-li"><b>Prótesis:</b> sin tope en la red</span>
+      <a href="/planes/vida-tres-vpg260756.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','plan_pdf',{pagina:'plan100',plan:'VPG260756'})">Ver el plan en PDF →</a>
+    </div>
+    <div class="pl">
+      <img class="pl-logo" src="/logos/colmena.png" alt="Colmena" width="152" height="40" loading="lazy" decoding="async">
+      <span class="pl-nom">Elite 1264040 · EL1264040</span>
+      <span class="pl-precio">Para 30 años<b>2,80 UF al mes</b>unos $116.000</span>
+      <span class="pl-li"><b>Indisa:</b> red preferente, 50% sin tope</span>
+      <span class="pl-li"><b>Santa María:</b> red preferente, 40% sin tope</span>
+      <span class="pl-li"><b>Prótesis:</b> solo por libre elección: 40%, máximo 51 UF al año</span>
+      <a href="/planes/colmena-el1264040.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','plan_pdf',{pagina:'plan100',plan:'EL1264040'})">Ver el plan en PDF →</a>
+    </div>
+  </div>
+  <p class="nota-caso"><span class="nota-caso-i" aria-hidden="true">i</span><span><strong>Este análisis se puede hacer con cualquier clínica e Isapre.</strong> Aquí elegimos tres planes del mismo rango de precio para alguien que quiere atenderse en Indisa y en Santa María.</span></p>
+
+  <h3>Una cirugía con prótesis: estadía y prótesis en un solo cálculo</h3>
+  <p>Aquí es donde se separan los planes: muchos cubren bien la estadía, pero la prótesis casi nada. Elige la clínica, los días y el valor de la prótesis:</p>
+  <div class="sim2" id="sim">
+    <div class="sim2-cli" role="radiogroup" aria-label="Clínica">
+      <button type="button" role="radio" aria-checked="true" class="on" data-c="indisa"><img src="/logos/clinicas/indisa.webp" alt="Clínica Indisa" width="243" height="80"><small>Sector medio · en la red</small></button>
+      <button type="button" role="radio" aria-checked="false" data-c="santaMaria"><img src="/logos/clinicas/santa-maria.webp" alt="Clínica Santa María" width="206" height="80" class="logo-sm"><small>Sector alto · en la red</small></button>
+    </div>
+    <p class="sim2-dato" id="sim-dato"><b>Clínica Indisa</b> cobra <b>$554.215</b> por día (día cama individual estándar adulto, valor publicado por Indisa).</p>
+    <div class="sim-top"><b>Días hospitalizado</b><span class="sim-dias" id="sim-d">3 días</span></div>
+    <input type="range" id="sim-r" min="1" max="15" value="3" aria-label="Días hospitalizado">
+    <p class="sim-sub" id="sim-tot">Sin Isapre, 3 días de cama suman <b>$1.662.645</b>.</p>
+    <div class="sim-top"><b>Valor de la prótesis</b><span class="sim-dias" id="sim-pv">$2.000.000</span></div>
+    <input type="range" id="sim-p" min="500000" max="12000000" step="100000" value="2000000" aria-label="Valor de la prótesis">
+    <p class="sim-sub">Valores referenciales: el precio cambia según el tipo de prótesis, la marca y la clínica, y algunas cuestan todavía más.</p>
+    <div class="sim2-fila" data-p="nmv"><span class="n">Nueva Masvida<small>Día cama 80% sin tope · prótesis 80% hasta 15 UF al año</small></span><span class="barra"><span class="isa" style="width:53.3%"></span><span class="tu" style="width:46.7%"></span></span><span class="t">Pagas tú<strong>$1.710.209</strong><em>Estadía $332.529 · prótesis $1.377.680</em></span></div>
+    <div class="sim2-fila mejor" data-p="v3"><span class="n">Vida Tres<small>Día cama 70% sin tope · prótesis 70% sin tope</small></span><span class="barra"><span class="isa" style="width:70.0%"></span><span class="tu" style="width:30.0%"></span></span><span class="t">Pagas tú<strong>$1.098.794</strong><em>Estadía $498.794 · prótesis $600.000</em></span></div>
+    <div class="sim2-fila" data-p="col"><span class="n">Colmena<small>Día cama 50% sin tope · prótesis 40% por libre elección, hasta 51 UF al año</small></span><span class="barra"><span class="isa" style="width:44.5%"></span><span class="tu" style="width:55.5%"></span></span><span class="t">Pagas tú<strong>$2.031.323</strong><em>Estadía $831.323 · prótesis $1.200.000</em></span></div>
+    <div class="sim-ley"><span><i style="background:var(--mor)"></i>Paga la Isapre</span><span><i style="background:var(--nar)"></i>Pagas tú</span></div>
+  </div>
+  <p class="ahorro" id="sim-ahorro">Con <b>Vida Tres</b>, un plan de precio parecido (2,63 UF al mes contra 2,71 de Nueva Masvida), en esta cirugía pagas <strong>$611.415 menos</strong>.</p>
+  <p class="ej-nota">Estadía = día cama al precio que publica cada clínica. El valor de la prótesis depende del tipo (rodilla, cadera, placas y tornillos); como referencia, el <a href="https://www.vidatres.cl/wp-content/uploads/2025/12/VT-GES-12-2025.pdf" target="_blank" rel="noopener">arancel del GES</a> valora la cirugía completa de prótesis total de cadera en $7.774.370. En Colmena la prótesis va solo por libre elección: 40%, con tope de 5 veces arancel Colmena por prótesis y 51 UF al año; usamos el máximo anual. UF del 7 de diciembre de 2026 ($41.488).</p>
+  <div class="tjs dos">
+    <div class="tj ver"><span class="tj-i" aria-hidden="true">%</span><b>Sin tope pesa más que el porcentaje</b><p>Vida Tres cubre la prótesis al 70% sin tope. Desde una prótesis de unos $889.000, paga más que un plan al 80% con un máximo de 15 UF al año.</p></div>
+    <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>Preferente no es todo</b><p>Colmena Elite tiene Indisa y Santa María en su red, pero la prótesis va solo por libre elección: 40%, con un máximo de 51 UF al año.</p></div>
+  </div>
+
+  <a class="fuente puente" href="/calculadora-de-cobertura" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'plan100',origen:'cobertura_puente'})">
+    <span class="fuente-i" aria-hidden="true">UF</span>
+    <span><strong>Mira el análisis completo en la calculadora de cobertura</strong>Prótesis, quimioterapia, radioterapia y medicamentos en los tres planes, y la conclusión →</span>
+  </a>
+
+  <section class="faq">
+    <h2>Preguntas frecuentes</h2>
+    <details class="faq-d"><summary>¿Qué es la cobertura efectiva?</summary><p>Es la parte de lo que cobran clínicas y médicos que paga la Isapre. La Superintendencia la calcula como promedio de todos los afiliados, así que no dice cuánto cubre tu plan en particular.</p></details>
+    <details class="faq-d"><summary>¿El factor por edad es igual en todas las Isapres?</summary><p>Sí. Todas usan la misma Tabla de Factores Única, así que a igual edad el factor es el mismo. La diferencia de precio entre planes está en el precio base y en el GES de cada Isapre.</p></details>
+    <details class="faq-d"><summary>¿Por qué tanta gente está en planes que ya no se venden?</summary><p>Porque las Isapres renuevan su oferta y los planes antiguos dejan de venderse, pero siguen vigentes para quienes ya los tienen. Según la Superintendencia, el 92,3% de los afiliados está en un plan que ya no se comercializa.</p></details>
+  </section>
+
+  <div class="cierre" id="cierre">
+    <h2>No esperes a que te pase</h2>
+    <p>Completa el formulario y te asesoramos para elegir un buen plan: revisamos los topes en tu clínica y te mandamos alternativas de precio parecido. Sin RUT ni claves. Gratis.</p>
+    <a href="/#opciones" onclick="if(typeof gtag==='function')gtag('event','cotizar_isapre',{isapre:'Sin definir',origen:'cobertura_cierre'})">Completar el formulario →</a>
+    <p class="cierre-alt">¿Prefieres WhatsApp? <a href="https://wa.me/56966450103?text=Hola%2C%20le%C3%AD%20la%20gu%C3%ADa%20de%20cu%C3%A1nto%20cubren%20las%20Isapres%20de%20Planiapp%20y%20quiero%20revisar%20los%20topes%20de%20mi%20plan." target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','whatsapp_click',{origen:'cobertura_cierre'})">Escríbenos aquí</a> o <a href="/informe-planiapp" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'compara_plan',origen:'cobertura_cierre'})">pide el Informe Planiapp</a>.</p>
+  </div>
+
+  <section class="rel">
+    <h2>Artículos que te podrían interesar</h2>
+    <div class="rel-grid">
+    <a class="rel-c" href="/calculadora-de-cobertura" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'plan100',origen:'final'})">
+      <img src="img/calculadora-de-cobertura-card.webp" alt="" width="480" height="300" loading="lazy" decoding="async">
+      <span class="rel-tx"><span class="rel-t">Cobertura real de tu plan Isapre: ¿100% sin tope?</span><span class="rel-p">Tres planes reales de precio parecido, comparados en prótesis, quimioterapia y días de hospitalización.</span></span>
+    </a>
+    <a class="rel-c" href="/mejor-isapre" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'mejor_isapre',origen:'final'})">
+      <img src="img/mejor-isapre-card.webp" alt="" width="480" height="300" loading="lazy" decoding="async">
+      <span class="rel-tx"><span class="rel-t">¿Cuál es la mejor Isapre en 2026? Tabla comparativa</span><span class="rel-p">Las 7 Isapres abiertas comparadas: precios por edad, urgencias, reembolsos y reclamos.</span></span>
+    </a>
+    <a class="rel-c" href="/isapre-con-menos-reclamos" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'reclamos',origen:'final'})">
+      <img src="img/isapre-con-menos-reclamos-card.webp" alt="" width="480" height="300" loading="lazy" decoding="async">
+      <span class="rel-tx"><span class="rel-t">¿Qué Isapre tiene menos reclamos?</span><span class="rel-p">Reclamos por cada 1.000 cotizantes de las 7 Isapres abiertas, con datos de la Superintendencia de Salud.</span></span>
+    </a>
+    </div>
+  </section>
+
+  <p class="aviso">Datos de 2025 del <a href="https://www.superdesalud.gob.cl/app/uploads/2026/07/4-1-7_analisis-de-isapre-con-perspectiva-de-genero-2025_final-2.pdf" target="_blank" rel="noopener">Análisis estadístico del Sistema Isapre con perspectiva de género 2025</a> de la Superintendencia de Salud (mayo de 2026). Tabla de Factores Única: Circular IF/N°343 de 2019 y Ley N°21.674. Planes Nueva Masvida Pleno Salud, Vida Tres Vanguardia Plus Gold 56 y Colmena Elite 1264040: topes y porcentajes de sus PDF, precio base de noviembre de 2026 con factor 1,0 (25 a 34 años) y el GES 2026 de cada Isapre. Precios del día cama publicados por Clínica Indisa y Clínica Santa María, consultados el 7 de diciembre de 2026. La información es general: para tu caso, te recomendamos una asesoría.</p>
+</article>
+</div>
+<script>
+/* Simulador: cirugía con prótesis = estadía (día cama) + prótesis, en Indisa o Santa María (mismos datos que el generador) */
+(function () {
+  var D = {"UF":41488,"CLINICAS":{"indisa":{"nombre":"Clínica Indisa","precio":554215,"que":"día cama individual estándar adulto, valor publicado por Indisa"},"santaMaria":{"nombre":"Clínica Santa María","precio":608100,"que":"habitación médico quirúrgica, valor para paciente Isapre"}},"PLANES":[{"id":"nmv","isapre":"Nueva Masvida","precio30":2.71,"indisa":{"pct":0.8},"santaMaria":{"pct":0.6},"prot":{"indisa":{"pct":0.8,"tope":15,"txt":"80% hasta 15 UF al año"},"santaMaria":{"pct":0.6,"tope":15,"txt":"60% hasta 15 UF al año"}}},{"id":"v3","isapre":"Vida Tres","precio30":2.63,"indisa":{"pct":0.7},"santaMaria":{"pct":0.6},"prot":{"indisa":{"pct":0.7,"tope":null,"txt":"70% sin tope"},"santaMaria":{"pct":0.6,"tope":null,"txt":"60% sin tope"}}},{"id":"col","isapre":"Colmena","precio30":2.8,"indisa":{"pct":0.5},"santaMaria":{"pct":0.4},"prot":{"indisa":{"pct":0.4,"tope":51,"txt":"40% por libre elección, hasta 51 UF al año"},"santaMaria":{"pct":0.4,"tope":51,"txt":"40% por libre elección, hasta 51 UF al año"}}}]};
+  var r = document.getElementById('sim-r'), rp = document.getElementById('sim-p'); if (!r || !rp) return;
+  var cli = 'indisa', movio = false;
+  var fmt = function (n) { return '$' + Math.round(n).toLocaleString('es-CL'); };
+  var nombre = { indisa: 'Clínica Indisa', santaMaria: 'Clínica Santa María' };
+  var uf2 = function (n) { return n.toFixed(2).replace('.', ','); };
+  function tope(x) { return x.tope ? x.tope * D.UF : Infinity; }
+  function diaTu(p, c) { var precio = D.CLINICAS[c].precio; return precio - Math.min(precio * p[c].pct, tope(p[c])); }
+  function protTu(p, c, v) { return v - Math.min(v * p.prot[c].pct, tope(p.prot[c])); }
+  function txt(p, c) { var x = p[c]; return 'Día cama ' + Math.round(x.pct * 100) + '%' + (x.tope ? ' hasta ' + x.tope + ' UF' : ' sin tope') + ' · prótesis ' + p.prot[c].txt; }
+  function pinta() {
+    var d = +r.value, v = +rp.value, precio = D.CLINICAS[cli].precio;
+    document.getElementById('sim-d').textContent = d + (d === 1 ? ' día' : ' días');
+    document.getElementById('sim-pv').textContent = fmt(v);
+    document.getElementById('sim-tot').innerHTML = 'Sin Isapre, ' + d + (d === 1 ? ' día' : ' días') + ' de cama ' + (d === 1 ? 'cuesta' : 'suman') + ' <b>' + fmt(precio * d) + '</b>.';
+    document.getElementById('sim-dato').innerHTML = '<b>' + nombre[cli] + '</b> cobra <b>' + fmt(precio) + '</b> por día (' + D.CLINICAS[cli].que + ').';
+    var tot = precio * d + v;
+    var tus = D.PLANES.map(function (p) { return diaTu(p, cli) * d + protTu(p, cli, v); });
+    var menor = Math.min.apply(null, tus);
+    D.PLANES.forEach(function (p, k) {
+      var f = document.querySelector('.sim2-fila[data-p="' + p.id + '"]'); if (!f) return;
+      var tu = tus[k];
+      f.querySelector('.n small').textContent = txt(p, cli);
+      f.querySelector('.barra .isa').style.width = ((tot - tu) / tot * 100).toFixed(1) + '%';
+      f.querySelector('.barra .tu').style.width = (tu / tot * 100).toFixed(1) + '%';
+      f.querySelector('.t strong').textContent = fmt(tu);
+      f.querySelector('.t em').textContent = 'Estadía ' + fmt(diaTu(p, cli) * d) + ' · prótesis ' + fmt(protTu(p, cli, v));
+      f.classList.toggle('mejor', tu === menor);
+    });
+    // Ahorro con un plan de precio parecido frente a Nueva Masvida
+    var nmv = tus[0], k = tus[1] <= tus[2] ? 1 : 2, mejor = D.PLANES[k], dif = Math.round(nmv) - Math.round(tus[k]);
+    document.getElementById('sim-ahorro').innerHTML = dif > 0
+      ? 'Con <b>' + mejor.isapre + '</b>, un plan de precio parecido (' + uf2(mejor.precio30) + ' UF al mes contra ' + uf2(D.PLANES[0].precio30) + ' de Nueva Masvida), en esta cirugía pagas <strong>' + fmt(dif) + ' menos</strong>.'
+      : 'Con una prótesis de este valor, Nueva Masvida te deja pagar <strong>' + fmt(-dif) + ' menos</strong> que ' + mejor.isapre + '. Sube el valor de la prótesis y mira qué pasa.';
+  }
+  function uso() { if (!movio) { movio = true; if (typeof gtag === 'function') gtag('event', 'simulador_uso', { pagina: 'cobertura_super' }); } }
+  r.addEventListener('input', function () { pinta(); uso(); });
+  rp.addEventListener('input', function () { pinta(); uso(); });
+  document.querySelectorAll('.sim2-cli button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      cli = b.getAttribute('data-c');
+      document.querySelectorAll('.sim2-cli button').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on ? 'true' : 'false'); });
+      pinta(); uso();
+    });
+  });
+})();
+/* Hasta dónde lee la gente: un evento por sección, la primera vez que aparece en pantalla */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var visto = {};
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting || visto[e.target.id]) return;
+      visto[e.target.id] = true; io.unobserve(e.target);
+      if (typeof gtag === 'function') gtag('event', 'seccion_vista', { pagina: 'cobertura_super', seccion: e.target.id });
+    });
+  }, { threshold: 0.5 });
+  ['datos','calculadora','cierre'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>
+
+<footer>
+  <div style="line-height:1.9;margin-bottom:0.35rem"><strong>Sucursales virtuales:</strong> <a href="https://login.isaprebanmedica.cl/login" target="_blank" rel="noopener nofollow">Banmédica</a> · <a href="https://www.colmena.cl/afiliados/#/login/" target="_blank" rel="noopener nofollow">Colmena</a> · <a href="https://clientes.consalud.cl/#/login" target="_blank" rel="noopener nofollow">Consalud</a> · <a href="https://sitio.cruzblanca.cl/MICRUZBLANCA/login.aspx" target="_blank" rel="noopener nofollow">Cruz Blanca</a> · <a href="https://sucursalvirtual.somosesencial.cl/" target="_blank" rel="noopener nofollow">Esencial</a> · <a href="https://sv.nuevamasvida.cl/" target="_blank" rel="noopener nofollow">Nueva Masvida</a> · <a href="https://login.isaprevidatres.cl/login" target="_blank" rel="noopener nofollow">Vida Tres</a></div>
+  <div style="line-height:1.9;margin-bottom:0.85rem"><strong>Superintendencia de Salud:</strong> <a href="https://www.superdesalud.gob.cl/" target="_blank" rel="noopener">Sitio oficial</a> · <a href="https://reclamos.superdesalud.gob.cl/" target="_blank" rel="noopener">Ingresar un reclamo</a> · <a href="https://www.superdesalud.gob.cl/orientacion-en-salud/" target="_blank" rel="noopener">Orientación en salud</a></div>
+  <a href="/">Planiapp</a> · Asesoría en Isapres · Agente inscrito en la Superintendencia de Salud
+</footer>
+
+</body>
+</html>
