@@ -380,6 +380,7 @@ div.calc-cta a:hover { background:#0F6E56; color:#fff; }
 .sim2-cli button img.logo-sm { height: 38px; margin-top: -4px; margin-bottom: 0.15rem; }
 .sim2-cli button.on { background: #fff; color: var(--purple-dark); box-shadow: 0 2px 8px rgba(38,33,92,0.15); }
 .sim2 input[type=range] { width: 100%; accent-color: var(--purple); margin: 0.2rem 0 0.6rem; height: 28px; }
+.sim2 .sim-top { flex-wrap: nowrap; } .sim2 .sim-top b { line-height: 1.2; } .sim2 .sim-top .sim-dias { white-space: nowrap; }
 .sim-sub { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; margin: -0.45rem 0 0.9rem; }
 .sim-sub b { color: var(--purple-dark); }
 .sim2-dato { font-size: 13.5px; color: var(--text-muted); margin: 0 0 0.6rem; }
@@ -564,8 +565,8 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
   </div>
   <p class="nota-caso"><span class="nota-caso-i" aria-hidden="true">i</span><span><strong>Este análisis se puede hacer con cualquier clínica e Isapre.</strong> Aquí elegimos tres planes del mismo rango de precio para alguien que quiere atenderse en Indisa y en Santa María.</span></p>
 
-  <h3>Una cirugía con prótesis: estadía y prótesis en un solo cálculo</h3>
-  <p>Aquí es donde se separan los planes: muchos cubren bien la estadía, pero la prótesis casi nada. Elige la clínica, los días y el valor de la prótesis:</p>
+  <h3>Una cirugía con prótesis: toda la cuenta en un solo cálculo</h3>
+  <p>Aquí es donde se separan los planes: muchos cubren bien la estadía, pero la prótesis casi nada. Elige la clínica, los días y lo que cuestan la prótesis, los medicamentos y los insumos:</p>
   <div class="sim2" id="sim">
     <div class="sim2-cli" role="radiogroup" aria-label="Clínica">
       <button type="button" role="radio" aria-checked="true" class="on" data-c="indisa"><img src="/logos/clinicas/indisa.webp" alt="Clínica Indisa" width="243" height="80"><small>Sector medio · en la red</small></button>
@@ -578,13 +579,18 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
     <div class="sim-top"><b>Valor de la prótesis</b><span class="sim-dias" id="sim-pv">$2.000.000</span></div>
     <input type="range" id="sim-p" min="500000" max="12000000" step="100000" value="2000000" aria-label="Valor de la prótesis">
     <p class="sim-sub">Valores referenciales: el precio cambia según el tipo de prótesis, la marca y la clínica, y algunas cuestan todavía más.</p>
-    <div class="sim2-fila" data-p="nmv"><span class="n">Nueva Masvida<small>Día cama 80% sin tope · prótesis 80% hasta 15 UF al año</small></span><span class="barra"><span class="isa" style="width:53.3%"></span><span class="tu" style="width:46.7%"></span></span><span class="t">Pagas tú<strong>$1.710.209</strong><em>Estadía $332.529 · prótesis $1.377.680</em></span></div>
-    <div class="sim2-fila mejor" data-p="v3"><span class="n">Vida Tres<small>Día cama 70% sin tope · prótesis 70% sin tope</small></span><span class="barra"><span class="isa" style="width:70.0%"></span><span class="tu" style="width:30.0%"></span></span><span class="t">Pagas tú<strong>$1.098.794</strong><em>Estadía $498.794 · prótesis $600.000</em></span></div>
-    <div class="sim2-fila" data-p="col"><span class="n">Colmena<small>Día cama 50% sin tope · prótesis 40% por libre elección, hasta 51 UF al año</small></span><span class="barra"><span class="isa" style="width:44.5%"></span><span class="tu" style="width:55.5%"></span></span><span class="t">Pagas tú<strong>$2.031.323</strong><em>Estadía $831.323 · prótesis $1.200.000</em></span></div>
+    <div class="sim-top"><b>Medicamentos</b><span class="sim-dias" id="sim-mv">$1.000.000</span></div>
+    <input type="range" id="sim-m" min="0" max="50000000" step="100000" value="1000000" aria-label="Medicamentos">
+    <div class="sim-top"><b>Materiales e insumos clínicos</b><span class="sim-dias" id="sim-iv">$1.000.000</span></div>
+    <input type="range" id="sim-i" min="0" max="50000000" step="100000" value="1000000" aria-label="Materiales e insumos clínicos">
+    <p class="sim-sub">Los valores son aproximados a los de una cuenta clínica real. Sobre ellos se aplican la cobertura y los topes de cada plan.</p>
+    <div class="sim2-fila" data-p="nmv"><span class="n">Nueva Masvida<small>Día cama 80% sin tope · prótesis 80% hasta 15 UF al año · medicamentos hasta 240 UF e insumos hasta 220 UF al año</small></span><span class="barra"><span class="isa" style="width:62.7%"></span><span class="tu" style="width:37.3%"></span></span><span class="t">Pagas tú<strong>$2.110.209</strong><em>Estadía $332.529 · prótesis $1.377.680 · medicamentos e insumos $400.000</em></span></div>
+    <div class="sim2-fila mejor" data-p="v3"><span class="n">Vida Tres<small>Día cama 70% sin tope · prótesis 70% sin tope · medicamentos e insumos hasta 800 UF al año cada uno</small></span><span class="barra"><span class="isa" style="width:70.0%"></span><span class="tu" style="width:30.0%"></span></span><span class="t">Pagas tú<strong>$1.698.794</strong><em>Estadía $498.794 · prótesis $600.000 · medicamentos e insumos $600.000</em></span></div>
+    <div class="sim2-fila" data-p="col"><span class="n">Colmena<small>Día cama 50% sin tope · prótesis 40% por libre elección, hasta 51 UF al año · medicamentos e insumos hasta 800 UF al año cada uno</small></span><span class="barra"><span class="isa" style="width:46.5%"></span><span class="tu" style="width:53.5%"></span></span><span class="t">Pagas tú<strong>$3.031.323</strong><em>Estadía $831.323 · prótesis $1.200.000 · medicamentos e insumos $1.000.000</em></span></div>
     <div class="sim-ley"><span><i style="background:var(--mor)"></i>Paga la Isapre</span><span><i style="background:var(--nar)"></i>Pagas tú</span></div>
   </div>
-  <p class="ahorro" id="sim-ahorro">Con <b>Vida Tres</b>, un plan de precio parecido (2,63 UF al mes contra 2,71 de Nueva Masvida), en esta cirugía pagas <strong>$611.415 menos</strong>.</p>
-  <p class="ej-nota">Estadía = día cama al precio que publica cada clínica. El valor de la prótesis depende del tipo (rodilla, cadera, placas y tornillos); como referencia, el <a href="https://www.vidatres.cl/wp-content/uploads/2025/12/VT-GES-12-2025.pdf" target="_blank" rel="noopener">arancel del GES</a> valora la cirugía completa de prótesis total de cadera en $7.774.370. En Colmena la prótesis va solo por libre elección: 40%, con tope de 5 veces arancel Colmena por prótesis y 51 UF al año; usamos el máximo anual. UF del 7 de diciembre de 2026 ($41.488).</p>
+  <p class="ahorro" id="sim-ahorro">Con <b>Vida Tres</b>, un plan de precio parecido (2,63 UF al mes contra 2,71 de Nueva Masvida), en esta cirugía pagas <strong>$411.415 menos</strong>.</p>
+  <p class="ej-nota">Estadía = día cama al precio que publica cada clínica. El valor de la prótesis depende del tipo (rodilla, cadera, placas y tornillos); como referencia, el <a href="https://www.vidatres.cl/wp-content/uploads/2025/12/VT-GES-12-2025.pdf" target="_blank" rel="noopener">arancel del GES</a> valora la cirugía completa de prótesis total de cadera en $7.774.370. En Colmena la prótesis va solo por libre elección: 40%, con tope de 5 veces arancel Colmena por prótesis y 51 UF al año; usamos el máximo anual. Medicamentos y materiales llevan el porcentaje de hospitalización de cada clínica, con un máximo al año de 240 y 220 UF en Nueva Masvida, y de 800 UF cada uno en Vida Tres y Colmena. UF del 7 de diciembre de 2026 ($41.488).</p>
   <div class="tjs dos">
     <div class="tj ver"><span class="tj-i" aria-hidden="true">%</span><b>Sin tope pesa más que el porcentaje</b><p>Vida Tres cubre la prótesis al 70% sin tope. Desde una prótesis de unos $889.000, paga más que un plan al 80% con un máximo de 15 UF al año.</p></div>
     <div class="tj nar"><span class="tj-i" aria-hidden="true">!</span><b>Preferente no es todo</b><p>Colmena Elite tiene Indisa y Santa María en su red, pero la prótesis va solo por libre elección: 40%, con un máximo de 51 UF al año.</p></div>
@@ -617,7 +623,7 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
   <p>Al final, muchas Isapres y asesores se enfocan en que pagues menos al mes o en que te "mejoran las coberturas". Pero si no te asesoras bien, <strong>puedes perder en vez de ganar</strong>: por una diferencia mínima de precio, puedes ganar o perder mucha cobertura.</p>
   <div class="datos">
     <div class="dato mor"><b>$3.402</b><span>al mes es la diferencia de precio entre estos tres planes, para más o para menos.</span></div>
-    <div class="dato nar"><b>$611.415</b><span>menos pagas en una cirugía con una prótesis de $2.000.000 en Indisa, con el plan sin tope.</span></div>
+    <div class="dato nar"><b>$411.415</b><span>menos pagas con el plan de prótesis sin tope, en la cirugía del cálculo de arriba tal como parte.</span></div>
     <div class="dato azu"><b>700 UF</b><span>de diferencia en el máximo anual de quimioterapia: unos $29.041.600.</span></div>
   </div>
   <p class="cita"><strong>Antes de cambiarte por unos pesos menos al mes,</strong> o de aceptar que te "mejoran la cobertura", revisa hasta dónde llega cada plan en lo que de verdad cuesta: hospitalización, prótesis y tratamientos de alto costo.</p>
@@ -679,10 +685,10 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
 </article>
 </div>
 <script>
-/* Simulador: cirugía con prótesis = estadía (día cama) + prótesis, en Indisa o Santa María (mismos datos que el generador) */
+/* Simulador: cirugía con prótesis = estadía (día cama) + prótesis + medicamentos + materiales e insumos, en Indisa o Santa María (mismos datos que el generador) */
 (function () {
-  var D = {"UF":41488,"CLINICAS":{"indisa":{"nombre":"Clínica Indisa","precio":554215,"que":"día cama individual estándar adulto, valor publicado por Indisa"},"santaMaria":{"nombre":"Clínica Santa María","precio":608100,"que":"habitación médico quirúrgica, valor para paciente Isapre"}},"PLANES":[{"id":"nmv","isapre":"Nueva Masvida","precio30":2.71,"indisa":{"pct":0.8},"santaMaria":{"pct":0.6},"prot":{"indisa":{"pct":0.8,"tope":15,"txt":"80% hasta 15 UF al año"},"santaMaria":{"pct":0.6,"tope":15,"txt":"60% hasta 15 UF al año"}}},{"id":"v3","isapre":"Vida Tres","precio30":2.63,"indisa":{"pct":0.7},"santaMaria":{"pct":0.6},"prot":{"indisa":{"pct":0.7,"tope":null,"txt":"70% sin tope"},"santaMaria":{"pct":0.6,"tope":null,"txt":"60% sin tope"}}},{"id":"col","isapre":"Colmena","precio30":2.8,"indisa":{"pct":0.5},"santaMaria":{"pct":0.4},"prot":{"indisa":{"pct":0.4,"tope":51,"txt":"40% por libre elección, hasta 51 UF al año"},"santaMaria":{"pct":0.4,"tope":51,"txt":"40% por libre elección, hasta 51 UF al año"}}}]};
-  var r = document.getElementById('sim-r'), rp = document.getElementById('sim-p'); if (!r || !rp) return;
+  var D = {"UF":41488,"CLINICAS":{"indisa":{"nombre":"Clínica Indisa","precio":554215,"que":"día cama individual estándar adulto, valor publicado por Indisa"},"santaMaria":{"nombre":"Clínica Santa María","precio":608100,"que":"habitación médico quirúrgica, valor para paciente Isapre"}},"PLANES":[{"id":"nmv","isapre":"Nueva Masvida","precio30":2.71,"indisa":{"pct":0.8},"santaMaria":{"pct":0.6},"prot":{"indisa":{"pct":0.8,"tope":15,"txt":"80% hasta 15 UF al año"},"santaMaria":{"pct":0.6,"tope":15,"txt":"60% hasta 15 UF al año"}},"med":240,"mat":220},{"id":"v3","isapre":"Vida Tres","precio30":2.63,"indisa":{"pct":0.7},"santaMaria":{"pct":0.6},"prot":{"indisa":{"pct":0.7,"tope":null,"txt":"70% sin tope"},"santaMaria":{"pct":0.6,"tope":null,"txt":"60% sin tope"}},"med":800,"mat":800},{"id":"col","isapre":"Colmena","precio30":2.8,"indisa":{"pct":0.5},"santaMaria":{"pct":0.4},"prot":{"indisa":{"pct":0.4,"tope":51,"txt":"40% por libre elección, hasta 51 UF al año"},"santaMaria":{"pct":0.4,"tope":51,"txt":"40% por libre elección, hasta 51 UF al año"}},"med":800,"mat":800}]};
+  var r = document.getElementById('sim-r'), rp = document.getElementById('sim-p'), rm = document.getElementById('sim-m'), ri = document.getElementById('sim-i'); if (!r || !rp || !rm || !ri) return;
   var cli = 'indisa', movio = false;
   var fmt = function (n) { return '$' + Math.round(n).toLocaleString('es-CL'); };
   var nombre = { indisa: 'Clínica Indisa', santaMaria: 'Clínica Santa María' };
@@ -690,15 +696,20 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
   function tope(x) { return x.tope ? x.tope * D.UF : Infinity; }
   function diaTu(p, c) { var precio = D.CLINICAS[c].precio; return precio - Math.min(precio * p[c].pct, tope(p[c])); }
   function protTu(p, c, v) { return v - Math.min(v * p.prot[c].pct, tope(p.prot[c])); }
-  function txt(p, c) { var x = p[c]; return 'Día cama ' + Math.round(x.pct * 100) + '%' + (x.tope ? ' hasta ' + x.tope + ' UF' : ' sin tope') + ' · prótesis ' + p.prot[c].txt; }
+  function hosp(p, c, v, t) { return v - Math.min(v * p[c].pct, t * D.UF); }
+  function medTu(p, c, m, ins) { return hosp(p, c, m, p.med) + hosp(p, c, ins, p.mat); }
+  function topes(p) { return p.med === p.mat ? 'medicamentos e insumos hasta ' + p.med + ' UF al año cada uno' : 'medicamentos hasta ' + p.med + ' UF e insumos hasta ' + p.mat + ' UF al año'; }
+  function txt(p, c) { var x = p[c]; return 'Día cama ' + Math.round(x.pct * 100) + '%' + (x.tope ? ' hasta ' + x.tope + ' UF' : ' sin tope') + ' · prótesis ' + p.prot[c].txt + ' · ' + topes(p); }
   function pinta() {
-    var d = +r.value, v = +rp.value, precio = D.CLINICAS[cli].precio;
+    var d = +r.value, v = +rp.value, m = +rm.value, ins = +ri.value, precio = D.CLINICAS[cli].precio;
     document.getElementById('sim-d').textContent = d + (d === 1 ? ' día' : ' días');
     document.getElementById('sim-pv').textContent = fmt(v);
+    document.getElementById('sim-mv').textContent = fmt(m);
+    document.getElementById('sim-iv').textContent = fmt(ins);
     document.getElementById('sim-tot').innerHTML = 'Sin Isapre, ' + d + (d === 1 ? ' día' : ' días') + ' de cama ' + (d === 1 ? 'cuesta' : 'suman') + ' <b>' + fmt(precio * d) + '</b>.';
     document.getElementById('sim-dato').innerHTML = '<b>' + nombre[cli] + '</b> cobra <b>' + fmt(precio) + '</b> por día (' + D.CLINICAS[cli].que + ').';
-    var tot = precio * d + v;
-    var tus = D.PLANES.map(function (p) { return diaTu(p, cli) * d + protTu(p, cli, v); });
+    var tot = precio * d + v + m + ins;
+    var tus = D.PLANES.map(function (p) { return diaTu(p, cli) * d + protTu(p, cli, v) + medTu(p, cli, m, ins); });
     var menor = Math.min.apply(null, tus);
     D.PLANES.forEach(function (p, k) {
       var f = document.querySelector('.sim2-fila[data-p="' + p.id + '"]'); if (!f) return;
@@ -707,18 +718,18 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
       f.querySelector('.barra .isa').style.width = ((tot - tu) / tot * 100).toFixed(1) + '%';
       f.querySelector('.barra .tu').style.width = (tu / tot * 100).toFixed(1) + '%';
       f.querySelector('.t strong').textContent = fmt(tu);
-      f.querySelector('.t em').textContent = 'Estadía ' + fmt(diaTu(p, cli) * d) + ' · prótesis ' + fmt(protTu(p, cli, v));
+      f.querySelector('.t em').textContent = 'Estadía ' + fmt(diaTu(p, cli) * d) + ' · prótesis ' + fmt(protTu(p, cli, v)) + ' · medicamentos e insumos ' + fmt(medTu(p, cli, m, ins));
       f.classList.toggle('mejor', tu === menor);
     });
     // Ahorro con un plan de precio parecido frente a Nueva Masvida
     var nmv = tus[0], k = tus[1] <= tus[2] ? 1 : 2, mejor = D.PLANES[k], dif = Math.round(nmv) - Math.round(tus[k]);
     document.getElementById('sim-ahorro').innerHTML = dif > 0
       ? 'Con <b>' + mejor.isapre + '</b>, un plan de precio parecido (' + uf2(mejor.precio30) + ' UF al mes contra ' + uf2(D.PLANES[0].precio30) + ' de Nueva Masvida), en esta cirugía pagas <strong>' + fmt(dif) + ' menos</strong>.'
-      : 'Con una prótesis de este valor, Nueva Masvida te deja pagar <strong>' + fmt(-dif) + ' menos</strong> que ' + mejor.isapre + '. Sube el valor de la prótesis y mira qué pasa.';
+      : 'Con estos valores, Nueva Masvida te deja pagar <strong>' + fmt(-dif) + ' menos</strong> que ' + mejor.isapre + '. Sube la prótesis o los medicamentos y mira qué pasa.';
   }
   function uso() { if (!movio) { movio = true; if (typeof gtag === 'function') gtag('event', 'simulador_uso', { pagina: 'plan100' }); } }
   r.addEventListener('input', function () { pinta(); uso(); });
-  rp.addEventListener('input', function () { pinta(); uso(); });
+  [rp, rm, ri].forEach(function (x) { x.addEventListener('input', function () { pinta(); uso(); }); });
   document.querySelectorAll('.sim2-cli button').forEach(function (b) {
     b.addEventListener('click', function () {
       cli = b.getAttribute('data-c');
