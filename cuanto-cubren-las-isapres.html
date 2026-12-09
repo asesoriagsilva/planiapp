@@ -431,6 +431,27 @@ a.fuente.puente { background: var(--mor-c); border-color: #DCD8FA; }
 a.fuente.puente:hover { border-color: var(--mor); }
 a.fuente.puente .fuente-i { background: var(--mor); font-size: 17px; }
 a.fuente.puente strong { color: #3C3489; }
+/* Recuadro grande hacia /cuanto-cubren-las-isapres, con el logo de la Superintendencia como fuente */
+a.super-card { display: grid; grid-template-columns: 220px 1fr; gap: 1.4rem; align-items: center; background: var(--mor-c); border: 1.5px solid #DCD8FA; border-radius: 20px; padding: 1.5rem 1.6rem; margin: 1.8rem 0 1.6rem; text-decoration: none; color: inherit; box-shadow: 0 18px 36px -30px rgba(38,33,92,.6); transition: border-color .2s, transform .2s; }
+a.super-card:hover { border-color: var(--mor); transform: translateY(-2px); }
+.super-logo { background: #fff; border: 1px solid #E6E3FA; border-radius: 16px; padding: 1.1rem 1rem 0.8rem; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.super-logo img { width: 100%; max-width: 180px; height: auto; }
+.super-logo small { font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.super-tx { display: flex; flex-direction: column; gap: 0.55rem; }
+.super-tx strong { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 22px; line-height: 1.2; color: #3C3489; }
+.super-num { display: flex; align-items: center; gap: 0.7rem; }
+.super-num b { font-family: 'Inter', sans-serif; font-weight: 900; font-size: 38px; line-height: 1; color: var(--mor); letter-spacing: -0.03em; }
+.super-num span { font-size: 15px; font-weight: 700; color: var(--purple-dark); line-height: 1.35; }
+.super-p { font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+.super-btn { align-self: flex-start; background: var(--mor); color: #fff; font-weight: 700; font-size: 15px; border-radius: 999px; padding: 0.6rem 1.15rem; margin-top: 0.2rem; }
+@media (max-width: 640px) {
+  a.super-card { grid-template-columns: 1fr; padding: 1.2rem 1.1rem; gap: 1rem; }
+  .super-logo { padding: 0.9rem 0.8rem 0.7rem; }
+  .super-logo img { max-width: 160px; }
+  .super-tx strong { font-size: 20px; }
+  .super-num b { font-size: 34px; }
+  .super-btn { align-self: stretch; text-align: center; }
+}
 .bloque-mor { background: var(--mor-c); border: 1px solid #DCD8FA; border-radius: 18px; padding: 1.1rem 1.2rem 0.9rem; margin: 1.6rem 0 1rem; }
 .bloque-mor > h3 { margin-top: 0; }
 .bloque-mor > p { margin-bottom: 0.2rem; }
