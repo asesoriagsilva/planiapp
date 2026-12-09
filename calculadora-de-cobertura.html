@@ -380,6 +380,15 @@ div.calc-cta a:hover { background:#0F6E56; color:#fff; }
 .sim2-cli button img.logo-sm { height: 38px; margin-top: -4px; margin-bottom: 0.15rem; }
 .sim2-cli button.on { background: #fff; color: var(--purple-dark); box-shadow: 0 2px 8px rgba(38,33,92,0.15); }
 .sim2 input[type=range] { width: 100%; accent-color: var(--purple); margin: 0.2rem 0 0.6rem; height: 28px; }
+.sim-cuenta { background: #F7F6FD; border: 1px solid #E6E3FA; border-radius: 12px; padding: 0.7rem 0.9rem 0.6rem; margin: 0.3rem 0 0.9rem; }
+.sim-cuenta-t { display: block; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--purple); margin-bottom: 0.35rem; }
+.sim-cuenta-f { display: flex; justify-content: space-between; gap: 0.8rem; font-size: 14px; color: var(--text); padding: 0.12rem 0; }
+.sim-cuenta-f b { font-family: 'Inter', sans-serif; font-weight: 800; color: var(--purple-dark); white-space: nowrap; }
+.sim-cuenta-f.tot { border-top: 1px solid #DCD8FA; margin-top: 0.3rem; padding-top: 0.4rem; font-weight: 800; color: var(--purple-dark); font-size: 15px; }
+.sim-cuenta-f.tot b { font-size: 18px; color: var(--purple); }
+.sim-cuenta-n { font-size: 12px; color: var(--text-muted); line-height: 1.4; margin: 0.45rem 0 0; }
+.sim-grande { font-size: 14px; line-height: 1.45; color: var(--text); margin: 0 0 0.3rem; }
+.sim-grande strong { color: var(--purple-dark); }
 .sim2 .sim-top { flex-wrap: nowrap; } .sim2 .sim-top b { line-height: 1.2; } .sim2 .sim-top .sim-dias { white-space: nowrap; }
 .sim-sub { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; margin: -0.45rem 0 0.9rem; }
 .sim-sub b { color: var(--purple-dark); }
@@ -584,12 +593,26 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
     <div class="sim-top"><b>Materiales e insumos clínicos</b><span class="sim-dias" id="sim-iv">$1.000.000</span></div>
     <input type="range" id="sim-i" min="0" max="50000000" step="100000" value="1000000" aria-label="Materiales e insumos clínicos">
     <p class="sim-sub">Los valores son aproximados a los de una cuenta clínica real. Sobre ellos se aplican la cobertura y los topes de cada plan.</p>
+    <div class="sim-cuenta">
+      <span class="sim-cuenta-t">Valor de la cuenta</span>
+      <div class="sim-cuenta-f"><span id="sc-ed">Estadía (3 días)</span><b id="sc-e">$1.662.645</b></div>
+      <div class="sim-cuenta-f"><span>Prótesis</span><b id="sc-p">$2.000.000</b></div>
+      <div class="sim-cuenta-f"><span>Medicamentos</span><b id="sc-m">$1.000.000</b></div>
+      <div class="sim-cuenta-f"><span>Materiales e insumos clínicos</span><b id="sc-i">$1.000.000</b></div>
+      <div class="sim-cuenta-f tot"><span>Total de la cuenta</span><b id="sc-t">$5.662.645</b></div>
+      <p class="sim-cuenta-n">No incluye honorarios médicos, interconsultas ni procedimientos sin código Fonasa, que en una cuenta real se suman a este total.</p>
+    </div>
+    <p class="sim-grande"><strong>Cuando llegan las cuentas grandes es cuando se ve cómo cubre cada Isapre.</strong> Esto pagarías tú con cada plan:</p>
     <div class="sim2-fila" data-p="nmv"><span class="n">Nueva Masvida<small>Día cama 80% sin tope · prótesis 80% hasta 15 UF al año · medicamentos hasta 240 UF e insumos hasta 220 UF al año</small></span><span class="barra"><span class="isa" style="width:62.7%"></span><span class="tu" style="width:37.3%"></span></span><span class="t">Pagas tú<strong>$2.110.209</strong><em>Estadía $332.529 · prótesis $1.377.680 · medicamentos e insumos $400.000</em></span></div>
     <div class="sim2-fila mejor" data-p="v3"><span class="n">Vida Tres<small>Día cama 70% sin tope · prótesis 70% sin tope · medicamentos e insumos hasta 800 UF al año cada uno</small></span><span class="barra"><span class="isa" style="width:70.0%"></span><span class="tu" style="width:30.0%"></span></span><span class="t">Pagas tú<strong>$1.698.794</strong><em>Estadía $498.794 · prótesis $600.000 · medicamentos e insumos $600.000</em></span></div>
     <div class="sim2-fila" data-p="col"><span class="n">Colmena<small>Día cama 50% sin tope · prótesis 40% por libre elección, hasta 51 UF al año · medicamentos e insumos hasta 800 UF al año cada uno</small></span><span class="barra"><span class="isa" style="width:46.5%"></span><span class="tu" style="width:53.5%"></span></span><span class="t">Pagas tú<strong>$3.031.323</strong><em>Estadía $831.323 · prótesis $1.200.000 · medicamentos e insumos $1.000.000</em></span></div>
     <div class="sim-ley"><span><i style="background:var(--mor)"></i>Paga la Isapre</span><span><i style="background:var(--nar)"></i>Pagas tú</span></div>
   </div>
   <p class="ahorro" id="sim-ahorro">Con <b>Vida Tres</b>, un plan de precio parecido (2,63 UF al mes contra 2,71 de Nueva Masvida), en esta cirugía pagas <strong>$411.415 menos</strong>.</p>
+  <a class="fuente puente" href="/isapre-con-menos-reclamos" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'reclamos',origen:'calculo'})">
+    <span class="fuente-i" aria-hidden="true">!</span>
+    <span><strong>Por esto mismo, mira los reclamos y las desafiliaciones</strong>Las diferencias entre planes aparecen en las cuentas grandes, y ahí se ve la relación con los reclamos que recibe cada Isapre y con cuánta gente se va. Mira los datos de las 7 Isapres →</span>
+  </a>
   <p class="ej-nota">Estadía = día cama al precio que publica cada clínica. El valor de la prótesis depende del tipo (rodilla, cadera, placas y tornillos); como referencia, el <a href="https://www.vidatres.cl/wp-content/uploads/2025/12/VT-GES-12-2025.pdf" target="_blank" rel="noopener">arancel del GES</a> valora la cirugía completa de prótesis total de cadera en $7.774.370. En Colmena la prótesis va solo por libre elección: 40%, con tope de 5 veces arancel Colmena por prótesis y 51 UF al año; usamos el máximo anual. Medicamentos y materiales llevan el porcentaje de hospitalización de cada clínica, con un máximo al año de 240 y 220 UF en Nueva Masvida, y de 800 UF cada uno en Vida Tres y Colmena. UF del 7 de diciembre de 2026 ($41.488).</p>
   <div class="tjs dos">
     <div class="tj ver"><span class="tj-i" aria-hidden="true">%</span><b>Sin tope pesa más que el porcentaje</b><p>Vida Tres cubre la prótesis al 70% sin tope. Desde una prótesis de unos $889.000, paga más que un plan al 80% con un máximo de 15 UF al año.</p></div>
@@ -706,6 +729,12 @@ a.fuente > span:last-child { font-size: 13.5px; color: var(--text-muted); line-h
     document.getElementById('sim-pv').textContent = fmt(v);
     document.getElementById('sim-mv').textContent = fmt(m);
     document.getElementById('sim-iv').textContent = fmt(ins);
+    document.getElementById('sc-ed').textContent = 'Estadía (' + d + (d === 1 ? ' día' : ' días') + ')';
+    document.getElementById('sc-e').textContent = fmt(precio * d);
+    document.getElementById('sc-p').textContent = fmt(v);
+    document.getElementById('sc-m').textContent = fmt(m);
+    document.getElementById('sc-i').textContent = fmt(ins);
+    document.getElementById('sc-t').textContent = fmt(precio * d + v + m + ins);
     document.getElementById('sim-tot').innerHTML = 'Sin Isapre, ' + d + (d === 1 ? ' día' : ' días') + ' de cama ' + (d === 1 ? 'cuesta' : 'suman') + ' <b>' + fmt(precio * d) + '</b>.';
     document.getElementById('sim-dato').innerHTML = '<b>' + nombre[cli] + '</b> cobra <b>' + fmt(precio) + '</b> por día (' + D.CLINICAS[cli].que + ').';
     var tot = precio * d + v + m + ins;
