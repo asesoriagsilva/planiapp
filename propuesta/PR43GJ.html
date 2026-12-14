@@ -348,6 +348,8 @@ main { max-width:1100px; margin:0 auto; padding:1.75rem 1.25rem 3rem; }
 @media (max-width:480px) { .el-campos { grid-template-columns:1fr; } }
 footer { text-align:center; font-size:12.5px; color:var(--muted); padding:0 1.25rem 2rem; }
 .planes.uno { grid-template-columns:1fr; max-width:560px; margin:0 auto; }
+/* Dos planes: dos columnas centradas, del ancho de una tarjeta de tres */
+.planes.dos { grid-template-columns:repeat(2, minmax(0,1fr)); max-width:760px; margin:0 auto; }
 /* Con cuatro planes, las cuatro tarjetas en una sola fila (de 2 en 2 en pantallas medianas) */
 main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro) .hero-in { max-width:1260px; }
 .planes.cuatro { grid-template-columns:repeat(4, minmax(0,1fr)); gap:0.85rem; }
@@ -359,7 +361,7 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
 .planes.cuatro .pl-uc-nums b { font-size:19px; overflow-wrap:anywhere; }
 .planes.cuatro .pl-uc-nums span { font-size:11.5px; line-height:1.3; display:block; }
 @media (max-width:1060px) { .planes.cuatro { grid-template-columns:repeat(2, minmax(0,1fr)); } }
-@media (max-width:900px) { .planes, .planes.cuatro { grid-template-columns:1fr; max-width:560px; margin:0 auto; } }
+@media (max-width:900px) { .planes, .planes.dos, .planes.cuatro { grid-template-columns:1fr; max-width:560px; margin:0 auto; } }
 @media (max-width:560px) { .hero h1 { font-size:27px; } .hero-in { padding:1.6rem 1rem 1.8rem; } main { padding:1.25rem 1rem 2.5rem; } .top img { height:34px; } }
 </style>
 </head>
@@ -368,8 +370,8 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
 <section class="hero"><div class="hero-in">
   <div class="hero-fila"><div class="hero-txt">
   <p class="hero-k">Tu propuesta de Isapre</p>
-  <h1>Hola, este es el plan que te recomendamos</h1>
-  <p>Te armamos esta propuesta con lo que nos contaste: te atiendes en Clínica Dávila Vespucio y quieres ver una opción de otra Isapre, además de la de Consalud que ya te enviamos. Comparamos el plan con tu plan actual de Colmena.</p>
+  <h1>Alonso, estos son los planes que te recomendamos</h1>
+  <p>Te armamos esta propuesta con lo que nos contaste: te atiendes en Clínica Dávila Vespucio y querías ver otra Isapre, además de Consalud. Comparamos los dos planes con tu plan actual de Colmena.</p>
   <div class="perfil"><span>25 a 34 años</span><span>Solo tú</span><span>Tu 7%: <b>$222.000</b></span><span>Clínica: Dávila Vespucio</span><span>Buscas: Mejor cobertura</span></div>
   </div>
   <aside class="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></svg><p>Contrata en diciembre y comienza a usar tu nuevo plan desde el <b>1 de febrero de 2027</b>.<small>Se mantiene tu cobertura actual hasta el 31 de enero.</small></p></aside>
@@ -386,7 +388,7 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
         <p class="el-priv">Se abre tu WhatsApp, en el mismo chat, con tu elección escrita. Solo tienes que enviarla.</p>
       </form>
       <div class="el-ok" id="el-ok" hidden>
-        <div class="el-ok-t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>¡Listo! Envía el mensaje en WhatsApp y seguimos por ahí.</span></div>
+        <div class="el-ok-t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>¡Listo, Alonso! Envía el mensaje en WhatsApp y seguimos por ahí.</span></div>
         <div class="el-datos">
           <p class="el-datos-t">Agiliza tu ingreso <em>(opcional)</em></p>
           <p class="el-datos-p">Son los datos que la Isapre pide para la afiliación. Puedes enviarlos ahora o dárselos después al ejecutivo: de todas formas los vas a necesitar.</p>
@@ -407,7 +409,7 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
     </div>
   </section>
 
-  <div class="planes uno">
+  <div class="planes dos">
     <article class="pl">
       <header class="pl-top">
         <img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24">
@@ -446,6 +448,35 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
         <a class="pl-wsp" data-plan="0" href="https://wa.me/56966450103?text=Hola%2C%20vi%20mi%20propuesta%20PR43GJ%20en%20Planiapp%20y%20me%20interesa%20el%20plan%20Vanguardia%20Premium%20Platinum%20911%20de%20Vida%20Tres%20(VPRP2606911).%20%C2%BFC%C3%B3mo%20seguimos%3F" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_me_interesa',{propuesta:'PR43GJ',isapre:'Vida Tres',plan:'VPRP2606911'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Me interesa este plan</a>
       </div>
     </article>
+    <article class="pl">
+      <header class="pl-top">
+        <img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31">
+        <span class="pl-cod">13-SF167-26</span>
+      </header>
+      <h2 class="pl-nom">Select Full 160</h2>
+      <div class="pl-precio">
+        <div><strong>$217.700</strong><span>al mes · 5,24 UF</span></div>
+        <p class="pl-exc">Con tu 7% te quedan unos <b>$4.300</b> de excedente al mes</p>
+      </div>
+      <div class="pl-uc">
+        <p class="pl-t">En Clínica Dávila Vespucio</p>
+        <div class="pl-uc-nums"><div><b>80%</b><span>Consultas y exámenes</span></div><div><b>100%</b><span>Hospitalización</span></div></div>
+        <p class="pl-uc-urg">Urgencia: 80% de cobertura, sin copago fijo en Dávila Vespucio</p>
+      </div>
+      <dl class="pl-datos">
+
+        <div><dt>En enfermedades graves</dt><dd>Medicamentos, materiales y quimioterapia hasta 1.000 UF al año cada uno; prótesis hasta 150 UF. Con la CAEC, pagas como máximo 126 UF por enfermedad catastrófica.</dd></div>
+      </dl>
+      <ul class="pl-lista">
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Kinesiología sin tope en sus prestadores preferentes</span></li>
+        <li class="si"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Hospitalización al 100% sin tope también en Clínica Dávila, Indisa, Bupa Santiago, RedSalud, San Carlos de Apoquindo y Hospital Clínico UC</span></li>
+
+      </ul>
+      <div class="pl-acc">
+        <a class="pl-pdf" href="/planes/consalud-13-sf167-26.pdf" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_pdf',{propuesta:'PR43GJ',isapre:'Consalud',plan:'13-SF167-26'})">Ver el plan completo (PDF)</a>
+        <a class="pl-wsp" data-plan="1" href="https://wa.me/56966450103?text=Hola%2C%20vi%20mi%20propuesta%20PR43GJ%20en%20Planiapp%20y%20me%20interesa%20el%20plan%20Select%20Full%20160%20de%20Consalud%20(13-SF167-26).%20%C2%BFC%C3%B3mo%20seguimos%3F" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','propuesta_me_interesa',{propuesta:'PR43GJ',isapre:'Consalud',plan:'13-SF167-26'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Me interesa este plan</a>
+      </div>
+    </article>
   </div>
 
   <section class="comp">
@@ -453,21 +484,21 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
     <p class="cmp-prest"><span>Tu prestador: <b>Clínica Dávila Vespucio</b></span></p>
 
     <div class="cmp-leyenda"><span><span class="cmp-ico bien" aria-hidden="true">✓</span>Cubre bien</span><span><span class="cmp-ico mal" aria-hidden="true">!</span>Cubre poco o con límites</span><span>Sin color: intermedio o dato informativo</span></div>
-    <p class="cmp-hint">Desliza la tabla para ver los 2 planes →</p>
+    <p class="cmp-hint">Desliza la tabla para ver los 3 planes →</p>
     <div class="comp-scroll">
       <table>
-        <thead><tr><th scope="col" class="cmp-kh">Cobertura</th><th scope="col" class="cmp-hoy"><span class="cmp-hoy-k">Tu plan hoy</span><img class="lg-colmena" src="/logos/colmena.png" alt="Isapre Colmena" width="114" height="30"><small>BC Ebro 5123</small></th><th scope="col"><img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24"><small>Vanguardia Premium Platinum 911</small></th></tr></thead>
+        <thead><tr><th scope="col" class="cmp-kh">Cobertura</th><th scope="col" class="cmp-hoy"><span class="cmp-hoy-k">Tu plan hoy</span><img class="lg-colmena" src="/logos/colmena.png" alt="Isapre Colmena" width="114" height="30"><small>BC Ebro 5123</small></th><th scope="col"><img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24"><small>Vanguardia Premium Platinum 911</small></th><th scope="col"><img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31"><small>Select Full 160</small></th></tr></thead>
         <tbody>
-          <tr><th scope="row">Precio para ti</th><td class="hoy">Lo que pagas hoy</td><td><b>$222.700</b> al mes (5,36 UF)</td></tr>
-          <tr><th scope="row">Hospitalización en Clínica Dávila Vespucio</th><td class="hoy bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>100% sin tope</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>100% sin tope</td></tr>
-          <tr><th scope="row">Consultas y exámenes en Clínica Dávila Vespucio</th><td class="hoy bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>70% sin tope</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span><b>80%</b> sin tope, también en los Centros Médicos Red Dávila, Integramédica y Vidaintegra</td></tr>
-          <tr><th scope="row">Urgencia en Clínica Dávila Vespucio</th><td class="hoy">Sin copago fijo: se cubre al 70%. Tiene copago fijo solo en Clínica Dávila (1 / 2,8 UF)</td><td class="bien"><div class="cmp-urg"><p class="cmp-urg-t"><span class="cmp-ico bien" aria-hidden="true">✓</span>Copago fijo, también en Clínica Dávila</p><div class="cmp-urg-v"><span>Simple<b>0,7 UF</b><small>$29.100</small></span><span>Compleja<b>2,5 UF</b><small>$103.900</small></span></div></div></td></tr>
-          <tr><th scope="row">Procedimientos sin código</th><td class="hoy">Cirugía robótica: el instrumental, solo por libre elección y hasta 10 UF</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Su arancel (Vanguardia V20) incluye cirugía robótica, radiofrecuencia, biología molecular, radiocirugía, implante coclear y células madre</td></tr>
-          <tr><th scope="row">Medicamentos, materiales y quimioterapia en hospitalización</th><td class="hoy">Hasta 500 UF al año cada uno</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Hasta <b>1.200 UF</b> al año cada uno</td></tr>
-          <tr><th scope="row">Prótesis y órtesis en hospitalización</th><td class="hoy mal"><span class="cmp-ico mal" aria-hidden="true">!</span>Solo libre elección: hasta 40 UF al año</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>100% sin tope en sus clínicas preferentes</td></tr>
-          <tr><th scope="row">Otras clínicas en hospitalización</th><td class="hoy"><ul class="cmp-gr"><li><b>100%</b><span>Dávila, Bupa Santiago, Cordillera, RedSalud Santiago, RedSalud Providencia y Hospital Clínico U. de Chile</span></li><li><b>70%</b><span>Hospital Clínico UC y Clínica UC</span></li></ul></td><td class="bien"><ul class="cmp-gr"><li><b><span class="cmp-ico bien" aria-hidden="true">✓</span>100%</b><span>Dávila, Santa María, Indisa, Meds, RedSalud Santiago, RedSalud Providencia y Hospital Clínico UC</span></li><li><b>90%</b><span>Las Condes, San Carlos de Apoquindo y U. de los Andes</span></li></ul></td></tr>
-          <tr><th scope="row">Tipo de plan</th><td class="hoy">Grupal: lo mantienes solo mientras sigas en la empresa del convenio</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Individual: no depende de tu trabajo</td></tr>
-          <tr><th scope="row">Reclamos (Superintendencia de Salud)</th><td class="hoy">10,7 por cada 1.000 cotizantes</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span><b>8,5</b> por cada 1.000 cotizantes: la Isapre con menos reclamos</td></tr>
+          <tr><th scope="row">Precio para ti</th><td class="hoy">Lo que pagas hoy</td><td><b>$222.700</b> al mes (5,36 UF)</td><td><b>$217.700</b> al mes (5,24 UF)</td></tr>
+          <tr><th scope="row">Hospitalización en Clínica Dávila Vespucio</th><td class="hoy bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>100% sin tope</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>100% sin tope</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>100% sin tope</td></tr>
+          <tr><th scope="row">Consultas y exámenes en Clínica Dávila Vespucio</th><td class="hoy bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>70% sin tope</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span><b>80%</b> sin tope, también en los Centros Médicos Red Dávila, Integramédica y Vidaintegra</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span><b>80%</b> sin tope, también en los Centros Médicos RedSalud e Integramédica</td></tr>
+          <tr><th scope="row">Urgencia en Clínica Dávila Vespucio</th><td class="hoy">Sin copago fijo: se cubre al 70%. Tiene copago fijo solo en Clínica Dávila (1 / 2,8 UF)</td><td class="bien"><div class="cmp-urg"><p class="cmp-urg-t"><span class="cmp-ico bien" aria-hidden="true">✓</span>Copago fijo, también en Clínica Dávila</p><div class="cmp-urg-v"><span>Simple<b>0,7 UF</b><small>$29.100</small></span><span>Compleja<b>2,5 UF</b><small>$103.900</small></span></div></div></td><td>Sin copago fijo: se cubre como consulta, al 80%. Tiene copago fijo en Indisa, Santa María, Las Condes, Meds, San Carlos, U. de los Andes y Hospital Clínico UC</td></tr>
+          <tr><th scope="row">Procedimientos sin código</th><td class="hoy">Cirugía robótica: el instrumental, solo por libre elección y hasta 10 UF</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Su arancel (Vanguardia V20) incluye cirugía robótica, radiofrecuencia, biología molecular, radiocirugía, implante coclear y células madre</td><td>Lo que está en su arancel. Cirugía robótica: 50% del instrumental, hasta 23 UF al año</td></tr>
+          <tr><th scope="row">Medicamentos, materiales y quimioterapia en hospitalización</th><td class="hoy">Hasta 500 UF al año cada uno</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Hasta <b>1.200 UF</b> al año cada uno</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Hasta <b>1.000 UF</b> al año cada uno</td></tr>
+          <tr><th scope="row">Prótesis y órtesis en hospitalización</th><td class="hoy mal"><span class="cmp-ico mal" aria-hidden="true">!</span>Solo libre elección: hasta 40 UF al año</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>100% sin tope en sus clínicas preferentes</td><td>Hasta 150 UF al año</td></tr>
+          <tr><th scope="row">Kinesiología ambulatoria</th><td class="hoy mal"><span class="cmp-ico mal" aria-hidden="true">!</span>Solo libre elección: 70%, con tope de 4 UF al año</td><td class="mal"><span class="cmp-ico mal" aria-hidden="true">!</span>80% en sus prestadores, con tope de 6,5 UF al año</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span><b>Sin tope</b>: 80% en sus prestadores preferentes, como Dávila Vespucio, Centros Médicos RedSalud e Integramédica</td></tr>
+          <tr><th scope="row">Otras clínicas en hospitalización</th><td class="hoy"><ul class="cmp-gr"><li><b>100%</b><span>Dávila, Bupa Santiago, Cordillera, RedSalud Santiago, RedSalud Providencia y Hospital Clínico U. de Chile</span></li><li><b>70%</b><span>Hospital Clínico UC y Clínica UC</span></li></ul></td><td class="bien"><ul class="cmp-gr"><li><b><span class="cmp-ico bien" aria-hidden="true">✓</span>100%</b><span>Dávila, Santa María, Indisa, Meds, RedSalud Santiago, RedSalud Providencia y Hospital Clínico UC</span></li><li><b>90%</b><span>Las Condes, San Carlos de Apoquindo y U. de los Andes</span></li></ul></td><td class="bien"><ul class="cmp-gr"><li><b><span class="cmp-ico bien" aria-hidden="true">✓</span>100%</b><span>Dávila, Indisa, Bupa Santiago, RedSalud, San Carlos de Apoquindo, Hospital Clínico UC, Hospital Clínico U. de Chile y Cordillera</span></li><li><b>90%</b><span>Santa María, Las Condes, Meds y U. de los Andes</span></li></ul></td></tr>
+          <tr><th scope="row">Tipo de plan</th><td class="hoy">Grupal: lo mantienes solo mientras sigas en la empresa del convenio</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Individual: no depende de tu trabajo</td><td class="bien"><span class="cmp-ico bien" aria-hidden="true">✓</span>Individual: no depende de tu trabajo</td></tr>
         </tbody>
       </table>
     </div>
@@ -489,6 +520,8 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
     <div class="estad-grid">
       <details class="estad-i bien"><summary><img class="lg-vida-tres" src="/logos/vida-tres.png" alt="Isapre Vida Tres" width="123" height="24"><span>Ver reclamos y licencias</span></summary>
         <div class="estad-c"><p><b>8,5</b> reclamos por cada 1.000 cotizantes</p><p>Licencias médicas: aprobó el <b>85%</b> y rechazó el 15%</p></div></details>
+      <details class="estad-i"><summary><img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31"><span>Ver reclamos y licencias</span></summary>
+        <div class="estad-c"><p><b>11,3</b> reclamos por cada 1.000 cotizantes</p><p>Licencias médicas: aprobó el <b>81%</b> y rechazó el 19%</p></div></details>
       <details class="estad-i"><summary><img class="lg-colmena" src="/logos/colmena.png" alt="Isapre Colmena" width="114" height="30"><span>Ver reclamos y licencias</span></summary>
         <div class="estad-c"><p><b>10,7</b> reclamos por cada 1.000 cotizantes</p><p>Licencias médicas: aprobó el <b>79%</b> y rechazó el 21%</p></div></details>
     </div>
@@ -496,9 +529,9 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
   </section>
 
   <section class="porque">
-    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>¿Por qué Vida Tres?</h2>
-    <p>Vida Tres es del mismo grupo dueño de Clínica Santa María y Clínica Dávila, incluida Dávila Vespucio. Por eso te da mejores beneficios en ellas, como el copago fijo de urgencia y la cobertura de procedimientos sin código.</p>
-    <p>Es la Isapre con menos reclamos: 8,5 por cada 1.000 cotizantes, según la Superintendencia de Salud. Colmena tiene 10,7.</p>
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>¿Por qué estos dos planes?</h2>
+    <p>Vida Tres es del mismo grupo dueño de Clínica Santa María y Clínica Dávila, incluida Dávila Vespucio. Por eso te da mejores beneficios en ellas, como el copago fijo de urgencia y la cobertura de procedimientos sin código. Además, es la Isapre con menos reclamos: 8,5 por cada 1.000 cotizantes, según la Superintendencia de Salud.</p>
+    <p>Consalud Select Full 160 también cubre 100% sin tope en hospitalización y 80% en consultas en Dávila Vespucio, y su kinesiología no tiene tope en sus prestadores preferentes. Cuesta un poco menos que tu 7%, pero en Dávila Vespucio no tiene copago fijo de urgencia.</p>
     <p>Si quieres ver más opciones, pídeselo a tu ejecutivo y te prepara otras.</p>
   </section>
   <section class="no-eleg">
@@ -507,7 +540,6 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
       <div class="no-i"><img class="lg-nueva-masvida" src="/logos/nueva-masvida.png" alt="Isapre Nueva Masvida" width="99" height="29"><p>Es de las Isapres con más reclamos y sus planes tienen topes bajos.</p></div>
       <div class="no-i"><img class="lg-cruz-blanca" src="/logos/cruz-blanca.png" alt="Isapre Cruz Blanca" width="92" height="24"><p>No tiene cobertura preferente de urgencia en Clínica Dávila Vespucio: la tiene solo en Clínica Bupa.</p></div>
       <div class="no-i"><img class="lg-banmedica" src="/logos/banmedica.png" alt="Isapre Banmédica" width="114" height="30"><p>Es del mismo grupo que Vida Tres.</p></div>
-      <div class="no-i"><img class="lg-consalud" src="/logos/consalud.png" alt="Isapre Consalud" width="94" height="31"><p>Ya te enviamos una propuesta de Consalud.</p></div>
       <div class="no-i"><img class="lg-esencial" src="/logos/esencial.png" alt="Isapre Esencial" width="118" height="25"><p>No tiene copago fijo de urgencia en Clínica Dávila Vespucio.</p></div>
     </div>
   </section>
@@ -534,7 +566,7 @@ main:has(.planes.cuatro), body:has(.planes.cuatro) .top, body:has(.planes.cuatro
 // Elegir un plan: pantalla de confirmación (sin pedir el WhatsApp ni pasar por Make). Al confirmar se abre el mismo chat de WhatsApp
 // con el plan y el precio escritos; los datos de afiliación, si los completa, también los manda la persona desde su WhatsApp.
 (function () {
-  const PLANES = [{"isapre":"Vida Tres","plan":"Vanguardia Premium Platinum 911","cod":"VPRP2606911","logo":"/logos/vida-tres.png","lg":"lg-vida-tres","lw":123,"lh":24,"precio":"$222.700 al mes · 5,36 UF"}];
+  const PLANES = [{"isapre":"Vida Tres","plan":"Vanguardia Premium Platinum 911","cod":"VPRP2606911","logo":"/logos/vida-tres.png","lg":"lg-vida-tres","lw":123,"lh":24,"precio":"$222.700 al mes · 5,36 UF"},{"isapre":"Consalud","plan":"Select Full 160","cod":"13-SF167-26","logo":"/logos/consalud.png","lg":"lg-consalud","lw":94,"lh":31,"precio":"$217.700 al mes · 5,24 UF"}];
   const $ = id => document.getElementById(id);
   const lista = document.querySelector('.planes'), seguro = document.querySelector('.seguro'), comp = document.querySelector('.comp'), notas = document.querySelector('.notas'), porque = document.querySelector('.porque'), noEleg = document.querySelector('.no-eleg'), emb = document.querySelector('.emb'), estad = document.querySelector('.estad'), cierre = document.querySelector('.cierre'), el = $('eleccion');
   let elegido = null;
