@@ -104,14 +104,15 @@
 * { box-sizing:border-box; margin:0; padding:0; }
 html { -webkit-text-size-adjust:100%; }
 body { font-family:'DM Sans',sans-serif; color:var(--text); background:var(--bg); line-height:1.5; min-height:100vh; overflow-x:hidden; }
-body::before { content:''; position:fixed; inset:-30% -20% auto auto; width:620px; height:620px; border-radius:50%; background:radial-gradient(circle, rgba(127,119,221,.22), transparent 65%); pointer-events:none; z-index:0; }
-body::after { content:''; position:fixed; inset:auto auto -25% -25%; width:560px; height:560px; border-radius:50%; background:radial-gradient(circle, rgba(29,158,117,.14), transparent 65%); pointer-events:none; z-index:0; }
+body::before { content:''; position:absolute; top:0; left:0; right:0; height:520px; background:radial-gradient(ellipse 55% 75% at 90% 0%, rgba(127,119,221,.55), transparent 70%), radial-gradient(ellipse 45% 60% at 0% 100%, rgba(29,158,117,.2), transparent 70%), linear-gradient(165deg, #16123D 0%, #231D60 50%, #342D82 100%); border-radius:0 0 50% 50% / 0 0 56px 56px; pointer-events:none; z-index:0; }
+body::after { content:''; position:absolute; top:0; left:0; right:0; height:520px; background-image:radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.3px); background-size:22px 22px; -webkit-mask-image:linear-gradient(to bottom, #000 25%, transparent 92%); mask-image:linear-gradient(to bottom, #000 25%, transparent 92%); pointer-events:none; z-index:0; }
+@media (max-width:600px) { body::before, body::after { height:470px; } body::before { border-radius:0 0 50% 50% / 0 0 32px 32px; } }
 .lp-top, main, .lp-pie { position:relative; z-index:1; }
 button, input, select { font:inherit; color:inherit; }
 button, a { -webkit-tap-highlight-color:transparent; }
 
 .lp-top { display:flex; align-items:center; justify-content:space-between; gap:1rem; max-width:640px; margin:0 auto; padding:0.9rem 1rem; }
-.lp-logo { height:42px; width:auto; display:block; }
+.lp-logo { height:42px; width:auto; display:block; filter:brightness(0) invert(1); }
 .lp-chip { font-size:12px; font-weight:600; color:var(--green-dark); background:var(--green-light); border:1px solid #CFEEE3; border-radius:20px; padding:4px 11px; white-space:nowrap; }
 
 main { max-width:640px; margin:0 auto; padding:0.6rem 1rem 2.5rem; }
@@ -121,8 +122,13 @@ main { max-width:640px; margin:0 auto; padding:0.6rem 1rem 2.5rem; }
 h1 { font-family:'Inter',sans-serif; font-size:36px; font-weight:900; color:var(--purple-dark); letter-spacing:-0.025em; line-height:1.15; text-wrap:balance; }
 h1 span { color:var(--purple); }
 .lp-sub { font-size:17px; color:var(--muted); margin-top:0.7rem; text-wrap:balance; }
+.lp-top .lp-chip { background:rgba(255,255,255,.1); color:#BDF3DE; border-color:rgba(255,255,255,.22); }
+.lp-hero .lp-badge { background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.2); }
+.lp-hero h1 { color:#fff; }
+.lp-hero h1 span { color:#9FF0CF; }
+.lp-hero .lp-sub { color:rgba(255,255,255,.8); }
 
-.lp-card { background:var(--white); border:1px solid var(--border); border-radius:24px; box-shadow:0 30px 60px -40px rgba(38,33,92,.55); padding:1.4rem 1.4rem 1.5rem; }
+.lp-card { background:var(--white); border:1px solid rgba(255,255,255,.7); border-radius:24px; box-shadow:0 40px 80px -42px rgba(15,12,50,.6), 0 2px 8px rgba(15,12,50,.06); padding:1.4rem 1.4rem 1.5rem; }
 .lp-prog { display:flex; align-items:center; gap:0.75rem; margin-bottom:1.2rem; }
 .lp-prog-barra { flex:1; height:7px; background:var(--purple-light); border-radius:99px; overflow:hidden; }
 .lp-prog-barra div { height:100%; width:0; background:linear-gradient(90deg, var(--purple), var(--purple-mid)); border-radius:99px; transition:width .35s ease; }
@@ -223,6 +229,9 @@ h1 span { color:var(--purple); }
 .lp-op img.lp-fonasa-img { height:42px; }
 .lp-cob-isapre { display:flex; align-items:center; gap:0.45rem; font-family:'Inter',sans-serif; font-size:22px; font-weight:800; color:var(--purple-dark); }
 .lp-cob-isapre svg { color:var(--purple); }
+.lp-cob-logos { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0.45rem 0.7rem; margin:0.35rem auto 0.4rem; }
+.lp-op .lp-cob-logos img { height:13px; width:auto; }
+@media (max-width:600px) { .lp-cob-logos { gap:0.3rem 0.45rem; } .lp-op .lp-cob-logos img { height:10px; } }
 .lp-cob-isapres { margin-top:1.1rem; animation:lpEntra .3s ease; }
 .lp-cob .lp-op small { margin-top:0.25rem; }
 .lp-pareja-btn { display:flex; align-items:center; gap:0.8rem; width:100%; margin-top:1rem; padding:0.95rem 1rem; background:var(--white); border:1.5px dashed var(--purple-mid); border-radius:16px; cursor:pointer; text-align:left; transition:border-color .15s, background .15s; }
@@ -483,7 +492,7 @@ h1 span { color:var(--purple); }
       <p class="lp-ayuda">Elige tu sistema de salud de hoy.</p>
       <div class="lp-ops dos lp-cob">
         <button class="lp-op" type="button" data-desde="fonasa"><img class="lp-fonasa-img" src="/logos/fonasa.png" alt="Fonasa" height="34"><small>Quiero ver si me alcanza para un plan</small></button>
-        <button class="lp-op" type="button" id="lp-cob-isapre"><span class="lp-cob-isapre"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 9v6M9 12h6"/></svg>Isapre</span><small>Quiero bajar mis costos y ajustar mi plan a mi 7%</small></button>
+        <button class="lp-op" type="button" id="lp-cob-isapre"><span class="lp-cob-isapre"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 9v6M9 12h6"/></svg>Isapre</span><span class="lp-cob-logos" aria-hidden="true"><img src="/logos/mini/banmedica.png" alt="" width="152" height="40"><img src="/logos/mini/colmena.png" alt="" width="151" height="32"><img src="/logos/mini/consalud.png" alt="" width="79" height="26"><img src="/logos/mini/cruz-blanca.png" alt="" width="141" height="29"><img src="/logos/mini/esencial.png" alt="" width="187" height="40"><img src="/logos/mini/nueva-masvida.png" alt="" width="98" height="29"><img src="/logos/mini/vida-tres.png" alt="" width="147" height="28"></span><small>Quiero bajar mis costos y ajustar mi plan a mi 7%</small></button>
       </div>
       <div class="lp-cob-isapres" id="lp-cob-isapres" hidden>
         <p class="lp-mini">¿En cuál Isapre estás?</p>
