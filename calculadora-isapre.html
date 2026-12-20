@@ -340,6 +340,25 @@ h1 span { color:var(--purple); }
 .lp-exc summary { cursor:pointer; font-size:13px; font-weight:600; color:var(--purple); list-style:none; }
 .lp-exc summary::-webkit-details-marker { display:none; }
 .lp-exc p { font-size:12.5px; color:var(--muted); margin-top:0.3rem; }
+/* Resultado (2026-12-20): el 7% en un recuadro claro y "Puedes optar a planes desde" en verde, con excedentes */
+.lp-res-nums div { background:var(--white); border:1.5px solid #E2DFFA; }
+.lp-res-nums div.verde { background:linear-gradient(135deg, #22AE82, #0F7A5C); border-color:transparent; box-shadow:0 14px 26px -18px rgba(15,110,86,.9); }
+.lp-res-nums div.verde span { color:#D2F4E7; }
+.lp-res-nums div.verde strong { color:#fff; }
+.lp-res-nums em { display:inline-block; margin-top:0.35rem; font-style:normal; font-size:11.5px; font-weight:800; color:#0B4A38; background:#C4F1DF; border-radius:999px; padding:2px 9px; }
+.lp-ver.ok { box-shadow:inset 4px 0 0 var(--green); }
+.lp-ver.ok strong { color:var(--green-dark); }
+.lp-prop { border:1px solid var(--border); border-radius:14px; overflow:hidden; font-size:13px; transition:opacity .25s; }
+.lp-prop.cambia { opacity:.15; }
+.lp-prop > div { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1.25fr) minmax(0,0.95fr) minmax(0,0.95fr); align-items:center; gap:0.3rem; padding:0.5rem 0.7rem; border-top:1px solid var(--border); text-align:center; }
+.lp-prop > div > span:first-child { text-align:left; }
+.lp-prop-h { border-top:none !important; background:var(--bg); font-size:11.5px; font-weight:600; color:var(--muted); }
+.lp-prop-f { min-height:44px; font-weight:800; }
+.lp-prop-f img { display:block; height:17px; width:auto; max-width:100%; }
+.lp-prop-f.bien { background:#E3F6EE; color:var(--green-dark); box-shadow:inset 4px 0 0 var(--green); }
+.lp-prop-f.mal { background:#FFF5F5; color:#B3343C; }
+@media (prefers-reduced-motion: reduce) { .lp-prop { transition:none; } }
+@media (max-width:420px) { .lp-prop > div { padding:0.5rem 0.55rem; gap:0.2rem; grid-template-columns:minmax(0,1.1fr) minmax(0,1.35fr) minmax(0,0.9fr) minmax(0,0.9fr); } .lp-prop-h { font-size:10.5px; } }
 /* Región en un toque; la lista aparece solo con "Otra región" */
 .lp-region-ops { display:flex; flex-wrap:wrap; gap:0.45rem; }
 #lp-region-caja { margin-top:0.5rem; }
@@ -436,6 +455,9 @@ h1 span { color:var(--purple); }
 .embed .lp-letra { padding:0.65rem 0.8rem; font-size:13.5px; }
 .embed .lp-letra strong { font-size:14.5px; }
 .embed .lp-tabla div { padding:0.4rem 0.7rem; }
+.embed .lp-prop > div { padding:0.4rem 0.6rem; }
+.embed .lp-prop-f { min-height:38px; }
+.embed .lp-res-nums em { font-size:10.5px; margin-top:0.25rem; }
 </style>
 <script>if (/[?&]embed=1(&|$)/.test(location.search)) { document.documentElement.classList.add('embed'); var b = document.createElement('base'); b.target = '_top'; document.head.appendChild(b); }</script>
 </head>
@@ -627,18 +649,18 @@ h1 span { color:var(--purple); }
         <div class="lp-letra"><strong>El precio no lo es todo.</strong>Por el mismo precio hay planes que cubren el 100% en clínica y otros con topes bajos en hospitalización. La diferencia está en la letra chica.</div>
         <div class="lp-ejemplo">
           <p class="lp-ejemplo-t">Así se ve tu propuesta <span>Ejemplo</span></p>
-          <div class="lp-tabla" aria-hidden="true">
-            <div><span></span><span>Hospitalización</span><span>Consultas</span></div>
-            <div><b>Plan 1</b><span class="bien">100%</span><span>70%</span></div>
-            <div><b>Plan 2</b><span>90%</span><span>80%</span></div>
-            <div><b>Plan 3</b><span class="mal">Tope bajo</span><span>70%</span></div>
+          <div class="lp-prop" id="lp-prop" aria-hidden="true">
+            <div class="lp-prop-h"><span></span><span>Hospitalización</span><span>Consulta</span><span>Tope</span></div>
+            <div class="lp-prop-f bien"><span></span><span>100%</span><span>80%</span><span>Sin tope</span></div>
+            <div class="lp-prop-f mal"><span></span><span>70%</span><span>50%</span><span>Bajo</span></div>
+            <div class="lp-prop-f mal"><span></span><span>80%</span><span>60%</span><span>Bajo</span></div>
           </div>
-          <p class="lp-ejemplo-n">En tu propuesta comparamos 3 planes reales, con la clínica que elijas.</p>
+          <p class="lp-ejemplo-n">En verde, el plan que más te conviene. En tu propuesta comparamos 3 planes reales, con la clínica que elijas.</p>
         </div>
       </div>
       <div class="lp-cta" id="lp-cta">
         <button class="lp-btn verde lp-wsp" type="button" id="lp-a-propuestas">Quiero mis 3 planes gratis →</button>
-        <p class="lp-wsp-nota" id="lp-cta-nota">Te los envía un ejecutivo inscrito por WhatsApp, en un plazo de 1 a 24 horas (fines de semana, dentro de 24 horas).</p>
+        <p class="lp-wsp-nota" id="lp-cta-nota">Te los envía un asesor real por WhatsApp: de lunes a viernes, en 1 a 3 horas; los fines de semana, dentro de 24 horas.</p>
       </div>
       <button class="lp-otra" type="button" id="lp-otra">Volver a calcular</button>
     </div>
@@ -691,7 +713,7 @@ h1 span { color:var(--purple); }
         </div>
       </div>
       <p class="lp-err" id="lp-prop-err" hidden></p>
-      <p class="lp-ejecutivo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>Un <b>ejecutivo personal</b> te enviará las propuestas <b>en un plazo de 1 a 24 horas</b> (fines de semana, dentro de 24 horas). Con él puedes hacer todas tus preguntas y comparar planes y coberturas: es una persona, no una IA con respuestas genéricas.</span></p>
+      <p class="lp-ejecutivo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>Tus propuestas te llegan por WhatsApp <b>en 1 a 3 horas</b> de lunes a viernes. Los fines de semana demoran más, hasta 24 horas, porque cada una la revisa un <b>asesor real</b>: nuestra IA las prepara y el asesor verifica que cumplan con lo que pediste. Con él puedes hacer todas tus preguntas.</span></p>
       <a class="lp-btn verde lp-wsp" id="lp-wsp-btn" href="https://wa.me/56966450103" target="_blank" rel="noopener">💬 Recibir mis 3 planes por WhatsApp</a>
       <p class="lp-wsp-nota">Se abre WhatsApp con tus respuestas listas. Es gratis y no compartimos tus datos.</p>
       <button class="lp-otra lp-escriban" type="button" id="lp-a-datos">Prefiero que me escriban →</button>
@@ -700,7 +722,7 @@ h1 span { color:var(--purple); }
 
     <div class="lp-paso" data-paso="datos">
       <p class="lp-q">¿A qué WhatsApp te escribimos?</p>
-      <p class="lp-ayuda">Un ejecutivo personal, inscrito en la Superintendencia de Salud, te enviará las propuestas por WhatsApp en un plazo de 1 a 24 horas (fines de semana, dentro de 24 horas). Con él puedes hacer todas tus preguntas y comparar planes y coberturas: es una persona, no una IA con respuestas genéricas.</p>
+      <p class="lp-ayuda">Tus propuestas te llegan por WhatsApp en 1 a 3 horas de lunes a viernes, y dentro de 24 horas los fines de semana. Nuestra IA las prepara y un asesor real, inscrito en la Superintendencia de Salud, verifica que cumplan con lo que pediste. Con él puedes hacer todas tus preguntas y comparar planes y coberturas.</p>
       <form class="lp-form" id="lp-form" novalidate>
         <div><label for="lp-nombre">Nombre</label><div class="lp-campo texto" id="lp-nombre-caja"><input id="lp-nombre" type="text" autocomplete="given-name" placeholder="Tu nombre"></div></div>
         <div><label for="lp-wsp">WhatsApp</label><div class="lp-campo lp-tel" id="lp-wsp-caja"><span>+56 9</span><input id="lp-wsp" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="1234 5678" maxlength="10"></div></div>
@@ -721,7 +743,7 @@ h1 span { color:var(--purple); }
   <div class="lp-confia">
     <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Ejecutivo inscrito en la Superintendencia de Salud</div>
     <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>100% gratis y sin compromiso</div>
-    <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Propuestas por WhatsApp en 1 a 24 horas</div>
+    <div><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Propuestas por WhatsApp en 1 a 3 horas (lunes a viernes)</div>
   </div>
 
   <section class="lp-info">
@@ -782,7 +804,7 @@ let entrada = ['fonasa', 'isapre', 'pareja'].includes(params.get('desde')) ? par
 const INICIO = [$('lp-h1').innerHTML, $('lp-sub').textContent]; // título de quien llega sin anuncio
 const D = { desde: null, isapre: '', tramo: null, cargas: null, pareja: null, hijos: [], tramo2: null, sueldo: 0, sueldo2: 0, pcob: '', suma: 0, pago: 0, pagoUF: 0, adic: 0, pref: '', noSabe: false, extra: 0, veredicto: '' };
 // Línea bajo el botón del resultado (sin monto adicional)
-const NOTA_CTA = 'Te los envía un ejecutivo inscrito por WhatsApp, en un plazo de 1 a 24 horas (fines de semana, dentro de 24 horas).';
+const NOTA_CTA = 'Te los envía un asesor real por WhatsApp: de lunes a viernes, en 1 a 3 horas; los fines de semana, dentro de 24 horas.';
 let pasos = [], actual = '';
 let empezo = false;
 
@@ -1215,6 +1237,32 @@ function tituloFalta(nv, monto) {
 }
 const rango = ops => (ops.length > 1 ? 'desde ' + pesos(ops[0].precio) + ' hasta ' + pesos(ops[ops.length - 1].precio) : 'de hasta ' + pesos(ops[0].precio));
 
+// Caja de "Puedes optar a planes desde": verde cuando hay planes con su 7%, y "Con excedentes" si el primero deja excedente
+const cajaDesde = (ops, etiqueta, v) => '<div class="' + (ops.length ? 'verde' : '') + '"><span>' + etiqueta + '</span>' + n(v) + (ops.length && ops[0].exc > 0 ? '<em>Con excedentes</em>' : '') + '</div>';
+// "Así se ve tu propuesta": 3 Isapres al azar, una en verde y las otras en rojo. Es un ejemplo y cambia cada pocos segundos
+const LOGOS = [["Banmédica","banmedica"],["Colmena","colmena"],["Consalud","consalud"],["Cruz Blanca","cruz-blanca"],["Esencial","esencial"],["Nueva Masvida","nueva-masvida"],["Vida Tres","vida-tres"]];
+const EJ_BIEN = [['100%', '80%', 'Sin tope'], ['100%', '70%', 'Sin tope']];
+const EJ_MAL = [['70%', '50%', 'Bajo'], ['80%', '60%', 'Bajo'], ['60%', '50%', 'Bajo'], ['90%', '40%', 'Bajo']];
+const revuelve = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+function pintaEjemplo() {
+  const t = $('lp-prop');
+  if (!t) return;
+  const ls = revuelve(LOGOS), mal = revuelve(EJ_MAL), verde = Math.floor(Math.random() * 3);
+  t.querySelectorAll('.lp-prop-f').forEach((f, i) => {
+    const ok = i === verde, v = ok ? EJ_BIEN[Math.floor(Math.random() * EJ_BIEN.length)] : mal[i];
+    f.className = 'lp-prop-f ' + (ok ? 'bien' : 'mal');
+    f.children[0].innerHTML = '<img src="/logos/mini/' + ls[i][1] + '.png" alt="">';
+    for (let k = 0; k < 3; k++) f.children[k + 1].textContent = v[k];
+  });
+}
+pintaEjemplo();
+setInterval(() => {
+  const t = $('lp-prop');
+  if (!t || document.hidden || !t.offsetParent || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  t.classList.add('cambia');
+  setTimeout(() => { pintaEjemplo(); t.classList.remove('cambia'); }, 260);
+}, 3200);
+
 function resultado() {
   const s = siete();
   let h = '';
@@ -1235,7 +1283,7 @@ function resultado() {
       // Solo: como siempre
       const ops = opcionesPlan(plan);
       D.desdePlan = ops.length ? ops[0].precio : plan;
-      h = '<div class="lp-res-nums"><div><span>Tu 7% de salud</span>' + n(s) + '</div><div><span>' + (ops.length ? 'Puedes optar a planes desde' : 'El plan más bajo para tu edad') + '</span>' + n(D.desdePlan) + '</div></div>';
+      h = '<div class="lp-res-nums"><div><span>Tu 7% de salud</span>' + n(s) + '</div>' + cajaDesde(ops, ops.length ? 'Puedes optar a planes desde' : 'El plan más bajo para tu edad', D.desdePlan) + '</div>';
       if (falta <= 0) {
         D.veredicto = 'alcanza';
         h += '<div class="lp-ver ok"><strong>Te alcanza.</strong>Puedes optar a planes ' + rango(ops) + ' al mes. Si eliges uno bajo tu 7%, la diferencia te queda como excedente.</div>' + bloquePlanes(ops);
@@ -1260,7 +1308,7 @@ function resultado() {
       const opsSolo = falta <= 0 ? opcionesPlan(plan) : [];
       D.planFam = planFam;
       D.desdePlan = ops.length ? ops[0].precio : planFam;
-      h = '<div class="lp-res-nums"><div><span>Tu 7% de salud</span>' + n(s) + '</div><div><span>' + (ops.length ? 'Puedes optar a planes desde' : 'El plan más bajo ' + conQuien) + '</span>' + n(D.desdePlan) + '</div></div>'
+      h = '<div class="lp-res-nums"><div><span>Tu 7% de salud</span>' + n(s) + '</div>' + cajaDesde(ops, ops.length ? 'Puedes optar a planes desde' : 'El plan más bajo ' + conQuien, D.desdePlan) + '</div>'
         + '<p class="lp-op-t">Opción 1 · Solo tú</p>'
         + (falta <= 0
           ? '<div class="lp-ver ok"><strong>Te alcanza.</strong>Solo para ti, puedes optar a planes ' + rango(opsSolo) + ' al mes. Si eliges uno bajo tu 7%, la diferencia te queda como excedente.</div>'
@@ -1294,7 +1342,7 @@ function resultado() {
     const todos = D.hijos.length ? 'todos' : 'los dos';
     D.planFam = planFam; D.suma = suma;
     D.desdePlan = ops.length ? ops[0].precio : planFam;
-    h = '<div class="lp-res-nums"><div><span>Juntos suman de 7%</span>' + n(suma) + '</div><div><span>' + (ops.length ? 'Pueden optar a planes desde' : 'El plan más bajo para ' + todos) + '</span>' + n(D.desdePlan) + '</div></div>';
+    h = '<div class="lp-res-nums"><div><span>Juntos suman de 7%</span>' + n(suma) + '</div>' + cajaDesde(ops, ops.length ? 'Pueden optar a planes desde' : 'El plan más bajo para ' + todos, D.desdePlan) + '</div>';
     if (faltaFam <= 0) {
       D.veredicto = 'pareja_alcanza';
       h += '<div class="lp-ver ok"><strong>Con sus dos 7% pueden estar ' + todos + ' protegidos.</strong>Pueden optar a planes ' + rango(ops) + ' al mes. Si eligen uno bajo lo que suman, la diferencia les queda como excedente.</div>'
@@ -1312,7 +1360,7 @@ function resultado() {
     const planIs = Math.round(PLAN_MIN_UF[D.tramo] * UF / 100) * 100;
     const opsIs = opcionesPlan(planIs);
     const enUF = v => fmtUF(v / UF) + ' UF';
-    h = '<div class="lp-res-nums"><div><span>Tu 7% de salud</span>' + n(s) + '</div><div><span>' + (opsIs.length ? 'Puedes optar a planes desde' : 'El plan más bajo para tu edad') + '</span>' + n(opsIs.length ? opsIs[0].precio : planIs) + '</div></div>'
+    h = '<div class="lp-res-nums"><div><span>Tu 7% de salud</span>' + n(s) + '</div>' + cajaDesde(opsIs, opsIs.length ? 'Puedes optar a planes desde' : 'El plan más bajo para tu edad', opsIs.length ? opsIs[0].precio : planIs) + '</div>'
       + (opsIs.length
         ? '<div class="lp-ver ok"><strong>No necesitas saber cuánto vale tu plan.</strong>Con tu 7% (' + pesos(s) + ') puedes optar a planes desde ' + enUF(opsIs[0].precio) + ' (' + pesos(opsIs[0].precio) + ' al mes), sin poner plata de tu bolsillo. Por WhatsApp revisamos contigo tu contrato o tu liquidación, sin costo, para ver si hoy estás pagando más que tu 7%.</div>'
         : '<div class="lp-ver info"><strong>Revisemos tu plan actual.</strong>El plan más bajo para tu edad es de ' + enUF(planIs) + ' (' + pesos(planIs) + ' al mes) y tu 7% es de ' + pesos(s) + '. Por WhatsApp revisamos contigo tu contrato o tu liquidación, sin costo, para ver cuánto pagas hoy sobre tu 7% y si hay un plan que te convenga más.</div>')
@@ -1357,6 +1405,7 @@ function resultado() {
   }
   $('lp-res').innerHTML = h;
   $('lp-res').querySelectorAll('[data-n]').forEach(sube);
+  pintaEjemplo();
   // Renta baja: sin botones de contacto, solo la guía de Fonasa con seguro complementario
   $('lp-cta').hidden = $('lp-valor').hidden = D.veredicto === 'conviene_fonasa';
   $('lp-extra').hidden = !['aporte', 'familia_aporte', 'pareja_aporte'].includes(D.veredicto);
