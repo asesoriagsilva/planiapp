@@ -238,14 +238,16 @@ h1 span { color:var(--purple); }
 @media (prefers-reduced-motion: reduce) { .lp-cob-tira { animation:none; } }
 .lp-cob-isapres { margin-top:1.1rem; animation:lpEntra .3s ease; }
 .lp-cob .lp-op small { margin-top:0.25rem; }
-.lp-pareja-btn { display:flex; align-items:center; gap:0.8rem; width:100%; margin-top:1rem; padding:0.95rem 1rem; background:var(--white); border:1.5px dashed var(--purple-mid); border-radius:16px; cursor:pointer; text-align:left; transition:border-color .15s, background .15s; }
-@media (hover:hover) { .lp-pareja-btn:hover { border-style:solid; background:var(--purple-light); } }
-.lp-pareja-btn.on { border-style:solid; border-color:var(--purple); background:var(--purple-light); }
-.lp-pareja-btn .lp-op-ico { width:40px; height:40px; margin:0; border-radius:12px; background:var(--purple-light); color:var(--purple); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-.lp-pareja-txt { flex:1; display:flex; flex-direction:column; gap:0.15rem; }
+.lp-pareja-btn { --foto:190px; position:relative; overflow:hidden; display:flex; align-items:center; width:100%; min-height:112px; margin-top:1rem; padding:1rem calc(var(--foto) - 1.6rem) 1rem 1.1rem; background:linear-gradient(90deg, #fff 45%, #E6ECE8); border:1.5px solid var(--purple-mid); border-radius:16px; cursor:pointer; text-align:left; transition:border-color .15s, box-shadow .15s; }
+.lp-pareja-foto { position:absolute; right:0; top:0; width:var(--foto); height:100%; object-fit:cover; object-position:62% 30%; -webkit-mask-image:linear-gradient(90deg, transparent, #000 34%); mask-image:linear-gradient(90deg, transparent, #000 34%); transition:transform .3s ease; }
+@media (hover:hover) { .lp-pareja-btn:hover { border-color:var(--purple); box-shadow:0 8px 22px rgba(59,50,144,0.14); } .lp-pareja-btn:hover .lp-pareja-foto { transform:scale(1.04); } }
+.lp-pareja-btn.on { border-color:var(--purple); box-shadow:0 0 0 3px var(--purple-light); }
+.lp-pareja-txt { position:relative; z-index:1; flex:1; display:flex; flex-direction:column; gap:0.2rem; }
 .lp-pareja-txt strong { font-size:15.5px; font-weight:700; color:var(--purple-dark); line-height:1.3; }
 .lp-pareja-txt small { font-size:12.5px; color:var(--muted); }
-.lp-pareja-fl { font-size:20px; color:var(--purple); }
+.lp-pareja-fl { position:absolute; z-index:1; right:0.6rem; bottom:0.6rem; width:30px; height:30px; border-radius:50%; background:#fff; color:var(--purple); font-size:17px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,0.18); }
+@media (max-width:600px) { .lp-pareja-btn { --foto:136px; min-height:108px; padding:0.9rem calc(var(--foto) - 0.8rem) 0.9rem 0.95rem; } .lp-pareja-txt strong { font-size:15px; } }
+@media (prefers-reduced-motion: reduce) { .lp-pareja-foto { transition:none; } }
 .lp-cambio { margin-top:1.1rem; padding-top:0.9rem; border-top:1px dashed var(--border); }
 .lp-cambio p { font-size:12.5px; font-weight:700; color:var(--muted); margin-bottom:0.5rem; }
 #lp-cambio-ops { display:grid; gap:0.5rem; }
@@ -512,7 +514,7 @@ h1 span { color:var(--purple); }
         </div>
       </div>
       <button class="lp-pareja-btn" type="button" data-desde="pareja">
-        <span class="lp-op-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3.3"/><circle cx="15.5" cy="8" r="3.3"/><path d="M2 20c0-3.4 2.9-5.5 6.5-5.5 1.3 0 2.5.3 3.5.8 1-.5 2.2-.8 3.5-.8 3.6 0 6.5 2.1 6.5 5.5"/></svg></span>
+        <img class="lp-pareja-foto" src="/img/calculadora-pareja.webp" alt="" width="391" height="300">
         <span class="lp-pareja-txt"><strong>Plan compensado: somos pareja y los dos trabajamos</strong><small>Suman sus dos 7% en un solo plan</small></span>
         <span class="lp-pareja-fl" aria-hidden="true">→</span>
       </button>
