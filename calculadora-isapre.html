@@ -231,10 +231,10 @@ h1 span { color:var(--purple); }
 .lp-cob-isapre svg { color:var(--purple); }
 /* Botón Isapre: "Isapre" al frente y los logos de las Isapres de fondo, tenues e inclinados */
 #lp-cob-isapre { position:relative; overflow:hidden; isolation:isolate; }
-.lp-cob-fondo { position:absolute; inset:-35% -25%; z-index:-1; display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:12px 20px; transform:rotate(-14deg); opacity:0.17; pointer-events:none; }
+.lp-cob-fondo { position:absolute; inset:-35% -25%; z-index:-1; display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:12px 20px; transform:rotate(-14deg); opacity:0.32; pointer-events:none; }
 .lp-op .lp-cob-fondo img { height:15px; width:auto; flex-shrink:0; }
-#lp-cob-isapre::after { content:''; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 62% 48% at 50% 50%, var(--bg) 35%, transparent 100%); pointer-events:none; }
-#lp-cob-isapre.on::after { background:radial-gradient(ellipse 62% 48% at 50% 50%, var(--purple-light) 35%, transparent 100%); }
+#lp-cob-isapre::after { content:''; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 50% 40% at 50% 50%, var(--bg) 30%, transparent 100%); pointer-events:none; }
+#lp-cob-isapre.on::after { background:radial-gradient(ellipse 50% 40% at 50% 50%, var(--purple-light) 30%, transparent 100%); }
 @media (max-width:600px) { .lp-cob-fondo { gap:10px 14px; } .lp-op .lp-cob-fondo img { height:12px; } }
 .lp-cob-isapres { margin-top:1.1rem; animation:lpEntra .3s ease; }
 .lp-cob .lp-op small { margin-top:0.25rem; }
