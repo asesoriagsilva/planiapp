@@ -366,6 +366,21 @@ footer a { color: var(--text-muted); }
  ]
 }
 </script>
+<style>
+/* Llamado a la calculadora y WhatsApp dentro de la ficha de clínica */
+div.calc-cta { display:flex; align-items:center; gap:1.1rem; background:linear-gradient(135deg,#E6F9F0,#D3F2E3); border:1px solid #BDE6D2; border-radius:16px; padding:1.1rem 1.25rem; margin:1.75rem 0; }
+div.calc-cta strong { display:block; font-size:16.5px; color:#0B4A38; margin-bottom:0.2rem; line-height:1.3; }
+div.calc-cta p { margin:0; font-size:14.5px; line-height:1.5; color:#2F5D50; }
+div.calc-cta a { flex-shrink:0; background:#1D9E75; color:#fff; text-decoration:none; font-weight:700; font-size:14.5px; border-radius:999px; padding:0.7rem 1.15rem; white-space:nowrap; box-shadow:0 10px 20px -12px rgba(29,158,117,.9); }
+div.calc-cta a:hover { background:#0F6E56; color:#fff; }
+@media (max-width:600px) { div.calc-cta { flex-direction:column; align-items:stretch; } div.calc-cta a { text-align:center; } }
+div.calc-cta a.cta-wsp, div.calc-cta a.cta-wsp:hover { display:inline-flex; align-items:center; gap:0.35rem; margin-top:0.55rem; padding:0; background:none; box-shadow:none; color:#0F6E56; font-size:14px; font-weight:700; white-space:normal; text-decoration:underline; text-underline-offset:3px; }
+div.calc-cta a.cta-wsp:hover { color:#0B4A38; }
+div.calc-cta a.cta-wsp svg { margin:0 !important; flex-shrink:0; }
+.cierre a.cierre-wsp { background:#1D9E75; color:#fff; margin:0.6rem 0 0 0.5rem; }
+.cierre a.cierre-wsp:hover { background:#0F6E56; color:#fff; }
+@media (max-width:600px) { .cierre a { display:block; } .cierre a.cierre-wsp { margin:0.6rem 0 0; } div.calc-cta a.cta-wsp { justify-content:center; } }
+</style>
 </head>
 <body>
 
@@ -403,6 +418,12 @@ footer a { color: var(--text-muted); }
 
   <div class="ojo ok">
     <p><strong>En una línea:</strong> Si tu clínica es Santa María, lo que define tu bolsillo no es el porcentaje del plan, sino que la clínica y sus centros médicos estén como prestador preferente y que el plan cubra lo que no tiene código Fonasa.</p>
+  </div>
+
+  <div class="calc-cta">
+    <div><strong>¿Qué plan te alcanza para atenderte en Clínica Santa María?</strong><p>Pon tu edad y tu sueldo en la calculadora y te mostramos qué planes puedes pagar con tu 7%. Al final nos cuentas dónde te atiendes y te enviamos propuestas, gratis.</p>
+    <a class="cta-wsp" href="https://wa.me/56966450103?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Cl%C3%ADnica%20Santa%20Mar%C3%ADa%20en%20Planiapp%20y%20quiero%20saber%20qu%C3%A9%20plan%20me%20conviene%20para%20atenderme%20ah%C3%AD." target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','whatsapp_click',{origen:'clinica_santa_maria_arriba'})"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Prefiero preguntar por WhatsApp</a></div>
+    <a href="/calculadora-isapre" onclick="if(typeof gtag==='function')gtag('event','articulo_click',{articulo:'calculadora',origen:'clinica_santa_maria_arriba'})">Calcular mi 7% →</a>
   </div>
 
   <h2>Las sedes de Clínica Santa María</h2>
@@ -636,6 +657,7 @@ footer a { color: var(--text-muted); }
     <h2>¿Te atiendes en Santa María?</h2>
     <p>Cuéntanos tu caso y revisamos si tu plan te cubre bien en esa clínica, o cuál sí lo hace. Gratis y sin compromiso.</p>
     <a href="/#opciones" onclick="if(typeof gtag==='function')gtag('event','cotizar_isapre',{isapre:'Sin definir',origen:'clinica_santa_maria'})">Quiero que revisen mi plan →</a>
+    <a class="cierre-wsp" href="https://wa.me/56966450103?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Cl%C3%ADnica%20Santa%20Mar%C3%ADa%20en%20Planiapp%20y%20quiero%20que%20revisen%20mi%20plan." target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','whatsapp_click',{origen:'clinica_santa_maria_cierre'})"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.1 1.5 5.9L0 24l6.3-1.6c1.7.9 3.7 1.5 5.7 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 22c-2 0-3.8-.5-5.4-1.5l-.4-.2-3.7.9 1-3.6-.3-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>Escribir por WhatsApp</a>
   </div>
 
   <section class="rel">
