@@ -305,6 +305,11 @@ h1 span { color:var(--purple); }
 .lp-nav { display:flex; align-items:center; gap:0.75rem; margin-top:1.2rem; }
 .lp-atras { background:none; border:none; cursor:pointer; font-size:14px; font-weight:600; color:var(--muted); padding:0.6rem 0.2rem; }
 .lp-atras:hover { color:var(--purple); }
+/* "Atrás" arriba a la derecha, en la misma línea de la pregunta (ir() le pone la altura) */
+.lp-paso { position:relative; }
+.lp-paso .lp-atras { position:absolute; top:0; right:0; padding:0.2rem 0 0.2rem 0.6rem; line-height:1.4; }
+.lp-paso:has(.lp-atras:not([hidden])) .lp-q { padding-right:3.8rem; }
+.lp-nav:not(:has(.lp-btn:not([hidden]))) { margin-top:0; }
 .lp-btn { flex:1; display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; background:var(--purple); color:#fff; border:none; border-radius:999px; padding:0.95rem 1.4rem; font-size:16px; font-weight:700; cursor:pointer; text-decoration:none; transition:background .2s, transform .15s, box-shadow .2s; box-shadow:0 12px 24px -14px rgba(83,74,183,.9); }
 .lp-btn:hover { background:var(--purple-deep); }
 .lp-btn:active { transform:scale(.98); }
@@ -360,7 +365,8 @@ h1 span { color:var(--purple); }
 .lp-res-nums div.verde { background:linear-gradient(135deg, #22AE82, #0F7A5C); border-color:transparent; box-shadow:0 14px 26px -18px rgba(15,110,86,.9); }
 .lp-res-nums div.verde span { color:#D2F4E7; }
 .lp-res-nums div.verde strong { color:#fff; }
-.lp-res-nums em { display:inline-block; margin-top:0.35rem; font-style:normal; font-size:11.5px; font-weight:800; color:#0B4A38; background:#C4F1DF; border-radius:999px; padding:2px 9px; }
+.lp-res-nums div.verde strong { margin-right:0.6rem; }
+.lp-res-nums em { display:inline-block; vertical-align:4px; margin-top:0.35rem; font-style:normal; font-size:11.5px; font-weight:800; color:#0B4A38; background:#C4F1DF; border-radius:999px; padding:2px 9px; }
 .lp-ver.ok { box-shadow:inset 4px 0 0 var(--green); }
 .lp-ver.ok strong { color:var(--green-dark); }
 .lp-prop { border:1px solid var(--border); border-radius:14px; overflow:hidden; font-size:13px; transition:opacity .25s; }
@@ -530,7 +536,7 @@ h1 span { color:var(--purple); }
         <button class="lp-op" type="button" data-pcob="Los dos en Isapre"><strong>Los dos en Isapre</strong></button>
         <button class="lp-op" type="button" data-pcob="Uno en Fonasa y otro en Isapre"><strong>Uno en Fonasa y otro en Isapre</strong></button>
       </div>
-      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>← Atrás</button></div>
+      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>Atrás</button></div>
     </div>
 
     <div class="lp-paso" data-paso="p-edad2">
@@ -545,7 +551,7 @@ h1 span { color:var(--purple); }
         <button class="lp-op" type="button" data-tramo2="4"><strong>55 a 64</strong><small>años</small></button>
         <button class="lp-op" type="button" data-tramo2="5"><strong>65 o más</strong><small>años</small></button>
       </div>
-      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>← Atrás</button></div>
+      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>Atrás</button></div>
     </div>
 
     <div class="lp-paso" data-paso="p-sueldo2">
@@ -555,7 +561,7 @@ h1 span { color:var(--purple); }
       <label class="lp-campo" id="pp-sueldo2-caja"><span>$</span><input id="pp-sueldo2" type="text" inputmode="numeric" autocomplete="off" placeholder="1.000.000" aria-label="Sueldo imponible de tu pareja"></label>
       <div class="lp-siete" id="pp-siete" hidden><span>El 7% de tu pareja</span><strong id="pp-siete-monto"></strong></div>
       <p class="lp-err" id="pp-sueldos-err" hidden>Escribe el sueldo mensual de tu pareja en pesos, por ejemplo 1.000.000.</p>
-      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>← Atrás</button><button class="lp-btn" type="button" id="pp-sueldo2-ok">Continuar →</button></div>
+      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>Atrás</button><button class="lp-btn" type="button" id="pp-sueldo2-ok">Continuar →</button></div>
     </div>
 
     <div class="lp-paso" data-paso="p-perfil">
@@ -567,7 +573,7 @@ h1 span { color:var(--purple); }
         <button class="lp-agregar" type="button" id="pp-agregar">+ Agregar carga</button>
         <p class="lp-err" id="pp-err" hidden></p>
       </div>
-      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>← Atrás</button><button class="lp-btn" type="button" id="pp-ver">Ver resultado →</button></div>
+      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>Atrás</button><button class="lp-btn" type="button" id="pp-ver">Ver resultado →</button></div>
     </div>
 
     <div class="lp-paso" data-paso="isapre">
@@ -583,7 +589,7 @@ h1 span { color:var(--purple); }
         <button class="lp-op" type="button" data-isapre="Vida Tres"><img src="/logos/vida-tres.png" alt="Vida Tres" width="120" height="32"></button>
         <button class="lp-op" type="button" data-isapre="Otra"><strong>Otra</strong></button>
       </div>
-      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>← Atrás</button></div>
+      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>Atrás</button></div>
     </div>
 
     <div class="lp-paso" data-paso="personas">
@@ -600,7 +606,7 @@ h1 span { color:var(--purple); }
         <div id="lp-fam-hijos"><div id="lp-hijos"></div><button class="lp-agregar" type="button" id="lp-agregar">+ Agregar otra carga</button></div>
         <p class="lp-err" id="lp-fam-err" hidden></p>
       </div>
-      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>← Atrás</button><button class="lp-btn" type="button" id="lp-fam-ok" hidden>Continuar →</button></div>
+      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>Atrás</button><button class="lp-btn" type="button" id="lp-fam-ok" hidden>Continuar →</button></div>
     </div>
 
     <div class="lp-paso" data-paso="edad">
@@ -615,7 +621,7 @@ h1 span { color:var(--purple); }
         <button class="lp-op" type="button" data-tramo="4"><strong>55 a 64</strong><small>años</small></button>
         <button class="lp-op" type="button" data-tramo="5"><strong>65 o más</strong><small>años</small></button>
       </div>
-      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>← Atrás</button></div>
+      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>Atrás</button></div>
     </div>
 
     <div class="lp-paso" data-paso="region">
@@ -626,7 +632,7 @@ h1 span { color:var(--purple); }
         <button class="lp-op" type="button" data-reg="otra"><strong>Otra región</strong></button>
       </div>
       <div class="lp-campo texto" id="lp-reg-caja" hidden><select id="lp-reg" aria-label="Tu región"><option value="">Elige tu región...</option><option>Arica y Parinacota</option><option>Tarapacá</option><option>Antofagasta</option><option>Atacama</option><option>Coquimbo</option><option>Valparaíso</option><option>O'Higgins</option><option>Maule</option><option>Ñuble</option><option>Biobío</option><option>La Araucanía</option><option>Los Ríos</option><option>Los Lagos</option><option>Aysén</option><option>Magallanes</option></select></div>
-      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>← Atrás</button></div>
+      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>Atrás</button></div>
     </div>
 
     <div class="lp-paso" data-paso="sueldo">
@@ -643,7 +649,7 @@ h1 span { color:var(--purple); }
         <button class="lp-nose" type="button" id="lp-ver-liq" aria-expanded="false">¿Dónde lo veo? Ver una liquidación de ejemplo</button>
         <div class="lp-liq" id="lp-liq" hidden><svg viewBox="0 0 340 330" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, Arial, sans-serif" role="img" aria-label="Liquidación de sueldo de ejemplo, con el total imponible y el adicional Isapre destacados"><rect width="340" height="34" fill="#26215C"/><text x="14" y="22" font-size="12.5" font-weight="700" fill="#fff" letter-spacing="0.6">LIQUIDACIÓN DE SUELDO</text><rect x="264" y="9" width="62" height="17" rx="8.5" fill="#1D9E75"/><text x="295" y="21.5" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">EJEMPLO</text><text x="14" y="56" font-size="10.5" font-weight="700" fill="#7F77DD" letter-spacing="0.8">HABERES</text><text x="14" y="79" font-size="12.5" font-weight="400" fill="#5a5a78">Sueldo base</text><text x="326" y="79" font-size="12.5" font-weight="400" fill="#5a5a78" text-anchor="end">$1.250.000</text><line x1="14" y1="86" x2="326" y2="86" stroke="#EEEDFE"/><text x="14" y="103" font-size="12.5" font-weight="400" fill="#5a5a78">Gratificación legal</text><text x="326" y="103" font-size="12.5" font-weight="400" fill="#5a5a78" text-anchor="end">$150.000</text><line x1="14" y1="110" x2="326" y2="110" stroke="#EEEDFE"/><rect x="8" y="112" width="324" height="40" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5"/><text x="16" y="127" font-size="12.5" font-weight="700" fill="#26215C">Total imponible / Total haberes</text><text x="324" y="127" font-size="12.5" font-weight="700" fill="#26215C" text-anchor="end">$1.400.000</text><text x="16" y="144" font-size="11" font-weight="700" fill="#534AB7">↑ Tu sueldo imponible</text><text x="14" y="172" font-size="10.5" font-weight="700" fill="#7F77DD" letter-spacing="0.8">DESCUENTOS</text><text x="14" y="195" font-size="12.5" font-weight="400" fill="#5a5a78">AFP (10% + comisión)</text><text x="326" y="195" font-size="12.5" font-weight="400" fill="#5a5a78" text-anchor="end">$160.000</text><line x1="14" y1="202" x2="326" y2="202" stroke="#EEEDFE"/><text x="14" y="219" font-size="12.5" font-weight="400" fill="#5a5a78">Salud Isapre 7%</text><text x="326" y="219" font-size="12.5" font-weight="400" fill="#5a5a78" text-anchor="end">$98.000</text><line x1="14" y1="226" x2="326" y2="226" stroke="#EEEDFE"/><rect x="8" y="228" width="324" height="40" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/><text x="16" y="243" font-size="12.5" font-weight="700" fill="#26215C">Adicional Isapre</text><text x="324" y="243" font-size="12.5" font-weight="700" fill="#26215C" text-anchor="end">$46.000</text><text x="16" y="260" font-size="11" font-weight="700" fill="#0F6E56">↑ Tu adicional Isapre</text><text x="14" y="289" font-size="12.5" font-weight="400" fill="#5a5a78">Seguro de cesantía</text><text x="326" y="289" font-size="12.5" font-weight="400" fill="#5a5a78" text-anchor="end">$8.400</text><line x1="14" y1="296" x2="326" y2="296" stroke="#EEEDFE"/><text x="14" y="313" font-size="12.5" font-weight="700" fill="#26215C">Líquido a pagar</text><text x="326" y="313" font-size="12.5" font-weight="700" fill="#26215C" text-anchor="end">$1.087.600</text></svg></div>
       </div>
-      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>← Atrás</button><button class="lp-btn" type="button" id="lp-sueldo-ok">Continuar →</button></div>
+      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>Atrás</button><button class="lp-btn" type="button" id="lp-sueldo-ok">Continuar →</button></div>
     </div>
 
     <div class="lp-paso" data-paso="pago">
@@ -653,7 +659,7 @@ h1 span { color:var(--purple); }
       <div class="lp-siete" id="lp-pago-vivo" hidden><span>Hoy son al mes</span><strong id="lp-pago-pesos"></strong></div>
       <p class="lp-err" id="lp-pago-err" hidden>Escribe el valor de tu plan en UF, por ejemplo 3,25, o marca la casilla de abajo.</p>
       <label class="lp-check"><input type="checkbox" id="lp-pago-nose"><span>No lo sé, solo quiero un plan ajustado a mi 7%</span></label>
-      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>← Atrás</button><button class="lp-btn" type="button" id="lp-pago-ok">Ver mi resultado →</button></div>
+      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>Atrás</button><button class="lp-btn" type="button" id="lp-pago-ok">Ver mi resultado →</button></div>
     </div>
 
     <div class="lp-paso" data-paso="analizando">
@@ -745,7 +751,7 @@ h1 span { color:var(--purple); }
       <a class="lp-btn verde lp-wsp" id="lp-wsp-btn" href="https://wa.me/56966450103" target="_blank" rel="noopener">💬 Recibir mis 3 planes por WhatsApp</a>
       <p class="lp-wsp-nota">Se abre WhatsApp con tus respuestas listas. Es gratis y no compartimos tus datos.</p>
       <button class="lp-otra lp-escriban" type="button" id="lp-a-datos">Prefiero que me escriban →</button>
-      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>← Atrás</button></div>
+      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>Atrás</button></div>
     </div>
 
     <div class="lp-paso" data-paso="datos">
@@ -759,7 +765,7 @@ h1 span { color:var(--purple); }
         <button class="lp-btn verde" type="submit" id="lp-enviar">Enviar →</button>
         <p class="lp-priv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Usamos tus datos solo para esta asesoría. Nunca los vendemos ni los compartimos con terceros.</span></p>
       </form>
-      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>← Atrás</button></div>
+      <div class="lp-nav"><button class="lp-atras" type="button" data-atras>Atrás</button></div>
     </div>
 
     <div class="lp-cambio" id="lp-cambio" hidden>
@@ -908,6 +914,13 @@ function ir(paso) {
     $('lp-adic-bloque').hidden = D.desde !== 'isapre';
     botonSueldo();
   }
+  // "Atrás" a la altura de la primera línea de la pregunta (puede haber un texto chico arriba de ella)
+  const elPaso = document.querySelector('.lp-paso[data-paso="' + paso + '"]');
+  const q = elPaso && [...elPaso.querySelectorAll('.lp-q')].find(x => x.offsetParent);
+  if (q) elPaso.querySelectorAll('.lp-atras').forEach(b => {
+    const lq = parseFloat(getComputedStyle(q).lineHeight) || q.offsetHeight;
+    b.style.top = Math.max(0, q.offsetTop + (lq - b.offsetHeight) / 2) + 'px';
+  });
   if (foco) setTimeout(() => $(foco).focus({ preventScroll: true }), 320);
   // En celular, si la tarjeta quedó arriba de la pantalla (por el teclado), se vuelve a mostrar; al cargar no se mueve
   const card = document.querySelector('.lp-card');
