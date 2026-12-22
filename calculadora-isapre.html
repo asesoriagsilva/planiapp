@@ -1311,9 +1311,9 @@ function bloquePlanes(ops, titulo, plural, conUF) {
 // Color según cuánto le falta comparado con su 7% (en pareja, con lo que suman):
 // menos de la mitad, verde; entre 50% y 60%, amarillo; más de 60%, rojo (es lo que pagaría de su bolsillo)
 function nivelFalta(falta, base7) { const r = falta / base7; return r < 0.5 ? 'ok' : r <= 0.6 ? 'medio' : 'alto'; }
-function tituloFalta(nv, monto) {
-  return nv === 'ok' ? 'Por solo ' + monto + ' más al mes puedes acceder a una Isapre.'
-    : nv === 'medio' ? 'Con ' + monto + ' más al mes puedes acceder a una Isapre.'
+function tituloFalta(nv, monto, que = 'puedes acceder a una Isapre') {
+  return nv === 'ok' ? 'Por solo ' + monto + ' más al mes ' + que + '.'
+    : nv === 'medio' ? 'Con ' + monto + ' más al mes ' + que + '.'
       : 'Tendrías que poner ' + monto + ' al mes de tu bolsillo.';
 }
 const rango = ops => (ops.length > 1 ? 'desde ' + pesos(ops[0].precio) + ' hasta ' + pesos(ops[ops.length - 1].precio) : 'de hasta ' + pesos(ops[0].precio));
@@ -1431,8 +1431,9 @@ function resultado() {
     } else {
       D.veredicto = 'pareja_aporte';
       D.falta = faltaFam;
-      // La regla de colores es solo para la puerta de Fonasa; la de pareja tendrá su propia lógica (pendiente de Gonzalo)
-      h += '<div class="lp-ver medio"><strong>Por unos ' + pesos(Math.ceil(faltaFam / 1000) * 1000) + ' más al mes, pueden estar ' + todos + ' protegidos.</strong>El plan más bajo para ' + todos + ' es de ' + pesos(planFam) + ' y entre los dos suman ' + pesos(suma) + ' de 7%. Esa diferencia la pondrían de su bolsillo. Si quieren que les enviemos opciones, cuéntennos abajo cuánto más podrían poner al mes.</div>';
+      // Mismo color que las otras puertas según cuánto falta (pedido de Gonzalo el 2026-12-22: "eso debe ser para todo")
+      const nvP = nivelFalta(faltaFam, suma);
+      h += '<div class="lp-ver ' + nvP + '"><strong>' + (nvP === 'alto' ? 'Para que estén ' + todos + ' protegidos, tendrían que poner ' + pesos(Math.ceil(faltaFam / 1000) * 1000) + ' al mes de su bolsillo.' : (nvP === 'ok' ? 'Por solo ' : 'Por unos ') + pesos(Math.ceil(faltaFam / 1000) * 1000) + ' más al mes, pueden estar ' + todos + ' protegidos.') + '</strong>El plan más bajo para ' + todos + ' es de ' + pesos(planFam) + ' y entre los dos suman ' + pesos(suma) + ' de 7%. Esa diferencia la pondrían de su bolsillo. Si quieren que les enviemos opciones, cuéntennos abajo cuánto más podrían poner al mes.</div>';
     }
     h += '<p class="lp-planes-nota">En un plan compensado cada uno mantiene su contrato y suman sus cotizaciones. Valores mínimos de referencia, calculados con la tabla de factores única, con los dos como cotizantes. Las cargas menores de 2 años solo pagan el GES hasta cumplirlos.</p>';
   } else if (D.noSabe && !D.adic) {
@@ -1446,7 +1447,15 @@ function resultado() {
     h = '<div class="lp-res-nums"><div><span>Tu 7% de salud</span>' + n(s) + '</div>' + cajaDesde(opsIs, opsIs.length ? 'Puedes optar a planes desde' : 'El plan más bajo para tu edad', opsIs.length ? opsIs[0].precio : planIs) + '</div>'
       + (opsIs.length
         ? '<div class="lp-ver ok"><strong>No necesitas saber cuánto vale tu plan.</strong>Con tu 7% (' + pesos(s) + ') puedes optar a planes desde ' + enUF(opsIs[0].precio) + ' (' + pesos(opsIs[0].precio) + ' al mes), sin poner plata de tu bolsillo. Por WhatsApp revisamos contigo tu contrato o tu liquidación, sin costo, para ver si hoy estás pagando más que tu 7%.</div>'
-        : '<div class="lp-ver info"><strong>Te faltan ' + pesos(Math.ceil((planIs - s) / 1000) * 1000) + ' al mes para el plan más bajo para tu edad.</strong>Ese plan cuesta ' + enUF(planIs) + ' (' + pesos(planIs) + ' al mes) y tu 7% es de ' + pesos(s) + '. Aquí te ayudamos a encontrar un buen plan para tu caso, sin costo.</div>')
+        : (() => {
+          // Mismo formato que la puerta de Fonasa (color según cuánto falta y monto adicional abajo)
+          const falta = planIs - s, nv = nivelFalta(falta, s), r = pesos(Math.ceil(falta / 1000) * 1000);
+          return '<div class="lp-ver ' + nv + '"><strong>' + tituloFalta(nv, r, 'puedes tener tu plan de Isapre') + '</strong>'
+            + (nv === 'alto'
+              ? 'El plan más bajo para tu edad es de ' + pesos(planIs) + ' y tu 7% es de ' + pesos(s) + '. Esa diferencia la pagarías de tu bolsillo cada mes, además de tu 7%. Si igual quieres que te enviemos opciones, cuéntanos abajo cuánto podrías poner al mes.'
+              : 'Con tu 7% (' + pesos(s) + ') más esos ' + r + ', accedes al plan más bajo para tu edad (' + pesos(planIs) + '), con el GES y todas las coberturas que exige la ley. Si quieres aportar más, tienes opciones de planes con más cobertura: cuéntanos abajo cuánto podrías poner al mes.')
+            + '</div>';
+        })())
       + bloquePlanes(opsIs, 'Planes ajustados a tu 7%', false, true);
   } else {
     // Isapre: con el adicional de su liquidación (si lo puso, no se le preguntó la UF) o con el valor del plan en UF se ve si paga sobre su 7%
@@ -1497,7 +1506,7 @@ function resultado() {
   $('lp-letra').innerHTML = ['aporte', 'familia_aporte', 'pareja_aporte', 'no_sabe_falta'].includes(D.veredicto)
     ? '<strong>Ese monto al mes puede hacer la diferencia.</strong>Sumar un monto mensual a ' + sumanTu + ' puede significar acceder a mejores clínicas y a beneficios exclusivos, como copago fijo en urgencias o más cobertura en hospitalización.'
     : window.LETRA_BASE;
-  $('lp-extra').hidden = !['aporte', 'familia_aporte', 'pareja_aporte'].includes(D.veredicto);
+  $('lp-extra').hidden = !['aporte', 'familia_aporte', 'pareja_aporte', 'no_sabe_falta'].includes(D.veredicto);
   if (!$('lp-extra').hidden) { montosRapidos(D.falta); pintaExtra(); }
   else $('lp-cta-nota').textContent = NOTA_CTA;
   marca('calc_resultado', { veredicto: D.veredicto, tramo: TRAMOS[D.tramo] });
@@ -1536,7 +1545,7 @@ function textoWsp() {
     if (D.pref) l.push('• Prefiero: ' + D.pref.toLowerCase());
   }
   if (D.desde === 'fonasa' && D.cargas > 0 && D.planFam) l.push('• Plan más bajo con mi grupo: ' + pesos(D.planFam) + ' al mes');
-  if ((D.veredicto === 'aporte' || D.veredicto === 'familia_aporte') && D.extra) l.push('• Puedo poner hasta ' + pesos(D.extra) + ' además de mi 7% (en total ' + pesos(siete() + D.extra) + ' al mes)');
+  if (['aporte', 'familia_aporte', 'no_sabe_falta'].includes(D.veredicto) && D.extra) l.push('• Puedo poner hasta ' + pesos(D.extra) + ' además de mi 7% (en total ' + pesos(siete() + D.extra) + ' al mes)');
   if (conMas() && D.extra) l.push('• Me gustaría cotizar con ' + pesos(D.extra) + ' adicionales a mi 7% para tener mejores coberturas (en total ' + pesos(siete() + D.extra) + ' al mes)');
   if ($('lp-region').value) l.push('• Región: ' + $('lp-region').value);
   const clinicas = clinicasElegidas();
@@ -1665,7 +1674,7 @@ function datosLead(cod, c) {
   const importa = [...document.querySelectorAll('#lp-importa .lp-chipb.on')].map(c => c.textContent);
   const cargasTxt = pareja ? 'Pareja (' + TRAMOS[D.tramo2] + ' años)' + (D.hijos.length ? ' + ' + D.hijos.length + (D.hijos.length === 1 ? ' carga' : ' cargas') + ' (' + listaEdades(D.hijos) + ')' : '') + ' (plan compensado)' : D.cargas === null ? '' : (familia(false).join(' + ') || 'Solo yo');
   const clinica = clinicasElegidas().join(', ');
-  const adicional = ['aporte', 'familia_aporte', 'pareja_aporte'].includes(D.veredicto) && D.extra ? ' | Adicional: ' + pesos(D.extra) + ' (presupuesto ' + pesos(s + D.extra) + ')'
+  const adicional = ['aporte', 'familia_aporte', 'pareja_aporte', 'no_sabe_falta'].includes(D.veredicto) && D.extra ? ' | Adicional: ' + pesos(D.extra) + ' (presupuesto ' + pesos(s + D.extra) + ')'
     : conMas() && D.extra ? ' | Adicional para mejores coberturas: ' + pesos(D.extra) + ' (presupuesto ' + pesos(s + D.extra) + ')' : '';
   const resultadoTxt = { alcanza: 'le alcanza', aporte: 'le faltan ' + pesos(D.falta || 0) + '/mes',
     familia_alcanza: 'le alcanza con su grupo (plan mínimo ' + pesos(D.planFam || 0) + ')', familia_aporte: 'con su grupo le faltan ' + pesos(D.falta || 0) + '/mes (plan mínimo ' + pesos(D.planFam || 0) + ')',
