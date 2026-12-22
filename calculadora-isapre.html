@@ -689,7 +689,7 @@ h1 span { color:var(--purple); }
         <p class="lp-extra-total" id="lp-extra-total" hidden></p>
       </div>
       <div class="lp-valor" id="lp-valor">
-        <div class="lp-letra"><strong>El precio no lo es todo.</strong>Por el mismo precio hay planes que cubren el 100% en clínica y otros con topes bajos en hospitalización. La diferencia está en la letra chica.</div>
+        <div class="lp-letra" id="lp-letra"><strong>El precio no lo es todo.</strong>Por el mismo precio hay planes que cubren el 100% en clínica y otros con topes bajos en hospitalización. La diferencia está en la letra chica.</div>
         <div class="lp-ejemplo">
           <p class="lp-ejemplo-t">Así se ve tu propuesta <span>Ejemplo</span></p>
           <div class="lp-prop" id="lp-prop" aria-hidden="true">
@@ -1437,14 +1437,16 @@ function resultado() {
     h += '<p class="lp-planes-nota">En un plan compensado cada uno mantiene su contrato y suman sus cotizaciones. Valores mínimos de referencia, calculados con la tabla de factores única, con los dos como cotizantes. Las cargas menores de 2 años solo pagan el GES hasta cumplirlos.</p>';
   } else if (D.noSabe && !D.adic) {
     // No sabe cuánto vale su plan: se le muestran los planes ajustados a su 7% y se le ofrece revisar su contrato
-    D.veredicto = 'no_sabe_pago';
     const planIs = Math.round(minUF(D.tramo) * UF / 100) * 100;
     const opsIs = opcionesPlan(planIs);
+    // Si su 7% no alcanza ni para el plan más bajo, se le dice cuánto falta (no se le ofrece revisar la liquidación)
+    D.veredicto = opsIs.length ? 'no_sabe_pago' : 'no_sabe_falta';
+    if (!opsIs.length) D.falta = planIs - s;
     const enUF = v => fmtUF(v / UF) + ' UF';
     h = '<div class="lp-res-nums"><div><span>Tu 7% de salud</span>' + n(s) + '</div>' + cajaDesde(opsIs, opsIs.length ? 'Puedes optar a planes desde' : 'El plan más bajo para tu edad', opsIs.length ? opsIs[0].precio : planIs) + '</div>'
       + (opsIs.length
         ? '<div class="lp-ver ok"><strong>No necesitas saber cuánto vale tu plan.</strong>Con tu 7% (' + pesos(s) + ') puedes optar a planes desde ' + enUF(opsIs[0].precio) + ' (' + pesos(opsIs[0].precio) + ' al mes), sin poner plata de tu bolsillo. Por WhatsApp revisamos contigo tu contrato o tu liquidación, sin costo, para ver si hoy estás pagando más que tu 7%.</div>'
-        : '<div class="lp-ver info"><strong>Revisemos tu plan actual.</strong>El plan más bajo para tu edad es de ' + enUF(planIs) + ' (' + pesos(planIs) + ' al mes) y tu 7% es de ' + pesos(s) + '. Por WhatsApp revisamos contigo tu contrato o tu liquidación, sin costo, para ver cuánto pagas hoy sobre tu 7% y si hay un plan que te convenga más.</div>')
+        : '<div class="lp-ver info"><strong>Te faltan ' + pesos(Math.ceil((planIs - s) / 1000) * 1000) + ' al mes para el plan más bajo para tu edad.</strong>Ese plan cuesta ' + enUF(planIs) + ' (' + pesos(planIs) + ' al mes) y tu 7% es de ' + pesos(s) + '. Aquí te ayudamos a encontrar un buen plan para tu caso, sin costo.</div>')
       + bloquePlanes(opsIs, 'Planes ajustados a tu 7%', false, true);
   } else {
     // Isapre: con el adicional de su liquidación (si lo puso, no se le preguntó la UF) o con el valor del plan en UF se ve si paga sobre su 7%
@@ -1489,6 +1491,12 @@ function resultado() {
   pintaEjemplo();
   // Renta baja: sin botones de contacto, solo la guía de Fonasa con seguro complementario
   $('lp-cta').hidden = $('lp-valor').hidden = D.veredicto === 'conviene_fonasa';
+  // Cuando el 7% no alcanza, el recuadro morado explica qué se gana con poner un monto extra
+  if (!window.LETRA_BASE) window.LETRA_BASE = $('lp-letra').innerHTML;
+  const sumanTu = D.desde === 'pareja' ? 'sus 7%' : 'tu 7%';
+  $('lp-letra').innerHTML = ['aporte', 'familia_aporte', 'pareja_aporte', 'no_sabe_falta'].includes(D.veredicto)
+    ? '<strong>Ese monto al mes puede hacer la diferencia.</strong>Sumar un monto mensual a ' + sumanTu + ' puede significar acceder a mejores clínicas y a beneficios exclusivos, como copago fijo en urgencias o más cobertura en hospitalización.'
+    : window.LETRA_BASE;
   $('lp-extra').hidden = !['aporte', 'familia_aporte', 'pareja_aporte'].includes(D.veredicto);
   if (!$('lp-extra').hidden) { montosRapidos(D.falta); pintaExtra(); }
   else $('lp-cta-nota').textContent = NOTA_CTA;
@@ -1669,6 +1677,7 @@ function datosLead(cod, c) {
       : [D.adic > 0 ? 'Paga hoy: ' + pesos(Math.round((s + D.adic) / 100) * 100) + ' (7% + adicional)' : D.noSabe ? 'Plan: no sabe el valor; quiere un plan ajustado a su 7%' : 'Plan: ' + fmtUF(D.pagoUF) + ' UF (' + pesos(Math.round(D.pago / 100) * 100) + ')']
         .concat(D.adic ? ['Adicional en liquidación: ' + pesos(D.adic)] : [])
         .concat(D.veredicto === 'pone_bolsillo' ? ['Paga sobre su 7%: ' + pesos(D.bolsillo) + '/mes · ahorro posible ' + pesos(D.ahorro) + '/mes']
+          : D.veredicto === 'no_sabe_falta' ? ['Su 7% no alcanza: le faltan ' + pesos(D.falta || 0) + '/mes para el plan mínimo de su edad']
           : D.veredicto === 'cerca_minimo' ? ['Paga sobre su 7%: ' + pesos(D.bolsillo) + '/mes, cerca del plan mínimo para su edad'] : D.veredicto === 'calza_7' ? ['Su plan calza con su 7%'] : D.veredicto === 'dentro_del_7' ? ['Plan bajo su 7%: excedente de ' + pesos(-D.bolsillo) + '/mes'] : [])
         .concat(D.pref ? ['Prefiere: ' + D.pref] : []))
     .concat(variante === 'b' ? ['Variante: b'] : [])
